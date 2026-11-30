@@ -102,7 +102,8 @@ var M=[
 {id:'mk',t:'Markalar',h:'kaldor',r:[
  {t:'KALDOR',h:'kaldor',c:[C('KALDOR Ürünleri',[['Kesici uçlar','kesici-uclar'],['Torna takımları','takimlar'],['Takım tutucular','tutucu'],['Mill-Turn takımları','capto']],'kaldor'),C('Markalar',[['Tüm markalar','kaldor'],['A–Z marka listesi',Y]])]}]}];
 var IMG='https://static.ticimax.cloud/cdn-cgi/image/width=400,quality=85,format=webp/75802/Uploads/UrunResimleri/buyuk/';
-var BN={ku:['cnmg-paslanmaz-finis-torna-ucu-8f6f9c','KALDOR kesici uçlar','Çelik, paslanmaz ve dökümde ISO torna uçları.','Uçları incele','kesici-uclar'],
+var BN={ft:['kaldor-pro-kati-karbur-parmak-freze-pa--4d4f-','KALDOR parmak frezeler','CORE ve PRO katı karbür parmak frezeler: çelik, paslanmaz, sert çelik ve alüminyum için.','Frezeleri incele','parmak-frezeler'],
+ku:['cnmg-paslanmaz-finis-torna-ucu-8f6f9c','KALDOR kesici uçlar','Çelik, paslanmaz ve dökümde ISO torna uçları.','Uçları incele','kesici-uclar'],
 tt:['mazak-bmt68-90-radyal-canli-takim-d1d2d4','Canlı ve statik takımlar','BMT taretler için tahrikli ve statik takımlar.','Takımları incele','takimlar'],
 tut:['hsk63-shrink-sogutma-kanalli-tutucu-4e0d9a','Takım tutucular','Pens, hidrolik ve shrink; BT, SK ve HSK.','Tutucuları incele','tutucu'],
 mt:['capto-c6-45-kare-sapli-kater-adaptoru--36-e60','Capto sistemleri','Capto C6 ve C8 kesme üniteleri ve tutucular.','Capto\'yu incele','capto'],
