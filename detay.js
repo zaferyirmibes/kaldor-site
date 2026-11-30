@@ -43,7 +43,7 @@ var disc=!isNaN(d)&&!isNaN(r)&&d<r&&io&&getComputedStyle(io).display!='none';
 var cur=disc?d:(isNaN(d)?r:d);
 var sig=cur+'|'+r+'|'+k+'|'+pct+'|'+disc;var box=document.querySelector('.kd-price');
 if(box&&box.__sig===sig)return;if(!box){box=document.createElement('div');box.className='kd-price';ml.parentNode.insertBefore(box,ml)}box.__sig=sig;
-var uc=/talaş kırıcı/i.test(txt('#divOnyazi'));
+var uc=/talaş kırıcı|10.lu kutu ile satılır/i.test(txt('#divOnyazi'));
 var eur='<span class="kd-eur">'+fmt(cur)+'</span>'+(disc?'<s>'+fmt(r)+'</s><em>−%'+pct+'</em>':'');
 box.innerHTML=isNaN(k)?'<div class="kd-p1"><span class="kd-tl">'+fmt(cur)+'</span>'+(uc?'<span class="kd-tlk">/ adet</span>':'')+'</div>'+(disc?'<div class="kd-p2"><s>'+fmt(r)+'</s><em>−%'+pct+'</em></div>':''):
 kdh(k,disc,pct,uc);
