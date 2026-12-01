@@ -12,11 +12,27 @@
         ['Farklı tutucu tipi:', [['Hidrolik', '/bt40-hidrolik-tutucu-core'], ['Shrink', '/bt40-shrink-tutucu-core'], ['Weldon', '/bt40-weldon-tutucu-core']]],
         ['Daha yüksek performans:', [['Aynı ürünün PRO serisi', '/bt40-pens-er']]]
       ],
-      kirp: [15, 80], /* teknik resmin gösterilen dikey aralığı (%) */
-      yazi: { 'L': [64.1, 14.2, ''], 'D': [73.5, 53.8, 'v'], 'D1': [92.9, 53.8, 'v'] }, /* orijinal harflerin merkezi; değer harfin yerine yazılır */
-      lejant: [['L', 'Tutucu boyu'], ['D', 'Gövde çapı'], ['D1', 'Flanş tarafı çap'], ['Sıkma', 'Pens sıkma aralığı'], ['M', 'Çekme civatası dişi (M16)']]
+      kirp: 15, /* teknik resmin gösterilen bölümünün üst sınırı (%) — yükseklik tüm ürünlerde sabit %60 */
+      yazi: { 'L': [64.1, 15.3, ''], 'D': [73.5, 58.3, 'v'], 'D1': [92.9, 58.3, 'v'] }, /* orijinal harflerin merkezi; değer harfin yerine yazılır */
+      lejant: [['L', 'Tutucu boyu'], ['D', 'Gövde çapı'], ['D1', 'Somun çapı'], ['Sıkma', 'Pens sıkma aralığı'], ['M', 'Çekme civatası dişi (M16)']]
+    },
+    947: {
+      etiket: 'KALDOR CORE · BT40', baslik: 'Hidrolik Tutucu · BT40',
+      bag: 'BT40 (MAS 403)', bagAlt: 'Ø6 – Ø32 mm sıkma',
+      aciklama: 'BT40 işleme merkezleri için hidrolik tutucu. h6 toleranslı Ø6–32 mm saplı takımları hassas bağlar; delik delme, raybalama, bara ve frezeleme için.',
+      satirlar: [
+        ['Farklı bağlantı için:', [['BT30', '/bt30-hidrolik-tutucu-core'], ['BT50', '/bt50-hidrolik-tutucu-core'], ['SK40', '/sk40-hidrolik-tutucu-core'], ['SK50', '/sk50-hidrolik-tutucu-core'], ['HSK63', '/hsk63-hidrolik-tutucu-core'], ['HSK100', '/hsk100-hidrolik-tutucu-core']]],
+        ['Farklı tutucu tipi:', [['ER Pens', '/bt40-pens-er-tutucu-core'], ['Shrink', '/bt40-shrink-tutucu-core'], ['Weldon', '/bt40-weldon-tutucu-core']]],
+        ['Daha yüksek performans:', [['Aynı ürünün PRO serisi', '/bt40-hidrolik-slim']]]
+      ],
+      kolAd: ['d', 'L'], ekKol: ['D', 'D1', 'G'], ekAnahtar: /HID(\d+-\d+)/,
+      ek: { '06-065':['26','44,5','M5'], '06-090':['26','44,5','M5'], '06-150':['26','50','M5'], '06-200':['26','44,5','M5'], '08-065':['28','44,5','M6'], '08-090':['28','44,5','M6'], '08-150':['28','50','M6'], '08-200':['28','44,5','M6'], '10-065':['30','44,5','M8×1'], '10-090':['30','44,5','M8×1'], '10-150':['30','50','M8×1'], '10-200':['30','44,5','M8×1'], '12-065':['32','44,5','M10×1'], '12-090':['32','44,5','M10×1'], '12-150':['32','50','M10×1'], '12-200':['32','44,5','M10×1'], '14-065':['34','44,5','M10×1'], '14-090':['34','44,5','M10×1'], '14-150':['34','50','M10×1'], '14-200':['34','44,5','M10×1'], '16-065':['38','50','M12×1'], '16-090':['38','50','M12×1'], '16-150':['38','50','M12×1'], '16-200':['38','50','M12×1'], '18-065':['40','50','M8×1'], '18-090':['40','50','M12×1'], '18-150':['40','50','M12×1'], '18-200':['40','50','M12×1'], '20-065':['42','50','M10×1'], '20-090':['42','50','M12×1'], '20-150':['42','50','M16×1'], '20-200':['42','50','M16×1'], '25-100':['57','62','M16×1'], '25-150':['57','62','M16×1'], '25-200':['57','62','M16×1'], '32-105':['64','—','M16×1'], '32-150':['64','—','M16×1'], '32-200':['64','—','M16×1'] },
+      kirp: 18,
+      yazi: { 'L': [56.0, 10.3, ''], 'd': [81.0, 53.3, 'v'], 'D': [85.1, 53.3, 'v'], 'D1': [89.7, 53.3, 'v'], 'G': [47.8, 84.0, ''] },
+      lejant: [['d', 'Sıkma çapı (h6 sap)'], ['L', 'Tutucu boyu'], ['D', 'Burun çapı'], ['D1', 'Gövde çapı'], ['G', 'Boy ayar vidası dişi']]
     }
   };
+  var KH = 60, PANEL = 432; /* STANDART (BT40 ER Pens 946 referans): teknik resim alanı yüksekliği %60, panel genişliği 432 px; tablo = kalan genişlik; Başka seçenekler + açıklama sağ kenarı tablo ile hizalı */
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function eur(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
   function tl(v) { return Math.round(v).toLocaleString('tr-TR') + ' TL'; }
@@ -66,12 +82,15 @@
     var map = {}; [].forEach.call(T.olc.querySelectorAll('tr'), function (tr, i) { if (!i) return; var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); map[v[0]] = v; });
     /* sütunlar: Stok Kodu | Pens | L | D | D1 | Sıkma */
     var kol = hd.slice(1).map(function (h) { return h.replace(/\s*\(mm\)/, '').replace('Tutucu Boyu ', '').replace(' Aralığı', '').replace(' Ölçüsü', ''); });
+    if (c.kolAd) c.kolAd.forEach(function (a, j) { kol[j] = a; }); if (c.ekKol) kol = kol.concat(c.ekKol);
     var resimler = (m.productImages || []).map(function (i) { var s = ''; for (var k in i) if (typeof i[k] === 'string' && /\.(jpg|png|webp)$/i.test(i[k])) { s = i[k]; break; } return s.split('/').pop(); }).filter(Boolean);
     var CZ = IMG + (resimler[1] || resimler[0]);
     var rows = (m.products || []).filter(function (p) { return p.aktif !== false; }).map(function (p) {
-      var v = map[p.stokKodu] || [p.stokKodu]; var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
+      var v = map[p.stokKodu] || [p.stokKodu]; if (c.ek) { var em = String(p.stokKodu).match(c.ekAnahtar); var ev = em && c.ek[em[1]]; v = v.concat(ev || c.ekKol.map(function () { return '–'; })); } var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
       return { id: p.id, kod: p.stokKodu, v: v.slice(1), grp: (v[1] || '').replace(/\s/g, ''), gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : '', fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
     });
+    function nm(s) { var x = parseFloat(String(s || '').replace(/[^\d,.]/g, '').replace(',', '.')); return isNaN(x) ? 0 : x; }
+    rows.sort(function (a, b) { return (nm(a.v[0]) - nm(b.v[0])) || (nm(a.v[1]) - nm(b.v[1])); });
     var gruplar = []; rows.forEach(function (r) { if (r.grp && gruplar.indexOf(r.grp) < 0) gruplar.push(r.grp); });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
     var S = { f: 'all', rows: rows };
@@ -82,7 +101,7 @@
     var root = document.createElement('div'); root.id = 'kpd';
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
     var nk = kol.length; root.style.setProperty('--kc', 'minmax(72px,1fr) ' + kol.slice(1).map(function (k) { return k.length > 3 ? 'minmax(64px,1fr)' : 'minmax(50px,.8fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
-    var kp = c.kirp || [0, 100], kh = kp[1] - kp[0];
+    var kp = [c.kirp || 0, (c.kirp || 0) + KH], kh = KH;
 
     function hero() {
       var th = resimler.map(function (r, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" data-im="' + i + '" aria-label="Resim ' + (i + 1) + '"><img src="' + IMG + r + '" alt=""' + (i ? ' style="padding:4px"' : '') + '></button>'; }).join('');
@@ -152,14 +171,16 @@
       }
     });
     function hiza() {
-      var bs = root.querySelector('.bs'), ls = root.querySelector('.lw .ls'), d = root.querySelector('p.d'); if (!bs || !ls) return;
-      var R = bs.getBoundingClientRect().right, L0 = ls.getBoundingClientRect().left, W = Math.round(R - L0);
-      if (window.innerWidth > 1200 && W > 760) { ls.style.flex = '0 0 ' + W + 'px'; } else ls.style.flex = '';
+      var bs = root.querySelector('.bs'), ls = root.querySelector('.lw .ls'), sp = root.querySelector('.lw .sp'), d = root.querySelector('p.d'); if (!bs || !ls) return;
+      var K = root.getBoundingClientRect(), W = Math.round(K.width - PANEL - 20);
+      if (window.innerWidth > 1200 && W > 760) { ls.style.flex = '0 0 ' + W + 'px'; if (sp) { sp.style.flex = '0 0 ' + PANEL + 'px'; sp.style.maxWidth = PANEL + 'px'; } } else { ls.style.flex = ''; if (sp) { sp.style.flex = ''; sp.style.maxWidth = ''; } }
+      var R = ls.getBoundingClientRect().right;
+      bs.style.width = Math.max(320, Math.round(R - bs.getBoundingClientRect().left)) + 'px'; bs.style.maxWidth = 'none';
       if (d) d.style.maxWidth = Math.max(300, Math.round(R - d.getBoundingClientRect().left)) + 'px';
     }
     var _r = render; render = function () { _r(); hiza(); }; window.addEventListener('resize', hiza);
     render();
-    anchor.parentNode.insertBefore(root, anchor); hiza();
+    anchor.parentNode.insertBefore(root, anchor); hiza(); setTimeout(hiza, 250); setTimeout(hiza, 1200); window.addEventListener('load', hiza);
     anchor.style.display = 'none';
     var bz = document.getElementById('BenzerUrunDiv'); if (bz) { var w = document.createElement('div'); w.className = 'bz'; w.appendChild(bz); root.parentNode.insertBefore(w, root.nextSibling); }
   }
