@@ -63,7 +63,7 @@
       var key = String(p.stokKodu).split('-').slice(-2).join('-'); var o = c.olcu[key] || ['–', '–', '–'];
       var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
       var d1 = parseFloat(String(lbl[p.id] || '').replace('Ø', '').replace(',', '.')) || 0;
-      return { id: p.id, ad: lbl[p.id] || p.stokKodu, d1: d1, l1: o[0], d: o[1], l: o[2], kod: p.stokKodu, fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
+      return { id: p.id, ad: lbl[p.id] || p.stokKodu, d1: d1, l1: o[0], d: o[1], l: o[2], kod: p.stokKodu, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : tes, fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
     }).sort(function (a, b) { return a.d1 - b.d1; });
     var S = { f: 'all', rows: rows, sepet: 0, toplam: 0 };
     var FL = [['all', 'Tümü'], ['p', 'Fiyatlı ölçüler'], ['a', 'Ø1–Ø5'], ['b', 'Ø6–Ø10'], ['c', 'Ø12–Ø20']];
@@ -93,7 +93,7 @@
         var act = r.fiyat > 0 ? (r.sepette ? '<span class="ok">Sepette ✓</span>' : '<button type="button" class="b1" data-add="' + i + '">Sepete ekle</button>')
           : '<button type="button" class="b2' + (r.teklif ? ' on' : '') + '" data-tk="' + i + '">' + (r.teklif ? 'Listede ✓' : 'Teklif iste') + '</button>';
         h += '<div class="rw" data-r="' + i + '"><b>' + esc(r.ad) + '</b><span>' + r.l1 + '</span><span>' + r.d + '</span><span>' + r.l + '</span><span class="sk">' + esc(r.kod) + '</span>' +
-          (r.fiyat > 0 ? '<span class="tl">' + (tes ? 'En geç ' + tes + ' gün' : 'Sipariş üzerine') + '</span><span><b style="color:#14284B">' + eur(r.fiyat) + '</b>' + (r.tlf ? '<small class="tr">≈ ' + tl(r.tlf) + '</small>' : '') + '</span>' : '<span class="sk">—</span><span style="font-weight:600;color:#5B6675">Fiyat sorunuz</span>') +
+          (r.fiyat > 0 ? '<span class="tl">' + (r.gun ? 'En geç ' + r.gun + ' gün' : 'Sipariş üzerine') + '</span><span><b style="color:#14284B">' + eur(r.fiyat) + '</b>' + (r.tlf ? '<small class="tr">≈ ' + tl(r.tlf) + '</small>' : '') + '</span>' : '<span class="sk">—</span><span style="font-weight:600;color:#5B6675">Fiyat sorunuz</span>') +
           '<div class="ac">' + q + act + '</div></div>';
       });
       var nt = S.rows.filter(function (r) { return r.teklif; }).length;
