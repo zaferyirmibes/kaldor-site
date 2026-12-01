@@ -1,41 +1,26 @@
-/* KALDOR tutucu detay v1 (01.12.2026, parmak freze Örnek 5 düzeni) — yalnız CFG'deki ürünlerde çalışır; ölçüler ürünün kendi "Ölçü tablosu"ndan okunur */
+/* KALDOR tutucu detay v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+   Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
   var WA = '905013335887';
-  var CFG = {
-    946: {
-      etiket: 'KALDOR CORE · BT40', baslik: 'ER Pens Tutucu · BT40',
-      bag: 'BT40 (MAS 403)', bagAlt: 'ER16 – ER40 pens',
-      aciklama: 'BT40 işleme merkezleri için ER pens tutucu. DIN 6499 ER pensle Ø1–26 mm sap bağlar; salgı ≤ 0,003 mm, G2.5 balanslı.',
-      satirlar: [
-        ['Farklı bağlantı için:', [['BT30', '/bt30-pens-er-tutucu-core'], ['BT50', '/bt50-pens-er-tutucu-core'], ['SK40', '/sk40-pens-er-tutucu-core'], ['SK50', '/sk50-pens-er-tutucu-core'], ['HSK63', '/hsk63-pens-er-tutucu-core'], ['HSK100', '/hsk100-pens-er-tutucu-core']]],
-        ['Farklı tutucu tipi:', [['Hidrolik', '/bt40-hidrolik-tutucu-core'], ['Shrink', '/bt40-shrink-tutucu-core'], ['Weldon', '/bt40-weldon-tutucu-core']]],
-        ['Daha yüksek performans:', [['Aynı ürünün PRO serisi', '/bt40-pens-er']]]
-      ],
-      kirp: 15, /* teknik resmin gösterilen bölümünün üst sınırı (%) — yükseklik tüm ürünlerde sabit %60 */
-      yazi: { 'L': [64.1, 15.3, ''], 'D': [73.5, 58.3, 'v'], 'D1': [92.9, 58.3, 'v'] }, /* orijinal harflerin merkezi; değer harfin yerine yazılır */
-      lejant: [['L', 'Tutucu boyu'], ['D', 'Gövde çapı'], ['D1', 'Somun çapı'], ['Sıkma', 'Pens sıkma aralığı'], ['M', 'Çekme civatası dişi (M16)']]
-    },
-    947: {
-      etiket: 'KALDOR CORE · BT40', baslik: 'Hidrolik Tutucu · BT40',
-      bag: 'BT40 (MAS 403)', bagAlt: 'Ø6 – Ø32 mm sıkma',
-      aciklama: 'BT40 işleme merkezleri için hidrolik tutucu. h6 toleranslı Ø6–32 mm saplı takımları hassas bağlar; delik delme, raybalama, bara ve frezeleme için.',
-      satirlar: [
-        ['Farklı bağlantı için:', [['BT30', '/bt30-hidrolik-tutucu-core'], ['BT50', '/bt50-hidrolik-tutucu-core'], ['SK40', '/sk40-hidrolik-tutucu-core'], ['SK50', '/sk50-hidrolik-tutucu-core'], ['HSK63', '/hsk63-hidrolik-tutucu-core'], ['HSK100', '/hsk100-hidrolik-tutucu-core']]],
-        ['Farklı tutucu tipi:', [['ER Pens', '/bt40-pens-er-tutucu-core'], ['Shrink', '/bt40-shrink-tutucu-core'], ['Weldon', '/bt40-weldon-tutucu-core']]],
-        ['Daha yüksek performans:', [['Aynı ürünün PRO serisi', '/bt40-hidrolik-slim']]]
-      ],
-      kolAd: ['d', 'L'], ekKol: ['D', 'D1', 'G'], ekAnahtar: /HID(\d+-\d+)/,
-      ek: { '06-065':['26','44,5','M5'], '06-090':['26','44,5','M5'], '06-150':['26','50','M5'], '06-200':['26','44,5','M5'], '08-065':['28','44,5','M6'], '08-090':['28','44,5','M6'], '08-150':['28','50','M6'], '08-200':['28','44,5','M6'], '10-065':['30','44,5','M8×1'], '10-090':['30','44,5','M8×1'], '10-150':['30','50','M8×1'], '10-200':['30','44,5','M8×1'], '12-065':['32','44,5','M10×1'], '12-090':['32','44,5','M10×1'], '12-150':['32','50','M10×1'], '12-200':['32','44,5','M10×1'], '14-065':['34','44,5','M10×1'], '14-090':['34','44,5','M10×1'], '14-150':['34','50','M10×1'], '14-200':['34','44,5','M10×1'], '16-065':['38','50','M12×1'], '16-090':['38','50','M12×1'], '16-150':['38','50','M12×1'], '16-200':['38','50','M12×1'], '18-065':['40','50','M8×1'], '18-090':['40','50','M12×1'], '18-150':['40','50','M12×1'], '18-200':['40','50','M12×1'], '20-065':['42','50','M10×1'], '20-090':['42','50','M12×1'], '20-150':['42','50','M16×1'], '20-200':['42','50','M16×1'], '25-100':['57','62','M16×1'], '25-150':['57','62','M16×1'], '25-200':['57','62','M16×1'], '32-105':['64','—','M16×1'], '32-150':['64','—','M16×1'], '32-200':['64','—','M16×1'] },
-      kirp: 18,
-      yazi: { 'L': [56.0, 10.3, ''], 'd': [81.0, 53.3, 'v'], 'D': [85.1, 53.3, 'v'], 'D1': [89.7, 53.3, 'v'], 'G': [47.8, 84.0, ''] },
-      lejant: [['d', 'Sıkma çapı (h6 sap)'], ['L', 'Tutucu boyu'], ['D', 'Burun çapı'], ['D1', 'Gövde çapı'], ['G', 'Boy ayar vidası dişi']]
-    }
-  };
-  var KH = 60, PANEL = 432; /* STANDART (BT40 ER Pens 946 referans): teknik resim alanı yüksekliği %60, panel genişliği 432 px; tablo = kalan genişlik; Başka seçenekler + açıklama sağ kenarı tablo ile hizalı */
+  var KH = 60, PANEL = 432; /* teknik resim alanı yüksekliği %60, panel 432 px; tablo = kalan genişlik; Başka seçenekler + açıklama sağ kenarı tablo ile hizalı */
+  var BAGM = { BT30: 'BT30 (MAS 403)', BT40: 'BT40 (MAS 403)', BT50: 'BT50 (MAS 403)', SK40: 'SK40 (DIN 69871)', SK50: 'SK50 (DIN 69871)', HSK63: 'HSK-A63 (DIN 69893)', HSK100: 'HSK-A100 (DIN 69893)' };
+  var CONNS = ['BT30', 'BT40', 'BT50', 'SK40', 'SK50', 'HSK63', 'HSK100'];
+  var TIP = [['mini', /Mini ER/i, 'Mini ER', 'mini ER pens tutucu'], ['er', /ER Pens/i, 'ER Pens', 'ER pens tutucu'], ['hid', /Hidrolik/i, 'Hidrolik', 'hidrolik tutucu'], ['shk', /Soğutma/i, 'Shrink soğutmalı', 'soğutma kanallı shrink tutucu'], ['shs', /Slim/i, 'Shrink Slim', 'slim shrink tutucu'], ['sh', /Shrink/i, 'Shrink', 'shrink tutucu'], ['wel', /Weldon/i, 'Weldon', 'Weldon tutucu'], ['bil', /Bilyalı/i, 'Bilyalı pens', 'bilyalı pens tutucu'], ['mal', /Malafa/i, 'Malafa', 'alın kamalı malafa tutucu'], ['vid', /Vidalı/i, 'Vidalı', 'vidalı tutucu']];
+  var TSIRA = ['er', 'hid', 'sh', 'wel', 'shs', 'mal', 'bil', 'mini', 'shk', 'vid'];
+  function coz(nm) {
+    var c = (nm.match(/^(BT30|BT40|BT50|SK40|SK50|HSK63|HSK100)\b/) || [])[1] || '';
+    var s = /\bPRO\s*$/.test(nm) ? 'PRO' : (/\bCORE\s*$/.test(nm) ? 'CORE' : '');
+    var t = null; for (var i = 0; i < TIP.length; i++) if (TIP[i][1].test(nm)) { t = TIP[i]; break; }
+    var ad = nm.replace(c, '').replace(/\b(PRO|CORE)\s*$/, '').trim();
+    if (t && !/Tutucu/i.test(ad)) ad += ' Tutucu';
+    return { c: c, s: s, t: t ? t[0] : '', tAd: t ? t[2] : '', tKucuk: t ? t[3] : ad.toLowerCase(), ad: ad };
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function eur(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
   function tl(v) { return Math.round(v).toLocaleString('tr-TR') + ' TL'; }
+  function nk(s) { return String(s || '').toLowerCase().replace(/mm|ø|ø|\s|·|°|\./g, ''); }
+  function sayi(s) { var x = parseFloat(String(s || '').replace(/[^\d,.]/g, '').replace(',', '.')); return isNaN(x) ? 0 : x; }
   var CSS = '#kpd{font-family:Inter,system-ui,sans-serif;color:#0E1A2B;margin:8px 0 28px}#kpd *{box-sizing:border-box}' +
     '#kpd .h{display:flex;flex-wrap:wrap;gap:28px;align-items:stretch}' +
     '#kpd .g{flex:1 1 460px;max-width:570px;min-width:0;display:flex;gap:10px;align-items:flex-start}' +
@@ -66,57 +51,122 @@
 
   CSS += '#kpd .gz{margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}#kpd .gz>div{flex:1 1 420px;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:14px 16px}#kpd .gz h2{margin:0 0 10px;font-size:17px;font-weight:700}#kpd .gz table{width:100%;border-collapse:collapse;font-size:13.5px}#kpd .gz td,#kpd .gz th{text-align:left;padding:7px 8px;border-top:1px solid #EEF1F5;vertical-align:top}#kpd .gz th{color:#5B6675;font-weight:600;width:38%}' +
     '#kpd .bg{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:5px;background:#14284B;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.03em}#kpd .crp{position:relative;overflow:hidden}#kpd .crp img{position:absolute;left:0;width:100%}#kpd .kuyw{margin-top:24px}#kpd .sp .lg{grid-template-columns:auto 1fr auto 1fr;column-gap:8px}#kpd .rw.hd{font-size:13.5px;font-weight:600;letter-spacing:.01em}#kpd .rw .ac{justify-content:flex-end}#kpd .rw.hd span:last-child{text-align:right}#kpd .lw .ls{flex:1 1 auto}#kpd .lw .sp{flex:1 1 380px;max-width:640px}#kpd .rw[data-r]{padding-top:9px;padding-bottom:9px}#kpd .rw[data-r]:nth-child(even){background:#FAFBFD}#kpd .sp .ov{font-size:13px;background:#fff;padding:1px 3px;line-height:1.1}#kpd .sp .ov.v{transform:translate(-50%,-50%) rotate(-90deg)}#kpd .tw .tb{min-width:0}@media(max-width:1500px){#kpd .lw .ls{flex:1 1 auto}}#kpd .not{font-size:13px;color:#8A5300;background:#FFF6E5;border-radius:6px;padding:6px 10px;align-self:flex-start}';
-  function tablolar() {
-    var gen = null, olc = null;
-    [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) {
-      var r0 = t.querySelector('tr'); if (!r0) return; var h = r0.textContent;
-      if (/Stok Kodu/i.test(h)) olc = t; else if (!gen && t.querySelectorAll('tr').length > 2 && r0.children.length === 2) gen = t;
-    });
-    return { gen: gen, olc: olc };
-  }
+  CSS += '#kpd .sp.nocz{display:none}';
   function build() {
-    var m = window.productDetailModel; if (!m || !CFG[m.productId] || document.getElementById('kpd')) return;
-    var c = CFG[m.productId]; var anchor = document.querySelector('.ProductDetail'); if (!anchor) return;
-    var T = tablolar(); if (!T.olc) return;
-    var hd = [].map.call(T.olc.querySelector('tr').children, function (x) { return x.textContent.trim(); });
-    var map = {}; [].forEach.call(T.olc.querySelectorAll('tr'), function (tr, i) { if (!i) return; var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); map[v[0]] = v; });
-    /* sütunlar: Stok Kodu | Pens | L | D | D1 | Sıkma */
-    var kol = hd.slice(1).map(function (h) { return h.replace(/\s*\(mm\)/, '').replace('Tutucu Boyu ', '').replace(' Aralığı', '').replace(' Ölçüsü', ''); });
-    if (c.kolAd) c.kolAd.forEach(function (a, j) { kol[j] = a; }); if (c.ekKol) kol = kol.concat(c.ekKol);
-    var resimler = (m.productImages || []).map(function (i) { var s = ''; for (var k in i) if (typeof i[k] === 'string' && /\.(jpg|png|webp)$/i.test(i[k])) { s = i[k]; break; } return s.split('/').pop(); }).filter(Boolean);
-    var CZ = IMG + (resimler[1] || resimler[0]);
-    var rows = (m.products || []).filter(function (p) { return p.aktif !== false; }).map(function (p) {
-      var v = map[p.stokKodu] || [p.stokKodu]; if (c.ek) { var em = String(p.stokKodu).match(c.ekAnahtar); var ev = em && c.ek[em[1]]; v = v.concat(ev || c.ekKol.map(function () { return '–'; })); } var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
-      return { id: p.id, kod: p.stokKodu, v: v.slice(1), grp: (v[1] || '').replace(/\s/g, ''), gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : '', fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
+    var m = window.productDetailModel, P = window.KTD_P; if (!m || !P || document.getElementById('kpd')) return;
+    var me = null; P.forEach(function (p) { if (p[0] === m.productId) me = p; }); if (!me) return;
+    var anchor = document.querySelector('.ProductDetail'); if (!anchor) return;
+    var N = coz(me[2]);
+    /* tablolar */
+    var gen = null, olc = null, stk = null;
+    [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) {
+      var r0 = t.querySelector('tr'); if (!r0) return; var h0 = r0.children[0] ? r0.children[0].textContent.trim() : '';
+      if (/^Stok Kodu/i.test(h0)) stk = t; else if (r0.children.length >= 3) { if (!olc) olc = t; } else if (!gen && t.querySelectorAll('tr').length >= 2) gen = t;
     });
-    function nm(s) { var x = parseFloat(String(s || '').replace(/[^\d,.]/g, '').replace(',', '.')); return isNaN(x) ? 0 : x; }
-    rows.sort(function (a, b) { return (nm(a.v[0]) - nm(b.v[0])) || (nm(a.v[1]) - nm(b.v[1])); });
+    function hdAd(h) { h = h.replace(/\s*\(boy seçenekleri\)/i, '').replace(/\s*\(mm\)/i, '').trim(); var mm = h.match(/\(([A-Za-z]\d?)\)$/); if (mm) return mm[1]; if (/^Sıkma Aralığı/i.test(h)) return 'Sıkma'; if (/^Pens Ölçüsü/i.test(h)) return 'Pens'; if (/^Tutucu Boyu/i.test(h)) return 'L'; if (/^(Sıkma|Göbek) Çapı/i.test(h)) return 'd'; if (/^Vida Ölçüsü/i.test(h)) return 'Vida'; return h; }
+    var Dh = [], Dr = {}, Dk = [];
+    if (olc) {
+      [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) { Dh = v.map(hdAd); return; } if (v[0]) { Dr[nk(v[0])] = v; Dk.push(nk(v[0])); } });
+    }
+    /* varyasyonlar */
+    var VD = {}; (m.productVariantData || []).forEach(function (v) { (VD[v.urunID] = VD[v.urunID] || []).push(v); });
+    function tipKisa(t) { return /Sıkma Çapı|Göbek Çapı/i.test(t) ? 'd' : /Boy/i.test(t) ? 'L' : /Pens/i.test(t) ? 'Pens' : /Vida/i.test(t) ? 'Vida' : t; }
+    var ilkTip = '';
+    var hasD = Dh.indexOf('d') > 0;
+    var kol = [];
+    var rows = (m.products || []).filter(function (p) { return p.aktif !== false; }).map(function (p) {
+      var vs = (VD[p.id] || []).slice().sort(function (a, b) { return a.ekSecenekTipiSira - b.ekSecenekTipiSira; });
+      if (!ilkTip && vs[0]) ilkTip = vs[0].ekSecenekTipiTanim;
+      var vv = vs.map(function (x) { return String(x.tanim).trim(); });
+      var key = nk(vv.join('')), d = Dr[key], pre = false;
+      if (!d) { var best = ''; Dk.forEach(function (k) { if (k && key.indexOf(k) === 0 && k.length > best.length) best = k; }); if (best) { d = Dr[best]; pre = true; } }
+      var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
+      return { id: p.id, kod: p.stokKodu, vv: vv, vt: vs.map(function (x) { return x.ekSecenekTipiTanim; }), d: d, pre: pre, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : '', fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
+    });
+    if (!rows.length) return;
+    var ilkH = hasD ? 'd' : tipKisa(ilkTip || '');
+    function ilkDeger(r) { var v = r.vv[0] || ''; if (ilkH === 'd') { var n = String(v).replace(/\s*mm$/i, '').trim(); return /^[Øø]/.test(n) ? n : (/^\d/.test(n) ? 'Ø' + n : n); } return v.replace(/\s*mm$/i, '').replace(/^ER\s+/, 'ER '); }
+    var useD = rows.some(function (r) { return r.d; });
+    if (useD) { kol = [ilkH]; Dh.slice(1).forEach(function (h) { if (h !== 'd' && h !== ilkH) kol.push(h); }); if (kol.indexOf('L') < 0 && rows[0].vv.length > 1) kol.splice(1, 0, 'L'); }
+    var SK = {}, Sh = []; if (stk) [].forEach.call(stk.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) Sh = v.map(hdAd); else SK[v[0]] = v; });
+    var useS = !useD && Sh.length >= 4 && rows.some(function (r) { return SK[r.kod]; });
+    if (useS) kol = Sh.slice(1);
+    else if (!useD) { kol = [ilkH]; (rows[0].vt || []).slice(1).forEach(function (t) { kol.push(tipKisa(t)); }); }
+    rows.forEach(function (r) {
+      var v = [ilkDeger(r)];
+      kol.slice(1).forEach(function (h) {
+        var val = '–';
+        if (useD && r.d) { var j = Dh.indexOf(h); if (j > 0) val = r.d[j]; }
+        if (h === 'L' && (val === '–' || r.pre || /[\/,]/.test(val))) { var lv = r.vv[1] || ''; if (lv) val = lv.replace(/\s*mm$/i, ''); }
+        if (!useD) { var k2 = kol.indexOf(h); var tv = r.vv[k2] || '–'; val = tv.replace(/\s*mm$/i, ''); }
+        v.push(val);
+      });
+      if (useS) { var sr = SK[r.kod]; v = sr ? sr.slice(1) : [ilkDeger(r)].concat(kol.slice(1).map(function () { return '–'; })); }
+      r.v = v; r.grp = v[0];
+    });
+    rows.sort(function (a, b) { return (sayi(a.v[0]) - sayi(b.v[0])) || (sayi(a.v[1]) - sayi(b.v[1])); });
     var gruplar = []; rows.forEach(function (r) { if (r.grp && gruplar.indexOf(r.grp) < 0) gruplar.push(r.grp); });
+    /* metinler */
+    var genR = {}; if (gen) [].forEach.call(gen.querySelectorAll('tr'), function (tr) { var c2 = tr.children; if (c2.length >= 2) genR[c2[0].textContent.trim()] = c2[1].textContent.trim(); });
+    var bag = genR['Bağlantı'] || genR['Konik bağlantı'] || BAGM[N.c] || N.c;
+    var nums = gruplar.map(sayi).filter(function (x) { return x > 0; });
+    var mn = nums.length ? Math.min.apply(0, nums) : 0, mx = nums.length ? Math.max.apply(0, nums) : 0;
+    function fmt(x) { return String(x).replace('.', ','); }
+    var pre0 = String(gruplar[0] || '').replace(/[\d.,\s]+$/, '');
+    var aralik = nums.length ? pre0 + fmt(mn) + (mx > mn ? ' – ' + pre0 + fmt(mx) : '') : '';
+    var SUF = { d: /Göbek/i.test(ilkTip) ? 'mm göbek' : 'mm sıkma', Pens: 'pens', Vida: 'vida' };
+    var bagAlt = aralik ? aralik + ' ' + (SUF[ilkH] || '') : '';
+    var r2 = nums.length ? (pre0 || (ilkH === 'd' ? 'Ø' : '')) + fmt(mn) + (mx > mn ? '–' + fmt(mx) : '') : '';
+    var sik = ''; var js = kol.indexOf('Sıkma'); if (js > 0) { var a = 1e9, b = 0; rows.forEach(function (r) { var p2 = String(r.v[js]).split(/[–-]/).map(sayi); if (p2[0] && p2[0] < a) a = p2[0]; if (p2[1] && p2[1] > b) b = p2[1]; }); if (b) sik = 'Ø' + fmt(a) + '–' + fmt(b); }
+    var CUM = {
+      er: 'DIN 6499 ER pensle ' + (sik ? sik + ' mm ' : '') + 'sap bağlar', mini: 'ER mini pensle ' + (sik ? sik + ' mm ' : '') + 'küçük çaplı sapları bağlar',
+      hid: r2 + ' mm h6 saplı takımları hidrolik basınçla hassas bağlar', sh: 'Isıyla sıkma ile ' + r2 + ' mm h6 saplı takımları rijit ve düşük salgıyla bağlar',
+      shs: 'İnce gövdesiyle ' + r2 + ' mm h6 saplı takımları dar alanlarda ısıyla sıkar', shk: 'Isıyla sıkma ile ' + r2 + ' mm h6 sapları bağlar; kesme sıvısını kesici ağza yönlendirir',
+      wel: r2 + ' mm Weldon (yan düzlemli) saplı takımları yan vidayla sağlam bağlar', bil: 'Bilyalı pens sistemiyle ' + (r2 ? r2 + ' ' : '') + 'sapları yüksek sıkma kuvvetiyle bağlar',
+      mal: r2 + ' mm göbek çaplı alın ve kanal frezelerini bağlar', vid: (r2 ? r2 + ' ' : '') + 'vidalı (yuvalı) frezeleri bağlar'
+    };
+    var ac = N.c + ' işleme merkezleri için ' + N.tKucuk + '. ' + (CUM[N.t] || '').replace(/^\s+/, '');
+    var ops = genR['Uygun operasyonlar'] || ''; if (ops) { ops = ops.charAt(0).toLocaleLowerCase('tr-TR') + ops.slice(1); if ((ac + '; ' + ops + ' için.').length <= 150) ac += '; ' + ops + ' için.'; else ac += '.'; } else ac += '.';
+    if (ac.length > 165) ac = N.c + ' işleme merkezleri için ' + N.tKucuk + '. ' + (CUM[N.t] || '') + '.';
+    /* başka seçenekler */
+    var L2 = P.map(function (p) { var n = coz(p[2]); return { id: p[0], u: '/' + p[1], c: n.c, s: n.s, t: n.t, tAd: n.tAd }; });
+    var bc = CONNS.map(function (c) { var f = L2.filter(function (x) { return x.c === c && x.t === N.t && x.s === N.s && x.id !== m.productId; })[0]; return f ? [c, f.u] : null; }).filter(Boolean);
+    var bt = TSIRA.map(function (t) { var f = L2.filter(function (x) { return x.c === N.c && x.t === t && x.s === N.s && x.id !== m.productId && t !== N.t; })[0]; return f ? [f.tAd, f.u] : null; }).filter(Boolean).slice(0, 4);
+    var tw = L2.filter(function (x) { return x.c === N.c && x.t === N.t && x.s && x.s !== N.s; })[0];
+    var satir = []; if (bc.length) satir.push(['Farklı bağlantı için:', bc]); if (bt.length) satir.push(['Farklı tutucu tipi:', bt]);
+    if (tw) satir.push(tw.s === 'PRO' ? ['Daha yüksek performans:', [['Aynı ürünün PRO serisi', tw.u]]] : ['Daha ekonomik:', [['Aynı ürünün CORE serisi', tw.u]]]);
+    /* resimler */
+    var resimler = (m.productImages || []).map(function (i) { var s = ''; for (var k in i) if (typeof i[k] === 'string' && /\.(jpg|png|webp)$/i.test(i[k])) { s = i[k]; break; } return s.split('/').pop(); }).filter(Boolean);
+    var czAd = me[3], kp0 = me[4] || 0; var CZ = czAd ? IMG + czAd : (resimler.length >= 3 ? IMG + resimler[resimler.length - 1] : '');
+    var yazi = {}; String(me[5] || '').split(';').forEach(function (s) { var a2 = s.split(':'); if (a2.length < 2) return; var b2 = a2[1].split(','); yazi[a2[0]] = [+b2[0], +b2[1], b2[2] === '1' ? 'v' : '']; });
+    var LJ = { L: 'Tutucu boyu', d: N.t === 'mal' ? 'Göbek çapı' : 'Sıkma çapı', D: (N.t === 'er' || N.t === 'mini') ? 'Gövde çapı' : 'Burun çapı', D1: (N.t === 'er' || N.t === 'mini') ? 'Somun çapı' : 'Gövde çapı', G: 'Boy ayar vidası dişi', M: N.t === 'mal' ? 'Malafa vidası' : 'Çekme civatası dişi', Sıkma: 'Pens sıkma aralığı' };
+    var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [k, LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
     var S = { f: 'all', rows: rows };
-    var FL = [['all', 'Tümü']].concat(gruplar.map(function (g) { return [g, g]; }));
+    var FL = [['all', 'Tümü']].concat(gruplar.length <= 14 ? gruplar.map(function (g) { return [g, g]; }) : []);
     function ok(r) { return S.f === 'all' || r.grp === S.f; }
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var root = document.createElement('div'); root.id = 'kpd';
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
-    var nk = kol.length; root.style.setProperty('--kc', 'minmax(72px,1fr) ' + kol.slice(1).map(function (k) { return k.length > 3 ? 'minmax(64px,1fr)' : 'minmax(50px,.8fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
-    var kp = [c.kirp || 0, (c.kirp || 0) + KH], kh = KH;
+    root.style.setProperty('--kc', kol.map(function (k, j) { return j ? (k.length <= 2 ? 'minmax(50px,.8fr)' : k.length <= 5 ? 'minmax(64px,1fr)' : 'minmax(92px,1.2fr)') : 'minmax(72px,1fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
+    var kp = [kp0, kp0 + KH], kh = KH;
+    var etiket = 'KALDOR ' + (N.s ? N.s + ' · ' : '') + N.c, baslik = N.ad + ' · ' + N.c;
 
     function hero() {
       var th = resimler.map(function (r, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" data-im="' + i + '" aria-label="Resim ' + (i + 1) + '"><img src="' + IMG + r + '" alt=""' + (i ? ' style="padding:4px"' : '') + '></button>'; }).join('');
-      var bs = c.satirlar.map(function (s) { return '<div class="ln"><span>' + esc(s[0]) + '</span>' + s[1].map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + ' →</a>'; }).join('') + '</div>'; }).join('');
+      var bs = satir.map(function (s) { return '<div class="ln"><span>' + esc(s[0]) + '</span>' + s[1].map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + ' →</a>'; }).join('') + '</div>'; }).join('');
       var ara = fiy.length ? eur(Math.min.apply(0, fiy)) + (Math.max.apply(0, fiy) > Math.min.apply(0, fiy) ? ' – ' + eur(Math.max.apply(0, fiy)) : '') : '';
       return '<div class="h"><div class="g"><div class="th">' + th + '</div>' +
-        '<div class="big"><img id="kpd-big" src="' + IMG + resimler[0] + '" alt="' + esc(c.baslik) + '"></div></div>' +
-        '<div class="r"><div><div class="et">' + esc(c.etiket) + '</div><h1 class="t">' + esc(c.baslik) + '</h1><div class="ml"><span class="bg">' + esc(c.bag.split(' ')[0]) + '</span><b style="font-weight:600">' + esc(c.bag) + '</b><span style="color:#5B6675">· ' + esc(c.bagAlt) + '</span></div></div>' +
-        '<p class="d">' + esc(c.aciklama) + '</p>' +
-        '<div class="mid"><div class="bs"><div class="k">BAŞKA SEÇENEKLER</div>' + bs + '</div></div>' +
-        (c.not ? '<div class="not">' + esc(c.not) + '</div>' : '') + '<div class="bt"><div class="inf">' + (ara ? '<span><b>' + ara + '</b></span><i>·</i>' : '') + '<span>Fiyatlar <b>KDV hariç</b></span><i>·</i><a class="by" href="/UyeGiris">Bayi fiyatı için giriş yapın →</a></div><div class="bb"><a class="pr" href="#kpd-liste">Ölçü seç ↓</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, ' + m.productName + ' hakkında bilgi almak istiyorum. ' + location.href) + '">WhatsApp</a></div></div></div></div>';
+        '<div class="big"><img id="kpd-big" src="' + IMG + resimler[0] + '" alt="' + esc(baslik) + '"></div></div>' +
+        '<div class="r"><div><div class="et">' + esc(etiket) + '</div><h1 class="t">' + esc(baslik) + '</h1><div class="ml"><span class="bg">' + esc(N.c) + '</span><b style="font-weight:600">' + esc(bag) + '</b>' + (bagAlt ? '<span style="color:#5B6675">· ' + esc(bagAlt) + '</span>' : '') + '</div></div>' +
+        '<p class="d">' + esc(ac) + '</p>' +
+        (bs ? '<div class="mid"><div class="bs"><div class="k">BAŞKA SEÇENEKLER</div>' + bs + '</div></div>' : '<div class="mid"><div class="bs" style="visibility:hidden;height:0;padding:0;border:0"></div></div>') +
+        '<div class="bt"><div class="inf">' + (ara ? '<span><b>' + ara + '</b></span><i>·</i>' : '') + '<span>Fiyatlar <b>KDV hariç</b></span><i>·</i><a class="by" href="/UyeGiris">Bayi fiyatı için giriş yapın →</a></div><div class="bb"><a class="pr" href="#kpd-liste">Ölçü seç ↓</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, ' + m.productName + ' hakkında bilgi almak istiyorum. ' + location.href) + '">WhatsApp</a></div></div></div></div>';
     }
     function liste() {
       var h = '<div class="lw" id="kpd-liste"><div class="ls"><div class="sh"><div class="lh"><h2>Ölçü seç (mm)</h2><div class="fl">' +
-        FL.map(function (f) { return '<button type="button" data-f="' + f[0] + '" class="' + (S.f === f[0] ? 'on' : '') + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
+        (FL.length > 2 ? FL.map(function (f) { return '<button type="button" data-f="' + esc(f[0]) + '" class="' + (S.f === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>'; }).join('') : '') + '</div></div>' +
         '<div class="rw hd">' + kol.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '<span>Stok kodu</span><span>Teslim</span><span>Fiyat</span><span>Adet · sepet</span></div></div><div class="tw"><div class="tb">';
       S.rows.forEach(function (r, i) {
         if (!ok(r)) return;
@@ -129,14 +179,14 @@
       });
       var nt = S.rows.filter(function (r) { return r.teklif; }).length;
       h += '</div></div><div class="nt" style="padding:10px 16px">Fiyatlar adet başına · TL karşılığı günün kuruyla, kesin tutar sepette</div><div class="ft"><span>Bayi misiniz? <a href="/UyeGiris">Giriş yapın, bayi fiyatlarını görün</a></span>' + (nt ? '<button type="button" data-wa="1">' + nt + ' ölçü için WhatsApp\'tan teklif iste</button>' : '') + '</div></div>' +
-        '<aside class="sp"><div class="k">TEKNİK RESİM</div><div class="czw crp" style="padding-top:' + kh + '%"><img src="' + CZ + '" alt="Teknik resim" style="top:' + (-kp[0] / kh * 100) + '%">' +
-        Object.keys(c.yazi || {}).map(function (k) { var y = c.yazi[k]; return '<span class="ov ' + (y[2] || '') + '" data-ov="' + k + '" style="left:' + y[0] + '%;top:' + y[1] + '%"></span>'; }).join('') + '</div>' +
-        '<div class="lg">' + (c.lejant || []).map(function (l) { return '<b>' + esc(l[0]) + '</b><span>' + esc(l[1]) + '</span>'; }).join('') + '</div><div class="sel" id="kpd-sel">Satırın üzerine gelin, ölçüler burada görünür.</div></aside></div>';
+        '<aside class="sp' + (CZ ? '' : ' nocz') + '"><div class="k">' + 'TEKNİK RESİM' + '</div>' + (czAd ? '<div class="czw crp" style="padding-top:' + kh + '%"><img src="' + CZ + '" alt="Teknik resim" style="top:' + (-kp[0] / kh * 100) + '%">' +
+        Object.keys(yazi).filter(function (k) { return kol.indexOf(k) >= 0; }).map(function (k) { var y = yazi[k]; return '<span class="ov ' + y[2] + '" data-ov="' + esc(k) + '" style="left:' + y[0] + '%;top:' + y[1] + '%"></span>'; }).join('') + '</div>' : (CZ ? '<img src="' + CZ + '" alt="Ölçü tablosu">' : '')) +
+        '<div class="lg">' + lejant.map(function (l) { return '<b>' + esc(l[0]) + '</b><span>' + esc(l[1]) + '</span>'; }).join('') + '</div><div class="sel" id="kpd-sel">Satırın üzerine gelin, ölçüler burada görünür.</div></aside></div>';
       return h;
     }
     function genel() {
-      if (!T.gen) return '';
-      var tr = [].map.call(T.gen.querySelectorAll('tr'), function (x) { var c2 = x.children; return '<tr><th>' + esc(c2[0].textContent.trim()) + '</th><td>' + esc((c2[1] || c2[0]).textContent.trim()) + '</td></tr>'; }).join('');
+      if (!gen) return '';
+      var tr = [].map.call(gen.querySelectorAll('tr'), function (x) { var c2 = x.children; return '<tr><th>' + esc(c2[0].textContent.trim()) + '</th><td>' + esc((c2[1] || c2[0]).textContent.trim()) + '</td></tr>'; }).join('');
       return '<div class="gz"><div><h2>Genel özellikler</h2><table>' + tr + '</table></div></div>';
     }
     function cizBar() {
@@ -145,17 +195,24 @@
       bar.innerHTML = '<div class="in"><span>Sepette <b>' + n + ' ölçü</b> · <b>' + eur(t) + '</b> <span style="color:#C9D4E5">(≈ ' + tl(tt) + ') KDV hariç</span></span><a href="/checkout">Sepete git →</a></div>';
     }
     var kuy = document.querySelector('.ProductDetail .kuy');
-    function render() { root.innerHTML = hero() + liste() + '<div id="kpd-kuy" class="kuyw"></div>' + genel(); if (kuy) root.querySelector('#kpd-kuy').appendChild(kuy); cizBar(); }
-
+    function hiza() {
+      var bs = root.querySelector('.bs'), ls = root.querySelector('.lw .ls'), sp = root.querySelector('.lw .sp'), d = root.querySelector('p.d'); if (!bs || !ls) return;
+      var K = root.getBoundingClientRect(), W = Math.round(K.width - PANEL - 20);
+      if (window.innerWidth > 1200 && W > 760) { ls.style.flex = '0 0 ' + W + 'px'; if (sp) { sp.style.flex = '0 0 ' + PANEL + 'px'; sp.style.maxWidth = PANEL + 'px'; } } else { ls.style.flex = ''; if (sp) { sp.style.flex = ''; sp.style.maxWidth = ''; } }
+      var R = ls.getBoundingClientRect().right;
+      bs.style.width = Math.max(320, Math.round(R - bs.getBoundingClientRect().left)) + 'px'; bs.style.maxWidth = 'none';
+      if (d) d.style.maxWidth = Math.max(300, Math.round(R - d.getBoundingClientRect().left)) + 'px';
+    }
+    function render() { root.innerHTML = hero() + liste() + '<div id="kpd-kuy" class="kuyw"></div>' + genel(); if (kuy) root.querySelector('#kpd-kuy').appendChild(kuy); cizBar(); hiza(); }
     root.addEventListener('mouseover', function (e) {
       var w = e.target.closest && e.target.closest('.rw[data-r]'); var el = document.getElementById('kpd-sel'); if (!w || !el) return;
       var r = S.rows[+w.dataset.r]; var V = {}; kol.forEach(function (k, j) { V[k] = r.v[j]; });
-      [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { var k = o.dataset.ov; if (V[k] != null) { o.textContent = k + ' ' + V[k]; o.style.display = 'block'; } });
-      el.innerHTML = '<b>' + esc(r.v[0]) + ' · L ' + esc(V.L || '') + ' mm</b><br>' + kol.slice(2).map(function (k) { return k + ' <b>' + esc(V[k]) + '</b>'; }).join(' · ');
+      [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { var k = o.dataset.ov; if (V[k] != null && V[k] !== '–') { o.textContent = k + ' ' + V[k]; o.style.display = 'block'; } else o.style.display = 'none'; });
+      el.innerHTML = '<b>' + esc(r.v[0]) + (V.L ? ' · L ' + esc(V.L) + ' mm' : '') + '</b><br>' + kol.slice(1).filter(function (k) { return k !== 'L'; }).map(function (k) { return esc(k) + ' <b>' + esc(V[k]) + '</b>'; }).join(' · ');
     });
     root.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.im != null && root.contains(b) && b.closest('.th')) { var i = +b.dataset.im; document.getElementById('kpd-big').src = IMG + resimler[i]; [].forEach.call(root.querySelectorAll('.th button'), function (x) { x.classList.toggle('on', x === b); }); return; }
+      if (b.dataset.im != null && b.closest('.th')) { var i = +b.dataset.im; document.getElementById('kpd-big').src = IMG + resimler[i]; [].forEach.call(root.querySelectorAll('.th button'), function (x) { x.classList.toggle('on', x === b); }); return; }
       if (b.dataset.f) { S.f = b.dataset.f; render(); return; }
       if (b.dataset.q) { var r = S.rows[+b.dataset.i]; r.adet = Math.max(1, r.adet + (+b.dataset.q)); render(); return; }
       if (b.dataset.tk) { var t = S.rows[+b.dataset.tk]; t.teklif = !t.teklif; render(); return; }
@@ -170,21 +227,13 @@
         window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, ' + m.productName + ' için fiyat teklifi istiyorum:\n' + sec + '\n' + location.href), '_blank');
       }
     });
-    function hiza() {
-      var bs = root.querySelector('.bs'), ls = root.querySelector('.lw .ls'), sp = root.querySelector('.lw .sp'), d = root.querySelector('p.d'); if (!bs || !ls) return;
-      var K = root.getBoundingClientRect(), W = Math.round(K.width - PANEL - 20);
-      if (window.innerWidth > 1200 && W > 760) { ls.style.flex = '0 0 ' + W + 'px'; if (sp) { sp.style.flex = '0 0 ' + PANEL + 'px'; sp.style.maxWidth = PANEL + 'px'; } } else { ls.style.flex = ''; if (sp) { sp.style.flex = ''; sp.style.maxWidth = ''; } }
-      var R = ls.getBoundingClientRect().right;
-      bs.style.width = Math.max(320, Math.round(R - bs.getBoundingClientRect().left)) + 'px'; bs.style.maxWidth = 'none';
-      if (d) d.style.maxWidth = Math.max(300, Math.round(R - d.getBoundingClientRect().left)) + 'px';
-    }
-    var _r = render; render = function () { _r(); hiza(); }; window.addEventListener('resize', hiza);
+    window.addEventListener('resize', hiza);
     render();
     anchor.parentNode.insertBefore(root, anchor); hiza(); setTimeout(hiza, 250); setTimeout(hiza, 1200); window.addEventListener('load', hiza);
     anchor.style.display = 'none';
     var bz = document.getElementById('BenzerUrunDiv'); if (bz) { var w = document.createElement('div'); w.className = 'bz'; w.appendChild(bz); root.parentNode.insertBefore(w, root.nextSibling); }
   }
-  function go() { try { build(); } catch (e) { window.__tdErr = String(e); } }
+  function go() { try { build(); } catch (e) { window.__tdErr = String(e && e.stack || e); } }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
-  var k = 0, t = setInterval(function () { go(); if (++k > 20 || document.getElementById('kpd')) clearInterval(t); }, 300);
+  var k = 0, t = setInterval(function () { go(); if (++k > 30 || document.getElementById('kpd')) clearInterval(t); }, 300);
 })();
