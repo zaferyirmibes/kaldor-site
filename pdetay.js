@@ -3,19 +3,40 @@
   var BASE = ((document.currentScript && document.currentScript.src) || '').replace(/[^\/]*$/, '');
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
   var PFU = '/kaldor-pro-kati-karbur-parmak-freze-', CFU = '/kaldor-core-kati-karbur-parmak-freze-';
+  /* Parmak freze (989–996): 4 ağız (çelik/paslanmaz/sert) ve 2 ağız (alüminyum) aileleri; ölçüler ürünlerin "Teknik ölçüler" tablosundan [L1, Sap D, L] */
+  var O4 = { '010-050': [3, 4, 50], '015-050': [4, 4, 50], '020-050': [6, 4, 50], '025-050': [8, 4, 50], '030-050': [8, 4, 50], '035-050': [10, 4, 50], '040-050': [12, 4, 50], '050-050': [15, 6, 50], '060-050': [15, 6, 50], '070-060': [20, 8, 60], '080-060': [20, 8, 60], '100-075': [25, 10, 75], '120-075': [30, 12, 75], '140-080': [40, 14, 80], '160-100': [45, 16, 100], '180-100': [45, 18, 100], '200-100': [50, 20, 100] };
+  var O2 = { '010-050': [3, 4, 50], '015-050': [4, 4, 50], '020-050': [6, 4, 50], '025-050': [7, 4, 50], '030-050': [10, 4, 50], '035-050': [9, 4, 50], '040-050': [12, 4, 50], '050-050': [15, 6, 50], '060-050': [15, 6, 50], '070-060': [20, 8, 60], '080-060': [20, 8, 60], '090-075': [25, 10, 75], '100-075': [25, 10, 75], '120-075': [30, 12, 75], '140-080': [40, 14, 80], '160-100': [45, 16, 100], '180-100': [45, 18, 100], '200-100': [50, 20, 100] };
+  var YZ = { d1: [0, 25, 'l'], d: [100, 25, 'r'], l1: [27, 64], l: [50, 85] };
+  var MAT = {
+    celik: { ad: 'Çelik', bas: 'Çelik', alt: '(ISO P)', iso: 'P', r: '#1E6CB5', y: '#fff', acik: 'Çelik işleme için' },
+    paslanmaz: { ad: 'Paslanmaz çelik', bas: 'Paslanmaz', alt: '(ISO M)', iso: 'M', r: '#F2D500', y: '#0E1A2B', acik: 'Paslanmaz çelik işleme için' },
+    'sert-celik': { ad: 'Sertleştirilmiş çelik', bas: 'Sert Çelik', alt: '(ISO H)', iso: 'H', r: '#67707B', y: '#fff', acik: 'Sertleştirilmiş çelik işleme için' },
+    aluminyum: { ad: 'Alüminyum', bas: 'Alüminyum', alt: 've demir dışı metaller', iso: 'N', r: '#237A3B', y: '#fff', acik: 'Alüminyum ve demir dışı metaller için' }
+  };
+  var DIGER = { celik: 'Çelik', paslanmaz: 'Paslanmaz', 'sert-celik': 'Sertleştirilmiş çelik', aluminyum: 'Alüminyum' };
+  function pf(seri, mk, resim, cizim) {
+    var M = MAT[mk], al = mk === 'aluminyum', pro = seri === 'PRO', U = pro ? PFU : CFU;
+    var n = al ? 18 : 17, agiz = al ? 2 : 4;
+    return {
+      etiket: 'KALDOR ' + seri + ' · KARBÜR', baslik: 'Parmak Freze · ' + agiz + ' Ağız · ' + M.bas,
+      iso: M.iso, isoRenk: M.r, isoYazi: M.y, mat: M.ad, matAlt: M.alt,
+      aciklama: M.acik + ' ' + agiz + ' ağızlı karbür parmak freze. ' + (pro ? 'Avrupa karbüründen üretilir' : 'Genel işler için ekonomik seri') + '; Ø1–Ø20 mm arasında ' + n + ' ölçü.',
+      resim: resim, cizim: cizim, cizimNet: al ? 'pf-cizim-2agiz.png' : 'pf-cizim-4agiz.png',
+      diger: Object.keys(DIGER).filter(function (k) { return k !== mk; }).map(function (k) { return [DIGER[k], U + k]; }),
+      alt: pro ? ['Daha ekonomik:', 'Aynı ürünün CORE serisi →', CFU + mk] : ['Daha yüksek performans:', 'Aynı ürünün PRO serisi →', PFU + mk],
+      yazi: YZ, olcu: al ? O2 : O4
+    };
+  }
+  var C4 = 'kaldor-pro-kati-karbur-parmak-freze-ce-b-ac6b.jpg', C2 = 'kaldor-pro-kati-karbur-parmak-freze-al-4c932b.jpg';
   var CFG = {
-    996: {
-      etiket: 'KALDOR PRO · KARBÜR', baslik: 'Parmak Freze · 2 Ağız · Alüminyum',
-      iso: 'N', isoRenk: '#237A3B', isoYazi: '#fff', mat: 'Alüminyum', matAlt: 've demir dışı metaller',
-      aciklama: 'Alüminyum ve demir dışı metaller için 2 ağızlı karbür parmak freze. Avrupa karbüründen üretilir; Ø1–Ø20 mm arasında 18 ölçü.',
-      resim: 'kaldor-pro-kati-karbur-parmak-freze-al-b-4f64.jpg', cizim: 'kaldor-pro-kati-karbur-parmak-freze-al-4c932b.jpg', cizimNet: 'pf-cizim-2agiz.png',
-      diger: [['Çelik', PFU + 'celik'], ['Paslanmaz', PFU + 'paslanmaz'], ['Sertleştirilmiş çelik', PFU + 'sert-celik']],
-      ekonomik: CFU + 'aluminyum',
-      /* teknik resimdeki ölçü yazılarının yeri (% x, % y; 'l' sola, 'r' sağa yaslı) */
-      yazi: { d1: [0, 25, 'l'], d: [100, 25, 'r'], l1: [27, 64], l: [50, 85] },
-      /* stok kodu: [L1 kesim boyu, D sap, L toplam] */
-      olcu: { '010-050': [3, 4, 50], '015-050': [4, 4, 50], '020-050': [6, 4, 50], '025-050': [7, 4, 50], '030-050': [10, 4, 50], '035-050': [9, 4, 50], '040-050': [12, 4, 50], '050-050': [15, 6, 50], '060-050': [15, 6, 50], '070-060': [20, 8, 60], '080-060': [20, 8, 60], '090-075': [25, 10, 75], '100-075': [25, 10, 75], '120-075': [30, 12, 75], '140-080': [40, 14, 80], '160-100': [45, 16, 100], '180-100': [45, 18, 100], '200-100': [50, 20, 100] }
-    }
+    991: pf('PRO', 'celik', 'kaldor-pro-kati-karbur-parmak-freze-ce-eb62a0.jpg', C4),
+    993: pf('PRO', 'paslanmaz', 'kaldor-pro-kati-karbur-parmak-freze-pa--4d4f-.jpg', C4),
+    995: pf('PRO', 'sert-celik', 'kaldor-pro-kati-karbur-parmak-freze-se-e-b3fe.jpg', C4),
+    996: pf('PRO', 'aluminyum', 'kaldor-pro-kati-karbur-parmak-freze-al-b-4f64.jpg', C2),
+    989: pf('CORE', 'celik', 'kaldor-core-kati-karbur-parmak-freze-c-874d-7.jpg', C4),
+    990: pf('CORE', 'paslanmaz', 'kaldor-core-kati-karbur-parmak-freze-p-d5-452.jpg', C4),
+    992: pf('CORE', 'sert-celik', 'kaldor-core-kati-karbur-parmak-freze-s-e-4974.jpg', C4),
+    994: pf('CORE', 'aluminyum', 'kaldor-core-kati-karbur-parmak-freze-a-5-fe03.jpg', C2)
   };
   var WA = '905013335887';
 
@@ -28,14 +49,14 @@
     '#kpd .h{display:flex;flex-wrap:wrap;gap:28px;align-items:stretch}' +
     '#kpd .g{flex:1 1 460px;max-width:570px;min-width:0;display:flex;gap:10px;align-items:flex-start}' +
     '#kpd .th{display:flex;flex-direction:column;gap:10px;flex:none}#kpd .th button{width:76px;height:76px;padding:0;border-radius:8px;border:2px solid #E3E7EE;background:#fff;cursor:pointer;overflow:hidden}#kpd .th button.on{border-color:#1F4E8C}#kpd .th img{width:100%;height:100%;object-fit:contain}' +
-    '#kpd .big{flex:1 1 auto;min-width:0;background:#fff;border:1px solid #E3E7EE;border-radius:12px;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}#kpd .big img{width:100%;height:100%;object-fit:contain}#kpd .big{position:relative}#kpd .big .zm{position:absolute;inset:0;clip-path:inset(30% 18% 18% 18%);transform:scale(1.35);transform-origin:50% 56%;pointer-events:none;filter:contrast(1.25) saturate(1.05)}#kpd .big img.cz{padding:6px;background:#fff}' +
+    '#kpd .big{flex:1 1 auto;min-width:0;background:#fff;border:1px solid #E3E7EE;border-radius:12px;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}#kpd .big img{width:100%;height:100%;object-fit:contain}#kpd .big{position:relative}#kpd .big .zm{position:absolute;inset:0;clip-path:inset(30% 18% 18% 18%);transform:scale(1.2);transform-origin:50% 56%;pointer-events:none;filter:contrast(1.25) saturate(1.05)}#kpd .big img.cz{padding:6px;background:#fff}' +
     '#kpd .r{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}' +
     '#kpd .et{font-size:12px;font-weight:700;letter-spacing:.08em;color:#5B6675}#kpd h1.t{margin:6px 0 8px;font-size:30px;line-height:1.2;font-weight:800;color:#14284B}' +
     '#kpd .iso{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;font-weight:700;font-size:13px}' +
     '#kpd .ml{display:flex;align-items:center;gap:8px;font-size:14px}#kpd p.d{margin:0;max-width:600px;font-size:15px;line-height:1.6;color:#36414F}#kpd .mid{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}' +
     '#kpd .cz{flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:10px 14px;max-width:520px}#kpd .cz img{width:300px;max-width:100%;height:130px;object-fit:cover}' +
     '#kpd .lg{display:grid;grid-template-columns:26px auto;gap:5px 8px;font-size:13px;color:#5B6675}#kpd .lg b{color:#0E1A2B}' +
-    '#kpd .bt{margin-top:auto;display:flex;flex-direction:column;gap:12px}#kpd .bb{display:flex;gap:10px;flex-wrap:wrap}' +
+    '#kpd .bt{margin-top:10px;display:flex;flex-direction:column;gap:12px}#kpd .bb{display:flex;gap:10px;flex-wrap:wrap}' +
     '#kpd a.pr{flex:none;padding:0 26px;height:48px;border-radius:8px;background:#14284B;color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;font-weight:700}' +
     '#kpd a.wa{height:48px;padding:0 16px;border:1px solid #D5DBE4;border-radius:8px;background:#fff;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;color:#1A6B3A}' +
     '#kpd .bs{flex:0 1 auto;max-width:600px;background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#5B6675}#kpd .bs .k{font-size:11.5px;font-weight:700;letter-spacing:.06em}' +
@@ -60,7 +81,7 @@
     var tes = ''; var te = [].slice.call(document.querySelectorAll('.ProductDetail div')).filter(function (e) { return e.children.length < 3 && /Tahmini teslimat/.test(e.textContent); }).pop();
     if (te) { var mm = te.textContent.match(/(\d+)\s*gün/); if (mm) tes = mm[1]; }
     var rows = (m.products || []).map(function (p) {
-      var key = String(p.stokKodu).split('-').slice(-2).join('-'); var o = c.olcu[key] || ['–', '–', '–'];
+      var key = String(p.stokKodu).replace(/-C$/, '').split('-').slice(-2).join('-'); var o = c.olcu[key] || ['–', '–', '–'];
       var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
       var d1 = parseFloat(String(lbl[p.id] || '').replace('Ø', '').replace(',', '.')) || 0;
       return { id: p.id, ad: lbl[p.id] || p.stokKodu, d1: d1, l1: o[0], d: o[1], l: o[2], kod: p.stokKodu, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : tes, fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
@@ -79,11 +100,11 @@
         '<div class="big"><img id="kpd-big" src="' + IMG + c.resim + '" alt="' + esc(c.baslik) + '"><img class="zm" id="kpd-zm" src="' + IMG + c.resim + '" alt=""><img class="cz" id="kpd-bigcz" src="' + CZ + '" alt="Teknik resim" style="display:none"></div></div>' +
         '<div class="r"><div><div class="et">' + esc(c.etiket) + '</div><h1 class="t">' + esc(c.baslik) + '</h1><div class="ml"><span class="iso" style="background:' + c.isoRenk + ';color:' + c.isoYazi + '">' + c.iso + '</span><b style="font-weight:600">' + esc(c.mat) + '</b><span style="color:#5B6675">' + esc(c.matAlt) + '</span></div></div>' +
         '<p class="d">' + esc(c.aciklama) + '</p>' +
-        '<div class="mid"><div class="bs"><div class="k">BAŞKA SEÇENEKLER</div><div class="ln"><span>Farklı malzeme için:</span>' + diger + '</div><div class="ln"><span>Daha ekonomik:</span><a href="' + c.ekonomik + '">Aynı ürünün CORE serisi →</a></div></div></div>' +
+        '<div class="mid"><div class="bs"><div class="k">BAŞKA SEÇENEKLER</div><div class="ln"><span>Farklı malzeme için:</span>' + diger + '</div><div class="ln"><span>' + c.alt[0] + '</span><a href="' + c.alt[2] + '">' + c.alt[1] + '</a></div></div></div>' +
         '<div class="bt"><div class="inf"><span>Fiyatlar <b>KDV hariç</b></span><i>·</i><a class="by" href="/UyeGiris">Bayi fiyatı için giriş yapın →</a></div><div class="bb"><a class="pr" href="#kpd-liste">Ölçü seç ↓</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, ' + m.productName + ' hakkında bilgi almak istiyorum. ' + location.href) + '">WhatsApp</a></div></div></div></div>';
     }
     function liste() {
-      var h = '<div class="lw" id="kpd-liste"><div class="ls"><div class="sh"><div class="lh"><h2>Ölçü seç</h2><div class="fl">' +
+      var h = '<div class="lw" id="kpd-liste"><div class="ls"><div class="sh"><div class="lh"><h2>Ölçü seç (mm)</h2><div class="fl">' +
         FL.map(function (f) { return '<button type="button" data-f="' + f[0] + '" class="' + (S.f === f[0] ? 'on' : '') + '">' + f[1] + '</button>'; }).join('') + '</div></div>' +
         '<div class="rw hd"><span>Ø D1</span><span>L1</span><span>Sap Ø D</span><span>L</span><span>Stok kodu</span><span>Teslim</span><span>Fiyat</span><span>Adet · sepet</span></div></div>' +
         '<div class="tw"><div class="tb">';
@@ -97,7 +118,7 @@
           '<div class="ac">' + q + act + '</div></div>';
       });
       var nt = S.rows.filter(function (r) { return r.teklif; }).length;
-      h += '</div></div><div class="nt" style="padding:10px 16px">Ölçüler mm · fiyatlar adet başına · TL karşılığı günün kuruyla, kesin tutar sepette · Fiyatsız ölçülerde adet girip "Teklif iste" ile listeye ekleyin, hepsini tek mesajla gönderin</div><div class="ft"><span>Bayi misiniz? <a href="/UyeGiris">Giriş yapın, bayi fiyatlarını görün</a></span>' + (nt ? '<button type="button" data-wa="1">' + nt + ' ölçü için WhatsApp\'tan teklif iste</button>' : '') + '</div></div>' +
+      h += '</div></div><div class="nt" style="padding:10px 16px">Fiyatlar adet başına · TL karşılığı günün kuruyla, kesin tutar sepette · Fiyatsız ölçülerde adet girip "Teklif iste" ile listeye ekleyin, hepsini tek mesajla gönderin</div><div class="ft"><span>Bayi misiniz? <a href="/UyeGiris">Giriş yapın, bayi fiyatlarını görün</a></span>' + (nt ? '<button type="button" data-wa="1">' + nt + ' ölçü için WhatsApp\'tan teklif iste</button>' : '') + '</div></div>' +
         '<aside class="sp"><div class="k">TEKNİK RESİM</div><div class="czw"><img src="' + CZ + '" alt="Teknik resim">' + ['d1', 'd', 'l1', 'l'].map(function (k) { var y = (c.yazi || {})[k]; return y ? '<span class="ov ' + (y[2] || '') + '" data-ov="' + k + '" style="left:' + y[0] + '%;top:' + y[1] + '%"></span>' : ''; }).join('') + '</div><div class="lg"><b>D1</b><span>Kesici çap</span><b>L1</b><span>Kesim boyu</span><b>D</b><span>Sap çapı</span><b>L</b><span>Toplam boy</span></div><div class="sel" id="kpd-sel">Satırın üzerine gelin, ölçüler burada görünür.</div></aside></div>';
       return h;
     }
