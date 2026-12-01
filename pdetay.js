@@ -4,8 +4,11 @@
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
   var PFU = '/kaldor-pro-kati-karbur-parmak-freze-', CFU = '/kaldor-core-kati-karbur-parmak-freze-';
   /* Parmak freze (989–996): 4 ağız (çelik/paslanmaz/sert) ve 2 ağız (alüminyum) aileleri; ölçüler ürünlerin "Teknik ölçüler" tablosundan [L1, Sap D, L] */
-  var O4 = { '010-050': [3, 4, 50], '015-050': [4, 4, 50], '020-050': [6, 4, 50], '025-050': [8, 4, 50], '030-050': [8, 4, 50], '035-050': [10, 4, 50], '040-050': [12, 4, 50], '050-050': [15, 6, 50], '060-050': [15, 6, 50], '070-060': [20, 8, 60], '080-060': [20, 8, 60], '100-075': [25, 10, 75], '120-075': [30, 12, 75], '140-080': [40, 14, 80], '160-100': [45, 16, 100], '180-100': [45, 18, 100], '200-100': [50, 20, 100] };
+  var O4 = { '010-050': [3, 4, 50], '015-050': [4, 4, 50], '020-050': [6, 4, 50], '025-050': [8, 4, 50], '030-050': [8, 4, 50], '035-050': [10, 4, 50], '040-050': [12, 4, 50], '050-050': [15, 6, 50], '060-050': [15, 6, 50], '070-060': [20, 8, 60], '080-060': [20, 8, 60], '100-075': [25, 10, 75], '120-075': [30, 12, 75], '140-080': [40, 14, 80], '160-100': [50, 16, 100], '180-100': [45, 18, 100], '200-100': [50, 20, 100] };
   var O2 = { '010-050': [3, 4, 50], '015-050': [4, 4, 50], '020-050': [6, 4, 50], '025-050': [7, 4, 50], '030-050': [10, 4, 50], '035-050': [9, 4, 50], '040-050': [12, 4, 50], '050-050': [15, 6, 50], '060-050': [15, 6, 50], '070-060': [20, 8, 60], '080-060': [20, 8, 60], '090-075': [25, 10, 75], '100-075': [25, 10, 75], '120-075': [30, 12, 75], '140-080': [40, 14, 80], '160-100': [45, 16, 100], '180-100': [45, 18, 100], '200-100': [50, 20, 100] };
+  /* CORE (Jinoo Economy) kesim boyları teklifteki Description'dan: Ø6 18, Ø8 24, Ø10 30, Ø12 36, Ø16 45 (Ø4 12); diğer ölçüler PRO ile aynı */
+  function core(o) { var c = {}; for (var k in o) c[k] = o[k].slice(); var L1 = { '040-050': 12, '060-050': 18, '080-060': 24, '100-075': 30, '120-075': 36, '160-100': 45 }; for (var k in L1) if (c[k]) c[k][0] = L1[k]; return c; }
+  var O4C = core(O4), O2C = core(O2);
   var YZ = { d1: [0, 25, 'l'], d: [100, 25, 'r'], l1: [27, 64], l: [50, 85] };
   var MAT = {
     celik: { ad: 'Çelik', bas: 'Çelik', alt: '(ISO P)', iso: 'P', r: '#1E6CB5', y: '#fff', acik: 'Çelik işleme için' },
@@ -14,29 +17,29 @@
     aluminyum: { ad: 'Alüminyum', bas: 'Alüminyum', alt: 've demir dışı metaller', iso: 'N', r: '#237A3B', y: '#fff', acik: 'Alüminyum ve demir dışı metaller için' }
   };
   var DIGER = { celik: 'Çelik', paslanmaz: 'Paslanmaz', 'sert-celik': 'Sertleştirilmiş çelik', aluminyum: 'Alüminyum' };
-  function pf(seri, mk, resim, cizim) {
+  function pf(seri, mk, resim, cizim, ag) {
     var M = MAT[mk], al = mk === 'aluminyum', pro = seri === 'PRO', U = pro ? PFU : CFU;
-    var n = al ? 18 : 17, agiz = al ? 2 : 4;
+    var n = al ? 18 : 17, agiz = ag || (al ? 2 : 4);
     return {
       etiket: 'KALDOR ' + seri + ' · KARBÜR', baslik: 'Parmak Freze · ' + agiz + ' Ağız · ' + M.bas,
       iso: M.iso, isoRenk: M.r, isoYazi: M.y, mat: M.ad, matAlt: M.alt,
       aciklama: M.acik + ' ' + agiz + ' ağızlı karbür parmak freze. ' + (pro ? 'Avrupa karbüründen üretilir' : 'Genel işler için ekonomik seri') + '; Ø1–Ø20 mm arasında ' + n + ' ölçü.',
-      resim: resim, cizim: cizim, cizimNet: al ? 'pf-cizim-2agiz.png' : 'pf-cizim-4agiz.png',
+      resim: resim, cizim: cizim, cizimNet: agiz === 2 ? 'pf-cizim-2agiz.png' : 'pf-cizim-4agiz.png',
       diger: Object.keys(DIGER).filter(function (k) { return k !== mk; }).map(function (k) { return [DIGER[k], U + k]; }),
       alt: pro ? ['Daha ekonomik:', 'Aynı ürünün CORE serisi →', CFU + mk] : ['Daha yüksek performans:', 'Aynı ürünün PRO serisi →', PFU + mk],
-      yazi: YZ, olcu: al ? O2 : O4
+      yazi: YZ, olcu: pro ? (al ? O2 : O4) : (al ? O2C : O4C)
     };
   }
   var C4 = 'kaldor-pro-kati-karbur-parmak-freze-ce-b-ac6b.jpg', C2 = 'kaldor-pro-kati-karbur-parmak-freze-al-4c932b.jpg';
   var CFG = {
-    991: pf('PRO', 'celik', 'kaldor-pro-kati-karbur-parmak-freze-ce-eb62a0.jpg', C4),
-    993: pf('PRO', 'paslanmaz', 'kaldor-pro-kati-karbur-parmak-freze-pa--4d4f-.jpg', C4),
-    995: pf('PRO', 'sert-celik', 'kaldor-pro-kati-karbur-parmak-freze-se-e-b3fe.jpg', C4),
-    996: pf('PRO', 'aluminyum', 'kaldor-pro-kati-karbur-parmak-freze-al-b-4f64.jpg', C2),
-    989: pf('CORE', 'celik', 'kaldor-core-kati-karbur-parmak-freze-c-874d-7.jpg', C4),
-    990: pf('CORE', 'paslanmaz', 'kaldor-core-kati-karbur-parmak-freze-p-d5-452.jpg', C4),
-    992: pf('CORE', 'sert-celik', 'kaldor-core-kati-karbur-parmak-freze-s-e-4974.jpg', C4),
-    994: pf('CORE', 'aluminyum', 'kaldor-core-kati-karbur-parmak-freze-a-5-fe03.jpg', C2)
+    991: pf('PRO', 'celik', 'kaldor-pro-karbur-parmak-freze-celik-fa5-40.jpg', C4),
+    993: pf('PRO', 'paslanmaz', 'kaldor-pro-karbur-parmak-freze-paslanm-fa-a17.jpg', C4),
+    995: pf('PRO', 'sert-celik', 'kaldor-pro-karbur-parmak-freze-sert-ce-875a69.jpg', C4),
+    996: pf('PRO', 'aluminyum', 'kaldor-pro-karbur-parmak-freze-aluminy-6ee-8b.jpg', C2, 4),
+    989: pf('CORE', 'celik', 'kaldor-core-karbur-parmak-freze-celik-4f-4fa.jpg', C4),
+    990: pf('CORE', 'paslanmaz', 'kaldor-core-karbur-parmak-freze-paslan-ff1-bc.jpg', C4),
+    992: pf('CORE', 'sert-celik', 'kaldor-core-karbur-parmak-freze-sert-c-e6-4f6.jpg', C4),
+    994: pf('CORE', 'aluminyum', 'kaldor-core-karbur-parmak-freze-alumin-36e9ce.jpg', C2, 3)
   };
   var WA = '905013335887';
 
@@ -49,7 +52,7 @@
     '#kpd .h{display:flex;flex-wrap:wrap;gap:28px;align-items:stretch}' +
     '#kpd .g{flex:1 1 460px;max-width:570px;min-width:0;display:flex;gap:10px;align-items:flex-start}' +
     '#kpd .th{display:flex;flex-direction:column;gap:10px;flex:none}#kpd .th button{width:76px;height:76px;padding:0;border-radius:8px;border:2px solid #E3E7EE;background:#fff;cursor:pointer;overflow:hidden}#kpd .th button.on{border-color:#1F4E8C}#kpd .th img{width:100%;height:100%;object-fit:contain}' +
-    '#kpd .big{flex:1 1 auto;min-width:0;background:#fff;border:1px solid #E3E7EE;border-radius:12px;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}#kpd .big img{width:100%;height:100%;object-fit:contain}#kpd .big{position:relative}#kpd .big .zm{position:absolute;inset:0;clip-path:inset(30% 18% 18% 18%);transform:scale(1.2);transform-origin:50% 56%;pointer-events:none;filter:contrast(1.25) saturate(1.05)}#kpd .big img.cz{padding:6px;background:#fff}' +
+    '#kpd .big{flex:1 1 auto;min-width:0;background:#fff;border:1px solid #E3E7EE;border-radius:12px;overflow:hidden;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}#kpd .big img{width:100%;height:100%;object-fit:contain}#kpd .big{position:relative}#kpd .big .zm{position:absolute;inset:0;clip-path:inset(30% 41.5% 17% 41.5%);transform:scale(1.55);transform-origin:50% 56%;pointer-events:none;filter:contrast(1.05)}#kpd .big img.cz{padding:6px;background:#fff}' +
     '#kpd .r{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}' +
     '#kpd .et{font-size:12px;font-weight:700;letter-spacing:.08em;color:#5B6675}#kpd h1.t{margin:6px 0 8px;font-size:30px;line-height:1.2;font-weight:800;color:#14284B}' +
     '#kpd .iso{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;font-weight:700;font-size:13px}' +
