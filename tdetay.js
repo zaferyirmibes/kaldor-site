@@ -4,12 +4,12 @@
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
   var WA = '905013335887';
   var KH = 60, PANEL = 432; /* teknik resim alanı yüksekliği %60, panel 432 px; tablo = kalan genişlik; Başka seçenekler + açıklama sağ kenarı tablo ile hizalı */
-  var BAGM = { BT30: 'BT30 (MAS 403)', BT40: 'BT40 (MAS 403)', BT50: 'BT50 (MAS 403)', SK40: 'SK40 (DIN 69871)', SK50: 'SK50 (DIN 69871)', HSK63: 'HSK-A63 (DIN 69893)', HSK100: 'HSK-A100 (DIN 69893)' };
-  var CONNS = ['BT30', 'BT40', 'BT50', 'SK40', 'SK50', 'HSK63', 'HSK100'];
+  var BAGM = { BT30: 'BT30 (MAS 403)', BT40: 'BT40 (MAS 403)', BT50: 'BT50 (MAS 403)', SK40: 'SK40 (DIN 69871)', SK50: 'SK50 (DIN 69871)', HSK63: 'HSK-A63 (DIN 69893)', HSK100: 'HSK-A100 (DIN 69893)', BBT40: 'BBT40 çift temaslı (MAS 403)', BBT50: 'BBT50 çift temaslı (MAS 403)' };
+  var CONNS = ['BT30', 'BT40', 'BT50', 'BBT40', 'BBT50', 'SK40', 'SK50', 'HSK63', 'HSK100'];
   var TIP = [['mini', /Mini ER/i, 'Mini ER', 'mini ER pens tutucu'], ['er', /ER Pens/i, 'ER Pens', 'ER pens tutucu'], ['hid', /Hidrolik/i, 'Hidrolik', 'hidrolik tutucu'], ['shk', /Soğutma/i, 'Shrink soğutmalı', 'soğutma kanallı shrink tutucu'], ['shs', /Slim/i, 'Shrink Slim', 'slim shrink tutucu'], ['sh', /Shrink/i, 'Shrink', 'shrink tutucu'], ['wel', /Weldon/i, 'Weldon', 'Weldon tutucu'], ['bil', /Bilyalı/i, 'Bilyalı pens', 'bilyalı pens tutucu'], ['mal', /Malafa/i, 'Malafa', 'alın kamalı malafa tutucu'], ['vid', /Vidalı/i, 'Vidalı', 'vidalı tutucu']];
   var TSIRA = ['er', 'hid', 'sh', 'wel', 'shs', 'mal', 'bil', 'mini', 'shk', 'vid'];
   function coz(nm) {
-    var c = (nm.match(/^(BT30|BT40|BT50|SK40|SK50|HSK63|HSK100)\b/) || [])[1] || '';
+    var c = (nm.match(/^(BBT40|BBT50|BT30|BT40|BT50|SK40|SK50|HSK63|HSK100)\b/) || [])[1] || '';
     var s = /\bPRO\s*$/.test(nm) ? 'PRO' : (/\bCORE\s*$/.test(nm) ? 'CORE' : '');
     var t = null; for (var i = 0; i < TIP.length; i++) if (TIP[i][1].test(nm)) { t = TIP[i]; break; }
     var ad = nm.replace(c, '').replace(/\b(PRO|CORE)\s*$/, '').trim();
@@ -198,8 +198,9 @@
     function hiza() {
       var bs = root.querySelector('.bs'), ls = root.querySelector('.lw .ls'), sp = root.querySelector('.lw .sp'), d = root.querySelector('p.d'); if (!bs || !ls) return;
       var K = root.getBoundingClientRect(), W = Math.round(K.width - PANEL - 20);
-      if (window.innerWidth > 1200 && W > 760) { ls.style.flex = '0 0 ' + W + 'px'; if (sp) { sp.style.flex = '0 0 ' + PANEL + 'px'; sp.style.maxWidth = PANEL + 'px'; } } else { ls.style.flex = ''; if (sp) { sp.style.flex = ''; sp.style.maxWidth = ''; } }
-      var R = ls.getBoundingClientRect().right;
+      var gizli = sp && sp.classList.contains('nocz');
+      if (window.innerWidth > 1200 && W > 760 && !gizli) { ls.style.flex = '0 0 ' + W + 'px'; if (sp) { sp.style.flex = '0 0 ' + PANEL + 'px'; sp.style.maxWidth = PANEL + 'px'; } } else { ls.style.flex = ''; if (sp) { sp.style.flex = ''; sp.style.maxWidth = ''; } }
+      var R = (window.innerWidth > 1200 && W > 760) ? K.left + W : ls.getBoundingClientRect().right;
       bs.style.width = Math.max(320, Math.round(R - bs.getBoundingClientRect().left)) + 'px'; bs.style.maxWidth = 'none';
       if (d) d.style.maxWidth = Math.max(300, Math.round(R - d.getBoundingClientRect().left)) + 'px';
     }
