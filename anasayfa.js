@@ -2,7 +2,7 @@
    Sekme ürünleri kategori sayfasından okunur; yalnız açılan sekmenin kategorisi yüklenir. Ürün değiştirmek için TABS dizisini düzenle. */
 (function(){
   var TABS=[
-    ['Kesici Uçlar','kesici-uclar',[['cnmg-torna-uclari','cnmg-celik-genel'],['wnmg-torna-uclari','wnmg-celik-genel'],['cnmg-torna-uclari','cnmg-paslanmaz-genel'],['cnmg-torna-uclari','cnmg-dokme-demir-genel']]],
+    ['Kesici Uçlar','kesici-uclar',[['cnmg-torna-uclari','cnmg-celik-genel'],['cnmg-torna-uclari','cnmg-sertlestirilmis-celik-genel'],['cnmg-torna-uclari','cnmg-paslanmaz-genel'],['cnmg-torna-uclari','cnmg-dokme-demir-genel']]],
     ['Parmak Freze','parmak-frezeler',[['parmak-frezeler','kaldor-core-kati-karbur-parmak-freze-celik'],['parmak-frezeler','kaldor-pro-kati-karbur-parmak-freze-celik'],['parmak-frezeler','kaldor-core-kati-karbur-parmak-freze-paslanmaz'],['parmak-frezeler','kaldor-core-kati-karbur-parmak-freze-aluminyum']]],
     ['Takım Tutucular','tutucu',[['bt-40','pens-er-tutucu-core'],['bt-40','hidrolik-tutucu-core'],['bt-40','shrink-tutucu-core'],['bt-40','weldon-tutucu-core']]],
     ['Canlı Takımlar','bmt-canli-takimlar',[['bmt-canli-takimlar','tsugami-bmt65-90'],['bmt-canli-takimlar','tsugami-bmt65-0'],['bmt-canli-takimlar','mazak-bmt68-90'],['bmt-canli-takimlar','mazak-bmt68-0']]],
