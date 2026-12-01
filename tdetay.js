@@ -231,6 +231,7 @@
     window.addEventListener('resize', hiza);
     render();
     anchor.parentNode.insertBefore(root, anchor); hiza(); setTimeout(hiza, 250); setTimeout(hiza, 1200); window.addEventListener('load', hiza);
+    if (!kuy) { var kn = 0, kt = setInterval(function () { var q = document.querySelector('.ProductDetail .kuy'); if (q) { kuy = q; var h2 = root.querySelector('#kpd-kuy'); if (h2) h2.appendChild(q); clearInterval(kt); } else if (++kn > 60) clearInterval(kt); }, 250); }
     anchor.style.display = 'none';
     var bz = document.getElementById('BenzerUrunDiv'); if (bz) { var w = document.createElement('div'); w.className = 'bz'; w.appendChild(bz); root.parentNode.insertBefore(w, root.nextSibling); }
   }
