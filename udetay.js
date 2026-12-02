@@ -88,11 +88,15 @@
     if (!rows.length) return;
     var KUT = rows[0].kd > 1 ? rows[0].kd : 1;
     /* kolonlar */
+    var ICK = { C: { '06': '6,35', '09': '9,525', '12': '12,7', '16': '15,875', '19': '19,05', '25': '25,4' }, D: { '07': '6,35', '11': '9,525', '15': '12,7' }, W: { '06': '9,525', '08': '12,7' }, T: { '11': '6,35', '16': '9,525', '22': '12,7' }, S: { '09': '9,525', '12': '12,7', '15': '15,875', '19': '19,05', '25': '25,4' }, V: { '11': '6,35', '16': '9,525' } };
+    var SK = { '02': '2,38', 'T3': '3,97', '03': '3,18', '04': '4,76', '06': '6,35', '07': '7,94', '09': '9,52' };
     var kol = ['İşlem', 'Ölçü', 'IC', 's', 'r'].concat(EK.h || []).concat(['ap', 'fn']);
     kol.shift();
     rows.forEach(function (r) {
       var V = {}; V['İşlem'] = r.isl; V['Ölçü'] = r.olcu;
       ['IC', 's', 'r', 'ap', 'fn'].forEach(function (k) { var j = Dh.indexOf(k); V[k] = r.d && j >= 0 ? r.d[j] : '–'; });
+      /* tabloda satırı olmayan ölçüler: IC / s / r ISO koddan (ör. 15 04 08 → IC 12,7 · s 4,76 · r 0,8) */
+      var pc = String(r.olcu).split(/\s+/); if (pc.length === 3) { if (V.IC === '–' && ICK[N.f.charAt(0)] && ICK[N.f.charAt(0)][pc[0]]) V.IC = ICK[N.f.charAt(0)][pc[0]]; if (V.s === '–' && SK[pc[1]]) V.s = SK[pc[1]]; if (V.r === '–' && /^\d\d$/.test(pc[2]) && +pc[2] > 0) V.r = String(+pc[2] / 10).replace('.', ','); }
       var ek = (EK.v || {})[String(r.olcu).replace(/\s.*$/, '')]; (EK.h || []).forEach(function (k, j) { V[k] = ek && ek[j] ? ek[j] : '–'; });
       r.V = V; r.v = kol.map(function (k) { return V[k]; }); r.grp = r.isl;
     });
