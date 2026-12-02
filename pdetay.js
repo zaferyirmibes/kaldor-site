@@ -32,14 +32,14 @@
   }
   var C4 = 'kaldor-pro-kati-karbur-parmak-freze-ce-b-ac6b.jpg', C2 = 'kaldor-pro-kati-karbur-parmak-freze-al-4c932b.jpg';
   var CFG = {
-    991: pf('PRO', 'celik', 'kaldor-pro-karbur-parmak-freze-celik-fa5-40.jpg', C4),
-    993: pf('PRO', 'paslanmaz', 'kaldor-pro-karbur-parmak-freze-paslanm-fa-a17.jpg', C4),
-    995: pf('PRO', 'sert-celik', 'kaldor-pro-karbur-parmak-freze-sert-ce-875a69.jpg', C4),
-    996: pf('PRO', 'aluminyum', 'kaldor-pro-karbur-parmak-freze-aluminy-6ee-8b.jpg', C2, 4),
-    989: pf('CORE', 'celik', 'kaldor-core-karbur-parmak-freze-celik-4f-4fa.jpg', C4),
-    990: pf('CORE', 'paslanmaz', 'kaldor-core-karbur-parmak-freze-paslan-ff1-bc.jpg', C4),
-    992: pf('CORE', 'sert-celik', 'kaldor-core-karbur-parmak-freze-sert-c-e6-4f6.jpg', C4),
-    994: pf('CORE', 'aluminyum', 'kaldor-core-karbur-parmak-freze-alumin-36e9ce.jpg', C2, 3)
+    991: pf('PRO', 'celik', 'kaldor-pro-karbur-parmak-freze-celik--4d6e-.jpg', C4),
+    993: pf('PRO', 'paslanmaz', 'kaldor-pro-karbur-parmak-freze-paslanm-c6-af4.jpg', C4),
+    995: pf('PRO', 'sert-celik', 'kaldor-pro-karbur-parmak-freze-sert-ce-18c73f.jpg', C4),
+    996: pf('PRO', 'aluminyum', 'kaldor-pro-karbur-parmak-freze-aluminy-bd548c.jpg', C2, 4),
+    989: pf('CORE', 'celik', 'kaldor-core-karbur-parmak-freze-celik--a9ee8.jpg', C4),
+    990: pf('CORE', 'paslanmaz', 'kaldor-core-karbur-parmak-freze-paslan-8b-877.jpg', C4),
+    992: pf('CORE', 'sert-celik', 'kaldor-core-karbur-parmak-freze-sert-c-89e-4a.jpg', C4),
+    994: pf('CORE', 'aluminyum', 'kaldor-core-karbur-parmak-freze-alumin-8569d9.jpg', C2, 3)
   };
   var WA = '905013335887';
 
