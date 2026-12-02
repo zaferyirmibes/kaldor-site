@@ -17,7 +17,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function eur(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
   function tl(v) { return Math.round(v).toLocaleString('tr-TR') + ' TL'; }
-  function nk(s) { return String(s || '').toLocaleLowerCase('tr-TR').replace(/mm|ø|ø|\s|·|°|\./g, ''); }
+  function nk(s) { return String(s || '').toLocaleLowerCase('tr-TR').replace(/mm|ø|ø|\s|·|°|\.|\*/g, ''); }
   function sayi(s) { var x = parseFloat(String(s || '').replace(/[^\d,.]/g, '').replace(',', '.')); return isNaN(x) ? 0 : x; }
   var CSS = '#kpd{font-family:Inter,system-ui,sans-serif;color:#0E1A2B;margin:8px 0 28px}#kpd *{box-sizing:border-box}' +
     '#kpd .h{display:flex;flex-wrap:wrap;gap:28px;align-items:stretch}' +
@@ -149,7 +149,7 @@
     var kh = KH;
     var etiket = 'KALDOR' + (kalKod ? ' · ' + kalKod : ''), baslik = N.f + ' ' + N.tip + ' · ' + (N.mat || '');
     var ic = ISOC[N.iso] || ['#14284B', '#fff'];
-    function ikiSatir(x) { var mm = String(x || '').match(/^([^(]+?)\s*\(([^)]+)\)\s*$/); return mm ? esc(mm[1]) + '<small class="s2">' + esc(mm[2]) + '</small>' : esc(x); }
+    function ikiSatir(x) { var t = String(x || '').replace(/\s*\*\s*$/, '').trim(), mm = t.match(/^([^(]+?)\s*\(([^)]+)\)$/); return mm ? esc(mm[1]) + '<small class="s2">' + esc(mm[2]) + '</small>' : esc(t || '–'); }
 
     function hero() {
       var th = resimler.map(function (r, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" data-im="' + i + '" aria-label="Resim ' + (i + 1) + '"><img src="' + IMG + r + '" alt=""' + (i ? ' style="padding:4px"' : '') + '></button>'; }).join('');
