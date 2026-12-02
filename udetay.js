@@ -232,7 +232,7 @@
       var yan = mod !== 'alt', W = Math.round(K.width - P - 20);
       if (yan) { ls.style.flex = '0 0 ' + W + 'px'; if (sp) { sp.style.flex = '0 0 ' + P + 'px'; sp.style.maxWidth = P + 'px'; } } else { ls.style.flex = '1 1 100%'; if (sp) { sp.style.flex = '0 1 ' + PANEL + 'px'; sp.style.maxWidth = PANEL + 'px'; } }
       if (sp) { var hd = root.querySelector('.lw .rw.hd'), se = sp.querySelector('.sel'); sp.style.marginTop = '0px'; sp.style.top = '';
-        if (yan && hd) { var M = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - ls.getBoundingClientRect().top - (se ? se.getBoundingClientRect().top - sp.getBoundingClientRect().top : 0))); sp.style.marginTop = M + 'px'; sp.style.top = Math.max(12, Math.min(M, window.innerHeight - sp.offsetHeight - 8)) + 'px'; } else sp.style.marginTop = ''; }
+        if (yan && hd) { var lt = ls.getBoundingClientRect().top, M = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - lt - (se ? se.getBoundingClientRect().top - sp.getBoundingClientRect().top : 0))); if (lt < 0 && hiza.M != null) M = hiza.M; else hiza.M = M; /* başlık yapışıkken ölçme */ sp.style.marginTop = M + 'px'; sp.style.top = Math.max(12, Math.min(M, window.innerHeight - sp.offsetHeight - 8)) + 'px'; } else sp.style.marginTop = ''; }
       var R = yan ? K.left + W : ls.getBoundingClientRect().right;
       var bw = Math.round(R - bs.getBoundingClientRect().left);
       if (bw >= 460) { bs.style.width = bw + 'px'; bs.style.maxWidth = 'none'; if (d) d.style.maxWidth = Math.round(R - d.getBoundingClientRect().left) + 'px'; } else { bs.style.width = ''; bs.style.maxWidth = ''; if (d) d.style.maxWidth = ''; }
@@ -263,7 +263,7 @@
     root.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.im != null && b.closest('.th')) { var i = +b.dataset.im; document.getElementById('kpd-big').src = IMG + resimler[i]; [].forEach.call(root.querySelectorAll('.th button'), function (x) { x.classList.toggle('on', x === b); }); return; }
-      if (b.dataset.f) { S.f = b.dataset.f; render(); return; }
+      if (b.dataset.f) { S.f = b.dataset.f; render(); var lw = root.querySelector('.lw'); if (lw && lw.getBoundingClientRect().top < 0) window.scrollTo({ top: lw.getBoundingClientRect().top + window.pageYOffset - 12, behavior: 'smooth' }); return; }
       if (b.dataset.q) { var r = S.rows[+b.dataset.i]; r.kutu = Math.max(Math.ceil(r.mn / KUT) || 1, r.kutu + (+b.dataset.q)); render(); return; }
       if (b.dataset.tk) { var t = S.rows[+b.dataset.tk]; t.teklif = !t.teklif; render(); return; }
       if (b.dataset.add) {
