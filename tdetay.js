@@ -50,7 +50,7 @@
     '#kpd-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#14284B;color:#fff;padding:12px 16px;font-family:Inter,sans-serif;display:none}#kpd-bar .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}#kpd-bar a{height:40px;padding:0 18px;border-radius:8px;background:#fff;color:#14284B;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}';
 
   CSS += '#kpd .gz{margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}#kpd .gz>div{flex:1 1 420px;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:14px 16px}#kpd .gz h2{margin:0 0 10px;font-size:17px;font-weight:700}#kpd .gz table{width:100%;border-collapse:collapse;font-size:13.5px}#kpd .gz td,#kpd .gz th{text-align:left;padding:7px 8px;border-top:1px solid #EEF1F5;vertical-align:top}#kpd .gz th{color:#5B6675;font-weight:600;width:38%}' +
-    '#kpd .bg{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:5px;background:#14284B;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.03em}#kpd .crp{position:relative;overflow:hidden}#kpd .crp img{position:absolute;left:0;width:100%}#kpd .kuyw{margin-top:24px}#kpd .sp .lg{grid-template-columns:auto 1fr auto 1fr;column-gap:8px}#kpd .rw.hd{font-size:13.5px;font-weight:600;letter-spacing:.01em}#kpd .rw .ac{justify-content:flex-end}#kpd .rw.hd span:last-child{text-align:right}#kpd .lw .ls{flex:1 1 auto}#kpd .lw .sp{flex:1 1 380px;max-width:640px}#kpd .rw[data-r]{padding-top:9px;padding-bottom:9px}#kpd .rw[data-r]:nth-child(even){background:#FAFBFD}#kpd .sp .ov{font-size:13px;background:#fff;padding:1px 3px;line-height:1.1}#kpd .sp .ov.v{transform:translate(-50%,-50%) rotate(-90deg)}#kpd .tw .tb{min-width:0}@media(max-width:1500px){#kpd .lw .ls{flex:1 1 auto}}#kpd .not{font-size:13px;color:#8A5300;background:#FFF6E5;border-radius:6px;padding:6px 10px;align-self:flex-start}';
+    '#kpd .bg{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:5px;background:#14284B;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.03em}#kpd .crp{position:relative;overflow:hidden}#kpd .crp img{position:absolute;left:0;width:100%}#kpd .kuyw{margin-top:24px}#kpd .sp .lg{grid-template-columns:auto 1fr auto 1fr;column-gap:8px}#kpd .rw.hd{font-size:13.5px;font-weight:600;letter-spacing:.01em}#kpd .rw .ac{justify-content:flex-end}#kpd .rw.hd span:last-child{text-align:right}#kpd .lw .ls{flex:1 1 auto}#kpd .lw .sp{flex:1 1 380px;max-width:640px}#kpd .rw[data-r]{padding-top:9px;padding-bottom:9px}#kpd .rw[data-r]:nth-child(even){background:#FAFBFD}#kpd .sp .ov{font-size:10.5px;background:#fff;padding:0 1px;line-height:1.1;letter-spacing:-.1px;text-align:center;box-sizing:border-box;display:none}#kpd .sp .ov.v{transform:translate(-50%,-50%) rotate(-90deg)}#kpd .tw .tb{min-width:0}@media(max-width:1500px){#kpd .lw .ls{flex:1 1 auto}}#kpd .not{font-size:13px;color:#8A5300;background:#FFF6E5;border-radius:6px;padding:6px 10px;align-self:flex-start}';
   CSS += '#kpd .sp.nocz{display:none}';
   function build() {
     var m = window.productDetailModel, P = window.KTD_P; if (!m || !P || document.getElementById('kpd')) return;
@@ -137,8 +137,9 @@
     if (tw) satir.push(tw.s === 'PRO' ? ['Daha yüksek performans:', [['Aynı ürünün PRO serisi', tw.u]]] : ['Daha ekonomik:', [['Aynı ürünün CORE serisi', tw.u]]]);
     /* resimler */
     var resimler = (m.productImages || []).map(function (i) { var s = ''; for (var k in i) if (typeof i[k] === 'string' && /\.(jpg|png|webp)$/i.test(i[k])) { s = i[k]; break; } return s.split('/').pop(); }).filter(Boolean);
-    var czAd = me[3], kp0 = me[4] || 0; var CZ = czAd ? IMG + czAd : (resimler.length >= 3 ? IMG + resimler[resimler.length - 1] : '');
-    var yazi = {}; String(me[5] || '').split(';').forEach(function (s) { var a2 = s.split(':'); if (a2.length < 2) return; var b2 = a2[1].split(','); yazi[a2[0]] = [+b2[0], +b2[1], b2[2] === '1' ? 'v' : '']; });
+    var czAd = me[3]; var CZ = czAd ? IMG + czAd : (resimler.length >= 3 ? IMG + resimler[resimler.length - 1] : '');
+    var EXT = String(me[4] || '').split(',').map(Number); if (EXT.length < 5) EXT = [0, 0, 1200, 1200, 1200];
+    var yazi = {}; String(me[5] || '').split(';').forEach(function (s) { var a2 = s.split(':'); if (a2.length < 2) return; var b2 = a2[1].split(',').map(Number); yazi[a2[0]] = { x: b2[0], y: b2[1], v: b2[2] === 1, w: b2[3] || 14, h: b2[4] || 20 }; });
     var LJ = { L: 'Tutucu boyu', d: N.t === 'mal' ? 'Göbek çapı' : 'Sıkma çapı', D: (N.t === 'er' || N.t === 'mini') ? 'Gövde çapı' : 'Burun çapı', D1: (N.t === 'er' || N.t === 'mini') ? 'Somun çapı' : 'Gövde çapı', G: 'Boy ayar vidası dişi', M: N.t === 'mal' ? 'Malafa vidası' : 'Boy ayar vidası dişi', Sıkma: 'Pens sıkma aralığı' };
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [k, LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
@@ -150,7 +151,7 @@
     var root = document.createElement('div'); root.id = 'kpd';
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
     root.style.setProperty('--kc', kol.map(function (k, j) { return j ? (k.length <= 2 ? 'minmax(50px,.8fr)' : k.length <= 5 ? 'minmax(64px,1fr)' : 'minmax(92px,1.2fr)') : 'minmax(72px,1fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
-    var kp = [kp0, kp0 + KH], kh = KH;
+    var kh = KH;
     var etiket = 'KALDOR ' + (N.s ? N.s + ' · ' : '') + N.c, baslik = N.ad + ' · ' + N.c;
 
     function hero() {
@@ -179,8 +180,8 @@
       });
       var nt = S.rows.filter(function (r) { return r.teklif; }).length;
       h += '</div></div><div class="nt" style="padding:10px 16px">Fiyatlar adet başına · TL karşılığı günün kuruyla, kesin tutar sepette</div><div class="ft"><span>Bayi misiniz? <a href="/UyeGiris">Giriş yapın, bayi fiyatlarını görün</a></span>' + (nt ? '<button type="button" data-wa="1">' + nt + ' ölçü için WhatsApp\'tan teklif iste</button>' : '') + '</div></div>' +
-        '<aside class="sp' + (CZ ? '' : ' nocz') + '"><div class="k">' + 'TEKNİK RESİM' + '</div>' + (czAd ? '<div class="czw crp" style="padding-top:' + kh + '%"><img src="' + CZ + '" alt="Teknik resim" style="top:' + (-kp[0] / kh * 100) + '%">' +
-        Object.keys(yazi).filter(function (k) { return kol.indexOf(k) >= 0; }).map(function (k) { var y = yazi[k]; return '<span class="ov ' + y[2] + '" data-ov="' + esc(k) + '" style="left:' + y[0] + '%;top:' + y[1] + '%"></span>'; }).join('') + '</div>' : (CZ ? '<img src="' + CZ + '" alt="Ölçü tablosu">' : '')) +
+        '<aside class="sp' + (CZ ? '' : ' nocz') + '"><div class="k">' + 'TEKNİK RESİM' + '</div>' + (czAd ? '<div class="czw crp" style="padding-top:' + kh + '%"><img id="kpd-cz" src="' + CZ + '" alt="Teknik resim" style="max-width:none">' +
+        Object.keys(yazi).filter(function (k) { return kol.indexOf(k) >= 0; }).map(function (k) { var y = yazi[k]; return '<span class="ov' + (y.v ? ' v' : '') + '" data-ov="' + esc(k) + '"></span>'; }).join('') + '</div>' : (CZ ? '<img src="' + CZ + '" alt="Ölçü tablosu">' : '')) +
         '<div class="lg">' + lejant.map(function (l) { return '<b>' + esc(l[0]) + '</b><span>' + esc(l[1]) + '</span>'; }).join('') + '</div><div class="sel" id="kpd-sel">Satırın üzerine gelin, ölçüler burada görünür.</div></aside></div>';
       return h;
     }
@@ -195,6 +196,26 @@
       bar.innerHTML = '<div class="in"><span>Sepette <b>' + n + ' ölçü</b> · <b>' + eur(t) + '</b> <span style="color:#C9D4E5">(≈ ' + tl(tt) + ') KDV hariç</span></span><a href="/checkout">Sepete git →</a></div>';
     }
     var kuy = document.querySelector('.ProductDetail .kuy');
+    var LS = null;
+    function yerles() {
+      var box = root.querySelector('.czw'), im = document.getElementById('kpd-cz'); if (!box || !im) return;
+      var W = box.clientWidth, Hh = box.clientHeight; if (!W || !Hh) return;
+      var m = 14, x0 = Math.max(0, EXT[0] - m), y0 = Math.max(0, EXT[1] - m), x1 = Math.min(1200, EXT[2] + m), y1 = Math.min(EXT[4] || 1200, EXT[3] + m);
+      var sc = Math.min(W / (x1 - x0), Hh / (y1 - y0)), ox = (W - (x1 - x0) * sc) / 2 - x0 * sc, oy = (Hh - (y1 - y0) * sc) / 2 - y0 * sc;
+      im.style.width = (1200 * sc) + 'px'; im.style.left = ox + 'px'; im.style.top = oy + 'px';
+      LS = { s: sc, ox: ox, oy: oy };
+      [].forEach.call(box.querySelectorAll('.ov'), function (o) { var y = yazi[o.dataset.ov]; if (!y) return; o.style.left = (y.x * sc + ox) + 'px'; o.style.top = (y.y * sc + oy) + 'px';
+        if (y.v) { o.style.minWidth = (y.h * sc + 3) + 'px'; o.style.minHeight = (y.w * sc + 2) + 'px'; } else { o.style.minWidth = (y.w * sc + 3) + 'px'; o.style.minHeight = (y.h * sc + 2) + 'px'; } });
+    }
+    function sigdir() {
+      var box = root.querySelector('.czw'); if (!box) return; var B = box.getBoundingClientRect();
+      var ov = [].filter.call(box.querySelectorAll('.ov'), function (o) { return o.style.display === 'block'; }); if (!ov.length) return;
+      var f = 10.5;
+      function uygula() { ov.forEach(function (o) { o.style.fontSize = f + 'px'; o.style.marginLeft = '0px'; o.style.marginTop = '0px'; }); }
+      function cakisma() { var R = ov.map(function (o) { return o.getBoundingClientRect(); }); for (var i = 0; i < R.length; i++) for (var j = i + 1; j < R.length; j++) { if (R[i].left < R[j].right - 1 && R[j].left < R[i].right - 1 && R[i].top < R[j].bottom - 1 && R[j].top < R[i].bottom - 1) return true; } return false; }
+      uygula(); while (f > 8 && cakisma()) { f -= 0.5; uygula(); }
+      ov.forEach(function (o) { var r = o.getBoundingClientRect(), dx = 0, dy = 0; if (r.right > B.right - 2) dx = B.right - 2 - r.right; if (r.left + dx < B.left + 2) dx = B.left + 2 - r.left; if (r.bottom > B.bottom - 2) dy = B.bottom - 2 - r.bottom; if (r.top + dy < B.top + 2) dy = B.top + 2 - r.top; if (dx) o.style.marginLeft = dx + 'px'; if (dy) o.style.marginTop = dy + 'px'; });
+    }
     function hiza() {
       var bs = root.querySelector('.bs'), ls = root.querySelector('.lw .ls'), sp = root.querySelector('.lw .sp'), d = root.querySelector('p.d'); if (!bs || !ls) return;
       var K = root.getBoundingClientRect(), W = Math.round(K.width - PANEL - 20);
@@ -203,12 +224,13 @@
       var R = (window.innerWidth > 1200 && W > 760) ? K.left + W : ls.getBoundingClientRect().right;
       bs.style.width = Math.max(320, Math.round(R - bs.getBoundingClientRect().left)) + 'px'; bs.style.maxWidth = 'none';
       if (d) d.style.maxWidth = Math.max(300, Math.round(R - d.getBoundingClientRect().left)) + 'px';
+      yerles();
     }
     function render() { root.innerHTML = hero() + liste() + '<div id="kpd-kuy" class="kuyw"></div>' + genel(); if (kuy) root.querySelector('#kpd-kuy').appendChild(kuy); cizBar(); hiza(); }
     root.addEventListener('mouseover', function (e) {
       var w = e.target.closest && e.target.closest('.rw[data-r]'); var el = document.getElementById('kpd-sel'); if (!w || !el) return;
       var r = S.rows[+w.dataset.r]; var V = {}; kol.forEach(function (k, j) { V[k] = r.v[j]; });
-      [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { var k = o.dataset.ov; if (V[k] != null && V[k] !== '–') { o.textContent = k + ' ' + V[k]; o.style.display = 'block'; } else o.style.display = 'none'; });
+      [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { var k = o.dataset.ov; if (V[k] != null && V[k] !== '–') { o.textContent = k + ' ' + V[k]; o.style.display = 'block'; } else o.style.display = 'none'; }); sigdir();
       el.innerHTML = '<b>' + esc(r.v[0]) + (V.L ? ' · L ' + esc(V.L) + ' mm' : '') + '</b><br>' + kol.slice(1).filter(function (k) { return k !== 'L'; }).map(function (k) { return esc(k) + ' <b>' + esc(V[k]) + '</b>'; }).join(' · ');
     });
     root.addEventListener('click', function (e) {
@@ -228,7 +250,7 @@
         window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, ' + m.productName + ' için fiyat teklifi istiyorum:\n' + sec + '\n' + location.href), '_blank');
       }
     });
-    window.addEventListener('resize', hiza);
+    window.addEventListener('resize', hiza); root.addEventListener('load', function (e) { if (e.target && e.target.id === 'kpd-cz') yerles(); }, true);
     render();
     anchor.parentNode.insertBefore(root, anchor); hiza(); setTimeout(hiza, 250); setTimeout(hiza, 1200); window.addEventListener('load', hiza);
     if (!kuy) { var kn = 0, kt = setInterval(function () { var q = document.querySelector('.ProductDetail .kuy'); if (q) { kuy = q; var h2 = root.querySelector('#kpd-kuy'); if (h2) h2.appendChild(q); clearInterval(kt); } else if (++kn > 60) clearInterval(kt); }, 250); }
