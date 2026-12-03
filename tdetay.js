@@ -1,4 +1,4 @@
-/* KALDOR tutucu detay v4.5 (03.12.2026: bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+/* KALDOR tutucu detay v4.5 (03.12.2026: bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
    Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -322,8 +322,11 @@
     var sp = k.querySelector('.lw .sp'), ls = k.querySelector('.lw .ls'), tw = k.querySelector('.lw .tw'); if (!sp || !ls || !tw) return;
     if (KC0 == null) KC0 = k.style.getPropertyValue('--kc');
     k.classList.remove('cmp2'); if (KC0) k.style.setProperty('--kc', KC0);
-    if (window.innerWidth <= 1200 || sp.classList.contains('nocz') || tw.scrollWidth <= tw.clientWidth + 2) return;
-    var K = k.getBoundingClientRect(), P = 330, W = Math.round(K.width - P - 16);
+    if (window.innerWidth <= 1200 || sp.classList.contains('nocz')) return;
+    var K = k.getBoundingClientRect(), Wn = Math.round(K.width - 432 - 20);
+    if (Wn > 760) { ls.style.flex = '0 0 ' + Wn + 'px'; sp.style.flex = '0 0 432px'; sp.style.maxWidth = '432px'; }
+    if (tw.scrollWidth <= tw.clientWidth + 2) { var im0 = k.querySelector('#kpd-cz'); if (im0) try { im0.dispatchEvent(new Event('load')); } catch (e) { } return; }
+    var P = 330, W = Math.round(K.width - P - 16);
     k.classList.add('cmp2'); if (KC0) k.style.setProperty('--kc', KC0.replace('minmax(186px,2fr)', 'minmax(150px,1.6fr)').replace('minmax(124px,1.4fr)', 'minmax(106px,1.1fr)').replace(/206px$/, '184px'));
     ls.style.flex = '0 0 ' + W + 'px'; sp.style.flex = '0 0 ' + P + 'px'; sp.style.maxWidth = P + 'px';
     if (tw.scrollWidth > tw.clientWidth + 2) { k.classList.remove('cmp2'); if (KC0) k.style.setProperty('--kc', KC0); ls.style.flex = '1 1 100%'; sp.style.flex = '0 1 432px'; sp.style.maxWidth = '432px'; }
