@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2f36"/></marker><pattern id="h" width="8.4" height="8.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 V8.4" stroke="#2b2f36" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="1200" fill="#fff"/>
+<path d="M1040,440 V745" fill="none" stroke="#2b2f36" stroke-width="1.1" stroke-dasharray="22 5 3 5"/>
+<g fill="none" stroke="#1d2127" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M958.5,483 H968 L1060.5,580 Q1066,590 1080,592 L1108.5,593"/>
+<path d="M958.5,483 L960.5,540 L963.5,580 Q965,590 978,593"/>
+<path d="M966,505 L989,513 Q993,515 992,519 L986,570 Q985,575 980,574 L962,569"/>
+<circle cx="973.5" cy="548" r="11"/>
+<circle cx="973.5" cy="548" r="4.8" stroke-width="1.6"/>
+<path d="M964.8,589.7 L1005.8,576.7 A6,6 0 0 1 1002.2,565.3 L961.2,578.3 A6,6 0 0 1 964.8,589.7 Z"/>
+<path d="M978,593 H1108.5 V648.5 H978 Z"/>
+<path d="M978,596 L982,605 H1104.5 L1108.5,596" stroke-width="1.6"/>
+<path d="M991.5,615 H1011.75 A9.5,9.5 0 0 1 1011.75,634 H991.5 A9.5,9.5 0 0 1 991.5,615 Z"/>
+<path d="M991.5,619.5 H1011.75 M991.5,628.5 H1011.75" stroke-width="1.3"/>
+<path d="M1074.75,615 H1095 A9.5,9.5 0 0 1 1095,634 H1074.75 A9.5,9.5 0 0 1 1074.75,615 Z"/>
+<path d="M1074.75,619.5 H1095 M1074.75,628.5 H1095" stroke-width="1.3"/>
+<path d="M997.5,653.5 L999,719 L1004.6,726 H1080.9 L1086.5,719 L1088,653.5 Z"/>
+<path d="M999.5,722 H1086" stroke-width="1.5"/>
+</g>
+<g data-dim="f1" fill="none" stroke="#2b2f36" stroke-width="1.2"><path d="M958.5,479 V442 M1040,442 V464"/><path d="M960.5,452 H1038" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="L l1" fill="none" stroke="#2b2f36" stroke-width="1.2"><path d="M954,483 H901"/><path d="M974,648.5 H901"/><path d="M913,485 V646.5" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="Dm" fill="none" stroke="#2b2f36" stroke-width="1.2"><path d="M978,652 V772"/><path d="M1108.5,652 V772"/><path d="M980,760 H1106.5" marker-start="url(#a)" marker-end="url(#a)"/></g>
+</svg>
