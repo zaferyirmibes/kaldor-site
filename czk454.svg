@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2f36"/></marker><pattern id="h" width="8.4" height="8.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0 V8.4" stroke="#2b2f36" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="1200" fill="#fff"/>
+<path d="M410,567 H1065" fill="none" stroke="#2b2f36" stroke-width="1.1" stroke-dasharray="22 5 3 5"/>
+<g fill="none" stroke="#1d2127" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M498.9,585.7 L502.5,535.7 L566.3,517.9 L607.1,507.5 H796.5"/>
+<path d="M509.6,643.6 L566.3,630.4 L591,625 Q600,623.5 607,623.5 H796.5"/>
+<path d="M498.9,585.7 L555.7,573.2 L566.3,630.4 L509.6,643.6 Z"/>
+<circle cx="530.9" cy="607.1" r="11.3"/>
+<circle cx="530.9" cy="607.1" r="7" stroke-width="1.5"/>
+<circle cx="539.7" cy="553.6" r="19.3"/>
+<circle cx="539.7" cy="553.6" r="15.6" stroke-width="1.5"/>
+<circle cx="539.7" cy="553.6" r="8.5" stroke-width="1.6"/>
+<path d="M556.5,576 Q567,575 568,583 Q568,591 559,592"/>
+<path d="M564.5,519.6 L591.1,625"/>
+<path d="M591,517.9 C615,522 645,545 655,567.9 C661,583 660,598 652,608 C640,620 622,623 607,623.5"/>
+<path d="M607,509 V525" stroke-width="1.6"/>
+<path d="M825.5,478 V654" stroke-width="1.6"/>
+<path d="M796.5,507.5 V623.5"/>
+<path d="M796.5,507.5 Q815,507.5 820.5,473.5"/>
+<path d="M796.5,623.5 Q815,623.5 820.5,658.5"/>
+<path d="M820.5,473.5 H913 V658.5 H820.5 Z"/>
+<path d="M921.5,502 V632" stroke-width="2.6"/>
+<path d="M921.5,548.5 Q929,567 921.5,588" stroke-width="1.6"/>
+<path d="M921.5,502 L1023.5,505 L1031.5,509.8 V624.2 L1023.5,629 L921.5,632"/>
+<path d="M1023.5,505 V629" stroke-width="1.6"/>
+<path d="M874,477.5 C882.5,485.24 882.5,534.26 874,542 C865.5,534.26 865.5,485.24 874,477.5 Z"/>
+<path d="M870.43,482.015 V537.485 M877.57,482.015 V537.485" stroke-width="1.4"/>
+<path d="M874,590.5 C882.5,598.24 882.5,647.26 874,655 C865.5,647.26 865.5,598.24 874,590.5 Z"/>
+<path d="M870.43,595.015 V650.485 M877.57,595.015 V650.485" stroke-width="1.4"/>
+</g>
+<g data-dim="f1" fill="none" stroke="#2b2f36" stroke-width="1.2"><path d="M414,643.3 H505"/><path d="M425,569 V641.3" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="L l1" fill="none" stroke="#2b2f36" stroke-width="1.2"><path d="M509.6,647 V742.5"/><path d="M913,662 V742.5"/><path d="M511.6,730.5 H911" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="D1" fill="none" stroke="#2b2f36" stroke-width="1.2"><path d="M736.5,509.5 V621.5" marker-start="url(#a)" marker-end="url(#a)"/><path d="M736.5,487 V507.5"/></g>
+<g data-dim="Dm" fill="none" stroke="#2b2f36" stroke-width="1.2"><path d="M918,473.5 H1098"/><path d="M918,658.5 H1098"/><path d="M1086,475.5 V656.5" marker-start="url(#a)" marker-end="url(#a)"/></g>
+</svg>
