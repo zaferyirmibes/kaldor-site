@@ -286,3 +286,68 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   var k = 0, t = setInterval(function () { go(); if (++k > 30 || document.getElementById('kpd')) clearInterval(t); }, 300);
 })();
+;
+/* v4.2 fiyat kutusu: uç sayfalarıyla aynı standart (teknik resim üstünde seçili ölçü + fiyat, seçili satır, başlık hizası) */
+(function () {
+  var CSS = '#kpd .sp #kpd-sel{display:none!important}#kpd .sp .pzw{background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:16px 18px;margin:0 0 16px;font-size:13.5px;line-height:1.4}' +
+    '#kpd .pzw .pl{font-size:14px;font-weight:600;color:#14284B;margin-bottom:6px}#kpd .pzw .pm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}#kpd .pzw .pm b{font-size:26px;font-weight:700;color:#14284B;letter-spacing:-.01em}' +
+    '#kpd .pzw .pt{font-size:16px;font-weight:700;color:#14284B;margin-top:2px}#kpd .pzw .pt i{font-style:normal;font-weight:500;font-size:13px;color:#7A8594}#kpd .pzw .pb{font-size:20px;font-weight:700;color:#14284B}' +
+    '#kpd .rw[data-r]{cursor:pointer}#kpd .rw[data-r].sec,#kpd .rw[data-r].sec:nth-child(even){background:#E8F0FB;box-shadow:inset 3px 0 0 #1F4E8C}#kpd .lw .sp{position:sticky;align-self:flex-start}#kpd .lw{flex-wrap:wrap}' +
+    '#kpd.cmp2 .ac{gap:4px}#kpd.cmp2 .rw .b1{padding:0 9px;font-size:12px}#kpd.cmp2 .qt button{width:24px}#kpd.cmp2 .rw .tl{font-size:12px}#kpd.cmp2 .sp{padding:16px}#kpd.cmp2 .sp .pzw{padding:14px}#kpd.cmp2 .pzw .pm b{font-size:23px}';
+  var sel = -1, M0 = null;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function kol(k) { return [].map.call(k.querySelectorAll('.rw.hd > *'), function (x) { return x.textContent.trim(); }); }
+  function kutu(k, w) {
+    var box = k.querySelector('.sp .pzw'); if (!box || !w) return;
+    var h = kol(k), c = w.children, iL = h.indexOf('L'), iF = h.indexOf('Fiyat');
+    var bag = k.querySelector('.ml .bg'), ad = (bag ? bag.textContent.trim() + ' · ' : '') + c[0].textContent.trim() + (iL > 0 && c[iL] && /\d/.test(c[iL].textContent) ? ' · L ' + c[iL].textContent.trim() + ' mm' : '');
+    var fc = iF >= 0 ? c[iF] : null, eur = '', tl = '';
+    if (fc) { var b = fc.querySelector('b'), sm = fc.querySelector('small'); eur = b ? b.textContent.trim() : ''; tl = sm ? sm.textContent.trim() : ''; }
+    box.innerHTML = '<div class="pl">' + esc(ad) + '</div>' + (/€/.test(eur) ? '<div class="pm"><b>' + esc(eur) + '</b></div>' + (tl ? '<div class="pt">' + esc(tl) + ' <i>+ KDV</i></div>' : '') : '<div class="pb">Fiyat sorunuz</div>');
+  }
+  function goster(k, w) { if (!w) return; kutu(k, w); try { w.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); } catch (e) { } }
+  function secili(k) { return k.querySelector('.rw[data-r].sec') || k.querySelector('.rw[data-r]'); }
+  var KC0 = null;
+  function sigdir(k) {
+    /* tablo taşıyorsa: önce sıkı düzen (panel 360 + dar sütunlar), yine taşıyorsa panel tablonun altına */
+    var sp = k.querySelector('.lw .sp'), ls = k.querySelector('.lw .ls'), tw = k.querySelector('.lw .tw'); if (!sp || !ls || !tw) return;
+    if (KC0 == null) KC0 = k.style.getPropertyValue('--kc');
+    k.classList.remove('cmp2'); if (KC0) k.style.setProperty('--kc', KC0);
+    if (window.innerWidth <= 1200 || sp.classList.contains('nocz') || tw.scrollWidth <= tw.clientWidth + 2) return;
+    var K = k.getBoundingClientRect(), P = 360, W = Math.round(K.width - P - 20);
+    k.classList.add('cmp2'); if (KC0) k.style.setProperty('--kc', KC0.replace('minmax(186px,2fr)', 'minmax(150px,1.6fr)').replace('minmax(124px,1.4fr)', 'minmax(106px,1.1fr)').replace(/206px$/, '184px'));
+    ls.style.flex = '0 0 ' + W + 'px'; sp.style.flex = '0 0 ' + P + 'px'; sp.style.maxWidth = P + 'px';
+    if (tw.scrollWidth > tw.clientWidth + 2) { k.classList.remove('cmp2'); if (KC0) k.style.setProperty('--kc', KC0); ls.style.flex = '1 1 100%'; sp.style.flex = '0 1 432px'; sp.style.maxWidth = '432px'; }
+    var im = k.querySelector('#kpd-cz'); if (im) try { im.dispatchEvent(new Event('load')); } catch (e) { } /* teknik resmi yeni panel genişliğine yerleştir */
+  }
+  function hiza(k) {
+    sigdir(k);
+    var sp = k.querySelector('.lw .sp'), ls = k.querySelector('.lw .ls'), hd = k.querySelector('.lw .rw.hd'); if (!sp || !ls || !hd) return;
+    var yan = sp.getBoundingClientRect().left > ls.getBoundingClientRect().right - 5;
+    sp.style.marginTop = '0px'; sp.style.top = '';
+    if (!yan) { sp.style.marginTop = ''; return; }
+    var lt = ls.getBoundingClientRect().top, bx = sp.querySelector('.pzw');
+    var M = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - lt - (bx ? bx.getBoundingClientRect().top - sp.getBoundingClientRect().top : 0)));
+    if (lt < 0 && M0 != null) M = M0; else M0 = M;
+    sp.style.marginTop = M + 'px'; sp.style.top = Math.max(12, Math.min(M, window.innerHeight - sp.offsetHeight - 8)) + 'px';
+  }
+  function kur(k) {
+    var sp = k.querySelector('.lw .sp'); if (!sp || sp.classList.contains('nocz')) return;
+    if (!sp.querySelector('.pzw')) { var d = document.createElement('div'); d.className = 'pzw'; sp.insertBefore(d, sp.firstChild); }
+    var rows = [].slice.call(k.querySelectorAll('.rw[data-r]')); if (!rows.length) return;
+    var w = rows.filter(function (r) { return r.dataset.r === String(sel); })[0] || rows[0]; sel = +w.dataset.r;
+    rows.forEach(function (r) { r.classList.toggle('sec', r === w); });
+    goster(k, w); hiza(k);
+  }
+  function bagla(k) {
+    if (k.dataset.pz) return; k.dataset.pz = 1;
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    k.addEventListener('mouseover', function (e) { var w = e.isTrusted && e.target.closest && e.target.closest('.rw[data-r]'); if (w) kutu(k, w); });
+    k.addEventListener('mouseleave', function (e) { if (e.target && e.target.classList && e.target.classList.contains('tb')) goster(k, secili(k)); }, true);
+    k.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.rw[data-r]'); if (!w || e.target.closest('button,a,input,select')) return; sel = +w.dataset.r; [].forEach.call(k.querySelectorAll('.rw[data-r]'), function (r) { r.classList.toggle('sec', r === w); }); goster(k, w); });
+    new MutationObserver(function () { if (!k.querySelector('.sp .pzw')) setTimeout(function () { kur(k); }, 0); }).observe(k, { childList: true });
+    window.addEventListener('resize', function () { hiza(k); }); window.addEventListener('load', function () { hiza(k); });
+    kur(k); setTimeout(function () { hiza(k); }, 400); setTimeout(function () { hiza(k); }, 1500);
+  }
+  var n = 0, t = setInterval(function () { var k = document.getElementById('kpd'); if (k && k.querySelector('.lw .sp')) { clearInterval(t); bagla(k); } else if (++n > 60) clearInterval(t); }, 250);
+})();
