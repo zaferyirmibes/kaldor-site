@@ -1,4 +1,4 @@
-/* KALDOR tutucu detay v5.0 (03.12.2026: uç standardı — fiyat kutusu € + ≈ TL + KDV, 'den başlayan fiyatlar, tek satır lejant, ek yalnız tutucu sayfalarında; bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi; fiyat yalnız € — uç standardı) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+/* KALDOR tutucu detay v5.1 (panel başlık şeridi altında, kutu başlığı yok; 03.12.2026: uç standardı — fiyat kutusu € + ≈ TL + KDV, 'den başlayan fiyatlar, tek satır lejant, ek yalnız tutucu sayfalarında; bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi; fiyat yalnız € — uç standardı) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
    Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -300,7 +300,7 @@
 /* v4.2 fiyat kutusu: uç sayfalarıyla aynı standart (teknik resim üstünde seçili ölçü + fiyat, seçili satır, başlık hizası) */
 (function () {
   var CSS = '#kpd .sp #kpd-sel{display:none!important}#kpd .sp .pzw{background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:16px 18px;margin:0 0 16px;font-size:13.5px;line-height:1.4}' +
-    '#kpd .pzw .pl{font-size:14px;font-weight:600;color:#14284B;margin-bottom:6px}#kpd .pzw .pm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}#kpd .pzw .pm b{font-size:26px;font-weight:700;color:#14284B;letter-spacing:-.01em}' +
+    '#kpd .pzw .pl{display:none}#kpd .pzw .pm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}#kpd .pzw .pm b{font-size:26px;font-weight:700;color:#14284B;letter-spacing:-.01em}' +
     '#kpd .pzw .pt{font-size:16px;font-weight:700;color:#14284B;margin-top:2px}#kpd .pzw .pt i{font-style:normal;font-weight:500;font-size:13px;color:#7A8594}#kpd .pzw .pb{font-size:20px;font-weight:700;color:#14284B}' +
     '#kpd .rw[data-r]{cursor:pointer}#kpd .rw[data-r].sec,#kpd .rw[data-r].sec:nth-child(even){background:#E8F0FB;box-shadow:inset 3px 0 0 #1F4E8C}#kpd .lw .sp{position:sticky;align-self:flex-start}#kpd .lw{flex-wrap:wrap}' +
     '#kpd.cmp2 .ac{gap:4px}#kpd.cmp2 .rw .b1{padding:0 9px;font-size:12px}#kpd.cmp2 .qt button{width:24px}#kpd.cmp2 .rw .tl{font-size:12px}#kpd .tb small.tr{display:none}#kpd .sp .lg1{font-size:12px;color:#7A8594;line-height:1.6;margin-top:10px}#kpd .sp .lg1 b{color:#36414F;font-weight:600}#kpd.cmp2 .lw{gap:16px;column-gap:16px}#kpd.cmp2 .sp{padding:14px}#kpd.cmp2 .sp .pzw{padding:14px}#kpd.cmp2 .pzw .pm b{font-size:23px}';
@@ -340,7 +340,7 @@
     sp.style.marginTop = '0px'; sp.style.top = '';
     if (!yan) { sp.style.marginTop = ''; return; }
     var lt = ls.getBoundingClientRect().top, bx = sp.querySelector('.pzw');
-    var M = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - lt - (bx ? bx.getBoundingClientRect().top - sp.getBoundingClientRect().top : 0)));
+    var M = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - lt)); /* panel üstü = tablo başlık şeridinin altı */
     if (lt < 0 && M0 != null) M = M0; else M0 = M;
     sp.style.marginTop = M + 'px'; sp.style.top = Math.max(12, Math.min(M, window.innerHeight - sp.offsetHeight - 8)) + 'px';
   }
