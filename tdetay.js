@@ -1,4 +1,4 @@
-/* KALDOR tutucu detay v4.4 (03.12.2026: bağlantı adı tek yerde; kater tablosu) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+/* KALDOR tutucu detay v4.5 (03.12.2026: bağlantı adı tek yerde; kater tablosu + dar sütunlar) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
    Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -183,7 +183,7 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var root = document.createElement('div'); root.id = 'kpd';
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
-    root.style.setProperty('--kc', kol.map(function (k, j) { return j ? (k.length <= 2 ? 'minmax(50px,.8fr)' : k.length <= 5 ? 'minmax(64px,1fr)' : 'minmax(92px,1.2fr)') : 'minmax(72px,1fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
+    root.style.setProperty('--kc', kol.map(function (k, j) { if (N.t === 'kat') return !j ? 'minmax(70px,1fr)' : k === 'Uyumlu uç' ? 'minmax(84px,1.1fr)' : k.length <= 3 ? 'minmax(36px,.6fr)' : k.length <= 5 ? 'minmax(44px,.7fr)' : 'minmax(64px,.9fr)'; return j ? (k.length <= 2 ? 'minmax(50px,.8fr)' : k.length <= 5 ? 'minmax(64px,1fr)' : 'minmax(92px,1.2fr)') : 'minmax(72px,1fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
     var kh = KH;
     var etiket = 'KALDOR' + (N.s ? ' ' + N.s : ''), baslik = N.c + ' ' + N.ad;
     var bagY = (function (b) { var m = String(b || '').match(/^(.*?)\s*\((.+)\)\s*$/); var pre = m ? m[1] : String(b || ''), inn = m ? m[2] : ''; pre = pre.replace(N.c, '').replace(/^[A-Z]+-?[A-Z]?\d+\b/, '').trim(); return [inn, pre].filter(Boolean).join(' · '); })(bag);
