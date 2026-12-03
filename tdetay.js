@@ -1,4 +1,4 @@
-/* KALDOR tutucu detay v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+/* KALDOR tutucu detay v4.3 (03.12.2026: bağlantı adı tek yerde) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
    Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -136,13 +136,13 @@
       wel: r2 + ' mm Weldon (yan düzlemli) saplı takımları yan vidayla sağlam bağlar', bil: 'Bilyalı pens sistemiyle ' + (r2 ? r2 + ' ' : '') + 'sapları yüksek sıkma kuvvetiyle bağlar',
       mal: r2 + ' mm göbek çaplı alın ve kanal frezelerini bağlar', vid: (r2 ? r2 + ' ' : '') + 'vidalı (yuvalı) frezeleri bağlar'
     };
-    var ac = N.c + ' işleme merkezleri için ' + N.tKucuk + '. ' + (CUM[N.t] || '').replace(/^\s+/, '');
+    var ac = 'İşleme merkezleri için ' + N.tKucuk + '. ' + (CUM[N.t] || '').replace(/^\s+/, '');
     var ops = genR['Uygun operasyonlar'] || ''; if (ops) { ops = ops.charAt(0).toLocaleLowerCase('tr-TR') + ops.slice(1); if ((ac + '; ' + ops + ' için.').length <= 150) ac += '; ' + ops + ' için.'; else ac += '.'; } else ac += '.';
-    if (ac.length > 165) ac = N.c + ' işleme merkezleri için ' + N.tKucuk + '. ' + (CUM[N.t] || '') + '.';
+    if (ac.length > 165) ac = 'İşleme merkezleri için ' + N.tKucuk + '. ' + (CUM[N.t] || '') + '.';
     if (N.t === 'kat') { var uq2 = []; rows.forEach(function (r) { var u = ilkH === 'Uç' ? String(r.v[0] || '').trim() : ''; if (u && u !== '–' && uq2.indexOf(u) < 0) uq2.push(u); });
-      ac = N.c + ' bağlantılı ' + (N.aci ? N.aci + ' ' : '') + (N.yon ? N.yon.toLocaleLowerCase('tr-TR') + ' ' : '') + N.tKucuk + (N.kod ? ' (' + N.kod + ')' : '') + '.' + (N.hp ? ' Yüksek basınçlı (HP) iç soğutmalı.' : '') + (uq2.length ? ' ' + uq2.slice(0, 2).join(' / ') + ' uçlarla kullanılır.' : '');
+      ac = ((N.aci ? N.aci + ' ' : '') + (N.yon ? N.yon.toLocaleLowerCase('tr-TR') + ' ' : '') + N.tKucuk + (N.kod ? ' (' + N.kod + ')' : '') + '.' + (N.hp ? ' Yüksek basınçlı (HP) iç soğutmalı.' : '') + (uq2.length ? ' ' + uq2.slice(0, 2).join(' / ') + ' uçlarla kullanılır.' : '')); ac = ac.charAt(0).toLocaleUpperCase('tr-TR') + ac.slice(1);
       if (ac.length > 165) ac = ac.replace(/ \([A-Z]+\)/, ''); }
-    if (N.t === 'adp') ac = N.c + ' bağlantısına kare saplı torna katerlerini bağlamak için ' + N.tKucuk + '.';
+    if (N.t === 'adp') ac = 'Kare saplı torna katerlerini bağlamak için ' + N.tKucuk + '.';
     /* başka seçenekler */
     var L2 = P.map(function (p) { var n = coz(p[2]); return { id: p[0], u: '/' + p[1], c: n.c, s: n.s, t: n.t, tAd: n.tAd }; });
     var bc = CONNS.map(function (c) { var f = L2.filter(function (x) { return x.c === c && x.t === N.t && x.s === N.s && x.id !== m.productId; })[0]; return f ? [c, f.u] : null; }).filter(Boolean);
@@ -177,7 +177,8 @@
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
     root.style.setProperty('--kc', kol.map(function (k, j) { return j ? (k.length <= 2 ? 'minmax(50px,.8fr)' : k.length <= 5 ? 'minmax(64px,1fr)' : 'minmax(92px,1.2fr)') : 'minmax(72px,1fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
     var kh = KH;
-    var etiket = 'KALDOR ' + (N.s ? N.s + ' · ' : '') + N.c, baslik = N.ad + ' · ' + N.c;
+    var etiket = 'KALDOR' + (N.s ? ' ' + N.s : ''), baslik = N.c + ' ' + N.ad;
+    var bagY = (function (b) { var m = String(b || '').match(/^(.*?)\s*\((.+)\)\s*$/); var pre = m ? m[1] : String(b || ''), inn = m ? m[2] : ''; pre = pre.replace(N.c, '').replace(/^[A-Z]+-?[A-Z]?\d+\b/, '').trim(); return [inn, pre].filter(Boolean).join(' · '); })(bag);
 
     function hero() {
       var th = resimler.map(function (r, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" data-im="' + i + '" aria-label="Resim ' + (i + 1) + '"><img src="' + IMG + r + '" alt=""' + (i ? ' style="padding:4px"' : '') + '></button>'; }).join('');
@@ -185,7 +186,7 @@
       var ara = fiy.length ? eur(Math.min.apply(0, fiy)) + (Math.max.apply(0, fiy) > Math.min.apply(0, fiy) ? ' – ' + eur(Math.max.apply(0, fiy)) : '') : '';
       return '<div class="h"><div class="g"><div class="th">' + th + '</div>' +
         '<div class="big"><img id="kpd-big" src="' + IMG + resimler[0] + '" alt="' + esc(baslik) + '"></div></div>' +
-        '<div class="r"><div><div class="et">' + esc(etiket) + '</div><h1 class="t">' + esc(baslik) + '</h1><div class="ml"><span class="bg">' + esc(N.c) + '</span><b style="font-weight:600">' + esc(bag) + '</b>' + (bagAlt ? '<span style="color:#5B6675">· ' + esc(bagAlt) + '</span>' : '') + '</div></div>' +
+        '<div class="r"><div><div class="et">' + esc(etiket) + '</div><h1 class="t">' + esc(baslik) + '</h1><div class="ml">' + (bagY ? '<b style="font-weight:600">' + esc(bagY) + '</b>' : '') + (bagAlt ? '<span style="color:#5B6675">' + (bagY ? '· ' : '') + esc(bagAlt) + '</span>' : '') + '</div></div>' +
         '<p class="d">' + esc(ac) + '</p>' +
         (bs ? '<div class="mid"><div class="bs"><div class="k">BAŞKA SEÇENEKLER</div>' + bs + '</div></div>' : '<div class="mid"><div class="bs" style="visibility:hidden;height:0;padding:0;border:0"></div></div>') +
         '<div class="bt"><div class="inf">' + (ara ? '<span><b>' + ara + '</b></span><i>·</i>' : '') + '<span>Fiyatlar <b>KDV hariç</b></span><i>·</i><a class="by" href="/UyeGiris">Bayi fiyatı için giriş yapın →</a></div><div class="bb"><a class="pr" href="#kpd-liste">Ölçü seç ↓</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, ' + m.productName + ' hakkında bilgi almak istiyorum. ' + location.href) + '">WhatsApp</a></div></div></div></div>';
