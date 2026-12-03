@@ -1,4 +1,4 @@
-/* KALDOR tutucu detay v4.5 (03.12.2026: bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+/* KALDOR tutucu detay v4.5 (03.12.2026: bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi; fiyat yalnız € — uç standardı) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
    Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -209,7 +209,7 @@
         var act = r.fiyat > 0 ? (r.sepette ? '<span class="ok">Sepette ✓</span>' : '<button type="button" class="b1" data-add="' + i + '">Sepete ekle</button>')
           : '<button type="button" class="b2' + (r.teklif ? ' on' : '') + '" data-tk="' + i + '">' + (r.teklif ? 'Listede ✓' : 'Teklif iste') + '</button>';
         h += '<div class="rw" data-r="' + i + '">' + r.v.map(function (x, j) { return j ? '<span>' + esc(x) + '</span>' : '<b>' + esc(x) + '</b>'; }).join('') + '<span class="sk">' + esc(r.kod) + '</span>' +
-          (r.fiyat > 0 ? '<span class="tl">' + (r.gun ? 'En geç ' + r.gun + ' gün' : 'Sipariş üzerine') + '</span><span><b style="color:#14284B">' + eur(r.fiyat) + '</b>' + (r.tlf ? '<small class="tr">≈ ' + tl(r.tlf) + '</small>' : '') + '</span>' : '<span class="sk">—</span><span style="font-weight:600;color:#5B6675">Fiyat sorunuz</span>') +
+          (r.fiyat > 0 ? '<span class="tl">' + (r.gun ? 'En geç ' + r.gun + ' gün' : 'Sipariş üzerine') + '</span><span><b style="color:#14284B">' + eur(r.fiyat) + '</b>' + '' + '</span>' : '<span class="sk">—</span><span style="font-weight:600;color:#5B6675">Fiyat sorunuz</span>') +
           '<div class="ac">' + q + act + '</div></div>';
       });
       var nt = S.rows.filter(function (r) { return r.teklif; }).length;
@@ -302,17 +302,17 @@
     '#kpd .pzw .pl{font-size:14px;font-weight:600;color:#14284B;margin-bottom:6px}#kpd .pzw .pm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}#kpd .pzw .pm b{font-size:26px;font-weight:700;color:#14284B;letter-spacing:-.01em}' +
     '#kpd .pzw .pt{font-size:16px;font-weight:700;color:#14284B;margin-top:2px}#kpd .pzw .pt i{font-style:normal;font-weight:500;font-size:13px;color:#7A8594}#kpd .pzw .pb{font-size:20px;font-weight:700;color:#14284B}' +
     '#kpd .rw[data-r]{cursor:pointer}#kpd .rw[data-r].sec,#kpd .rw[data-r].sec:nth-child(even){background:#E8F0FB;box-shadow:inset 3px 0 0 #1F4E8C}#kpd .lw .sp{position:sticky;align-self:flex-start}#kpd .lw{flex-wrap:wrap}' +
-    '#kpd.cmp2 .ac{gap:4px}#kpd.cmp2 .rw .b1{padding:0 9px;font-size:12px}#kpd.cmp2 .qt button{width:24px}#kpd.cmp2 .rw .tl{font-size:12px}#kpd.cmp2 .lw{gap:16px;column-gap:16px}#kpd.cmp2 .sp{padding:14px}#kpd.cmp2 .sp .pzw{padding:14px}#kpd.cmp2 .pzw .pm b{font-size:23px}';
+    '#kpd.cmp2 .ac{gap:4px}#kpd.cmp2 .rw .b1{padding:0 9px;font-size:12px}#kpd.cmp2 .qt button{width:24px}#kpd.cmp2 .rw .tl{font-size:12px}#kpd .tb small.tr{display:none}#kpd.cmp2 .lw{gap:16px;column-gap:16px}#kpd.cmp2 .sp{padding:14px}#kpd.cmp2 .sp .pzw{padding:14px}#kpd.cmp2 .pzw .pm b{font-size:23px}';
   var sel = -1, M0 = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function kol(k) { return [].map.call(k.querySelectorAll('.rw.hd > *'), function (x) { return x.textContent.trim(); }); }
   function kutu(k, w) {
     var box = k.querySelector('.sp .pzw'); if (!box || !w) return;
-    var h = kol(k), c = w.children, iL = h.indexOf('L'), iF = h.indexOf('Fiyat');
+    var h = kol(k), c = w.children, iL = h.indexOf('L'), iF = h.findIndex(function (x) { return /fiyat/i.test(x); });
     var bag = k.querySelector('.ml .bg'), ad = (bag ? bag.textContent.trim() + ' · ' : '') + c[0].textContent.trim() + (h[1] === 'Uyumlu uç' && c[1] ? ' · ' + c[1].textContent.trim() : '') + (iL > 0 && c[iL] && /\d/.test(c[iL].textContent) ? ' · L ' + c[iL].textContent.trim() + ' mm' : '');
     var fc = iF >= 0 ? c[iF] : null, eur = '', tl = '';
     if (fc) { var b = fc.querySelector('b'), sm = fc.querySelector('small'); eur = b ? b.textContent.trim() : ''; tl = sm ? sm.textContent.trim() : ''; }
-    box.innerHTML = '<div class="pl">' + esc(ad) + '</div>' + (/€/.test(eur) ? '<div class="pm"><b>' + esc(eur) + '</b></div>' + (tl ? '<div class="pt">' + esc(tl) + ' <i>+ KDV</i></div>' : '') : '<div class="pb">Fiyat sorunuz</div>');
+    box.innerHTML = '<div class="pl">' + esc(ad) + '</div>' + (/€/.test(eur) ? '<div class="pm"><b>' + esc(eur) + '</b></div>' + (/kutu/i.test(h[iF] || '') ? '<div class="pt">kutu fiyatı</div>' : '') : '<div class="pb">Fiyat sorunuz</div>');
   }
   function goster(k, w) { if (!w) return; kutu(k, w); try { w.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); } catch (e) { } }
   function secili(k) { return k.querySelector('.rw[data-r].sec') || k.querySelector('.rw[data-r]'); }
