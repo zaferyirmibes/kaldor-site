@@ -1,4 +1,4 @@
-/* KALDOR tutucu detay v4.3 (03.12.2026: bağlantı adı tek yerde) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+/* KALDOR tutucu detay v4.4 (03.12.2026: bağlantı adı tek yerde; kater tablosu) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
    Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -73,7 +73,7 @@
       var r0 = t.querySelector('tr'); if (!r0) return; var h0 = r0.children[0] ? r0.children[0].textContent.trim() : '';
       if (/^Stok Kodu/i.test(h0)) stk = t; else if (r0.children.length >= 3) { if (!olc) olc = t; } else if (!gen && t.querySelectorAll('tr').length >= 2) gen = t;
     });
-    function hdAd(h) { h = h.replace(/\s*\(boy seçenekleri\)/i, '').replace(/\s*\(mm\)/i, '').trim(); var mm = h.match(/\(([A-Za-z]\d?)\)$/); if (mm) return mm[1]; if (/^Sıkma Aralığı/i.test(h)) return 'Sıkma'; if (/^Pens Ölçüsü/i.test(h)) return 'Pens'; if (/^Tutucu Boyu/i.test(h)) return 'L'; if (/^(Sıkma|Göbek) Çapı/i.test(h)) return 'd'; if (/^Vida Ölçüsü/i.test(h)) return 'Vida'; if (/^(Uyumlu )?Uç( Ölçüsü)?$/i.test(h)) return 'Uç'; if (/^Ağırlık/i.test(h)) return 'kg'; return h; }
+    function hdAd(h) { h = h.replace(/\s*\(boy seçenekleri\)/i, '').replace(/\s*\(mm\)/i, '').trim(); var mm = h.match(/\(([A-Za-z]\d?)\)$/); if (mm) return mm[1]; if (/^Sıkma Aralığı/i.test(h)) return 'Sıkma'; if (/^Pens Ölçüsü/i.test(h)) return 'Pens'; if (/^Tutucu Boyu/i.test(h)) return 'L'; if (/\bf1$/i.test(h)) return 'f1'; if (/^(Sıkma|Göbek) Çapı/i.test(h)) return 'd'; if (/^Vida Ölçüsü/i.test(h)) return 'Vida'; if (/^(Uyumlu )?Uç( Ölçüsü)?$/i.test(h)) return 'Uç'; if (/^Ağırlık/i.test(h)) return 'kg'; return h; }
     var Dh = [], Dr = {}, Dk = [];
     if (olc) {
       [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) { Dh = v.map(hdAd); return; } if (v[0]) { Dr[nk(v[0])] = v; Dk.push(nk(v[0])); } });
@@ -142,6 +142,14 @@
     if (N.t === 'kat') { var uq2 = []; rows.forEach(function (r) { var u = ilkH === 'Uç' ? String(r.v[0] || '').trim() : ''; if (u && u !== '–' && uq2.indexOf(u) < 0) uq2.push(u); });
       ac = ((N.aci ? N.aci + ' ' : '') + (N.yon ? N.yon.toLocaleLowerCase('tr-TR') + ' ' : '') + N.tKucuk + (N.kod ? ' (' + N.kod + ')' : '') + '.' + (N.hp ? ' Yüksek basınçlı (HP) iç soğutmalı.' : '') + (uq2.length ? ' ' + uq2.slice(0, 2).join(' / ') + ' uçlarla kullanılır.' : '')); ac = ac.charAt(0).toLocaleUpperCase('tr-TR') + ac.slice(1);
       if (ac.length > 165) ac = ac.replace(/ \([A-Z]+\)/, ''); }
+    if (N.t === 'kat') { /* v4.4: kater tablosu — ilk sütun kater kısa adı, ayrı "Uyumlu uç" sütunu, tek varyasyonda ölçüler genel tablodan */
+      var iu = kol.indexOf('Uç'), kisa = String(N.c).replace(/^Capto\s*/, '').replace(/^HSK-/, '') + (N.kod ? ' ' + N.kod : '');
+      var ek = [], ekv = [];
+      if (kol.length <= 1 && rows.length === 1) [['f1', /\(f1\)/i], ['l1', /\(l1\)/i], ['Dm', /\(Dm\)/], ['kg', /^Ağırlık/i]].forEach(function (e) { var key = Object.keys(genR).filter(function (k) { return e[1].test(k); })[0]; if (key) { ek.push(e[0]); ekv.push(String(genR[key]).replace(/\s*(mm|kg)\s*$/i, '').trim()); } });
+      var yk = ['Kater'].concat(iu >= 0 ? ['Uyumlu uç'] : []).concat(kol.filter(function (k, j) { return j !== iu; })).concat(ek);
+      rows.forEach(function (r) { var u = iu >= 0 ? r.v[iu] : ''; if (iu >= 0) r.grp = u; r.v = [kisa].concat(iu >= 0 ? [u] : []).concat(r.v.filter(function (x, j) { return j !== iu; })).concat(ekv); });
+      kol = yk;
+    }
     if (N.t === 'adp') ac = 'Kare saplı torna katerlerini bağlamak için ' + N.tKucuk + '.';
     /* başka seçenekler */
     var L2 = P.map(function (p) { var n = coz(p[2]); return { id: p[0], u: '/' + p[1], c: n.c, s: n.s, t: n.t, tAd: n.tAd }; });
@@ -301,7 +309,7 @@
   function kutu(k, w) {
     var box = k.querySelector('.sp .pzw'); if (!box || !w) return;
     var h = kol(k), c = w.children, iL = h.indexOf('L'), iF = h.indexOf('Fiyat');
-    var bag = k.querySelector('.ml .bg'), ad = (bag ? bag.textContent.trim() + ' · ' : '') + c[0].textContent.trim() + (iL > 0 && c[iL] && /\d/.test(c[iL].textContent) ? ' · L ' + c[iL].textContent.trim() + ' mm' : '');
+    var bag = k.querySelector('.ml .bg'), ad = (bag ? bag.textContent.trim() + ' · ' : '') + c[0].textContent.trim() + (h[1] === 'Uyumlu uç' && c[1] ? ' · ' + c[1].textContent.trim() : '') + (iL > 0 && c[iL] && /\d/.test(c[iL].textContent) ? ' · L ' + c[iL].textContent.trim() + ' mm' : '');
     var fc = iF >= 0 ? c[iF] : null, eur = '', tl = '';
     if (fc) { var b = fc.querySelector('b'), sm = fc.querySelector('small'); eur = b ? b.textContent.trim() : ''; tl = sm ? sm.textContent.trim() : ''; }
     box.innerHTML = '<div class="pl">' + esc(ad) + '</div>' + (/€/.test(eur) ? '<div class="pm"><b>' + esc(eur) + '</b></div>' + (tl ? '<div class="pt">' + esc(tl) + ' <i>+ KDV</i></div>' : '') : '<div class="pb">Fiyat sorunuz</div>');
