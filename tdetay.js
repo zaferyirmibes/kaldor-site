@@ -241,7 +241,7 @@
       var sc = Math.min(W / (x1 - x0), Hh / (y1 - y0)), ox = (W - (x1 - x0) * sc) / 2 - x0 * sc, oy = (Hh - (y1 - y0) * sc) / 2 - y0 * sc;
       im.style.width = (1200 * sc) + 'px'; im.style.left = ox + 'px'; im.style.top = oy + 'px';
       LS = { s: sc, ox: ox, oy: oy };
-      [].forEach.call(box.querySelectorAll('.mk'), function (o) { var y = o.dataset.mk ? yazi[o.dataset.mk] : MK[+o.dataset.mj]; if (!y) return; var w = (y.v ? y.h : y.w), h = (y.v ? y.w : y.h); o.style.left = (y.x * sc + ox) + 'px'; o.style.top = (y.y * sc + oy) + 'px'; o.style.width = (w * sc + 4) + 'px'; o.style.height = (h * sc + 4) + 'px'; });
+      [].forEach.call(box.querySelectorAll('.mk'), function (o) { var y = o.dataset.mk ? yazi[o.dataset.mk] : MK[+o.dataset.mj]; if (!y) return; var w = (y.v ? y.h : y.w), h = (y.v ? y.w : y.h); o.style.left = (y.x * sc + ox) + 'px'; o.style.top = (y.y * sc + oy) + 'px'; var p = o.dataset.mk ? 4 : 1; o.style.width = (w * sc + p) + 'px'; o.style.height = (h * sc + p) + 'px'; });
       [].forEach.call(box.querySelectorAll('.ov'), function (o) { var y = yazi[o.dataset.ov]; if (!y) return; o.style.left = (y.x * sc + ox) + 'px'; o.style.top = (y.y * sc + oy) + 'px';
         if (y.v) { o.style.minWidth = (y.h * sc + 3) + 'px'; o.style.minHeight = (y.w * sc + 2) + 'px'; } else { o.style.minWidth = (y.w * sc + 3) + 'px'; o.style.minHeight = (y.h * sc + 2) + 'px'; } });
     }
