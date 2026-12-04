@@ -91,6 +91,7 @@
       var vv = vs.map(function (x) { return String(x.tanim).trim(); });
       var key = nk(vv.join('')), d = Dr[key], pre = false;
       if (!d) { var best = ''; Dk.forEach(function (k) { if (k && key.indexOf(k) === 0 && k.length > best.length) best = k; }); if (best) { d = Dr[best]; pre = true; } }
+      if (!d && hasD && vv.length === 1) { var jd = Dh.indexOf('d'), dv = sayi(vv[0]), cd = Dk.filter(function (k) { return dv > 0 && sayi(Dr[k][jd]) === dv; }); if (cd.length === 1) d = Dr[cd[0]]; } /* v5.4: tek varyasyon (d) + ölçü satırı "Ø3 · 120 mm" ise d sütunundan eşle */
       var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
       return { id: p.id, kod: p.stokKodu, vv: vv, vt: vs.map(function (x) { return x.ekSecenekTipiTanim; }), d: d, pre: pre, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : '', fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
     });
