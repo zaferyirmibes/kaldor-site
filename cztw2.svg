@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><rect width="1200" height="1200" fill="#fff"/>
+<defs><pattern id="h" patternUnits="userSpaceOnUse" width="13" height="13" patternTransform="rotate(45)"><path d="M0,0 V13" stroke="#1f2329" stroke-width="1.15"/></pattern>
+<marker id="a" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="12" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,4 L0,7.4 z" fill="#1f2329"/></marker></defs>
+<path d="M85,710 L252,710 L252,615 L517,615 L517,660 L878,660 L878,722.5 L875.5,725 L373,725 L373,790 L350,790 L338,764 L310,764 L297,790 L275,790 L275,745 L85,735 Z M638,660 L697,660 L697,725 L638,725 Z" fill="url(#h)" fill-rule="evenodd" stroke="none"/>
+<path d="M638,660 L697,660 L697,725 L638,725 Z" fill="#fff" stroke="#1f2329" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M639,670.833 H696 M639,681.667 H696 M639,692.5 H696 M639,703.333 H696 M639,714.167 H696" fill="none" stroke="#1f2329" stroke-width="0.9"/>
+<path d="M85,465 L275,455 L275,410 L297,410 L310,436 L338,436 L350,410 L373,410 L373,475 L875.5,475 L878,477.5 L878,600 L878,600 L878,722.5 L875.5,725 L373,725 L373,790 L350,790 L338,764 L310,764 L297,790 L275,790 L275,745 L85,735 Z" fill="none" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M85,710 L252,710 L252,615 L517,615 L517,660 L878,660 M85,465 V735" fill="none" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M275,455 V600 M373,475 V600" fill="none" stroke="#1f2329" stroke-width="1.3"/>
+<path d="M85,465 H127 V507 H85" fill="none" stroke="#1f2329" stroke-width="1.6"/>
+<path d="M127,488 H252 V580" fill="none" stroke="#1f2329" stroke-width="1.1" stroke-dasharray="9 5"/>
+<path d="M519,540 H876" fill="none" stroke="#1f2329" stroke-width="1.1" stroke-dasharray="9 5"/>
+<path d="M60,600 H918" fill="none" stroke="#1f2329" stroke-width="1.1" stroke-dasharray="20 5 3 5"/>
+<path d="M667.5,805 V727" fill="none" stroke="#1f2329" stroke-width="1.1" marker-end="url(#a)"/>
+<text x="667.5" y="829" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#1f2329" text-anchor="middle">Weldon vidası</text>
+<g data-dim="L" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M275,403.2 V309 M878,469 V309"/><path d="M276,319 H877" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="d" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M882,540 H919 M882,660 H919"/><path d="M909,541 V659" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="D" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M882,475 H967 M882,725 H967"/><path d="M957,476 V724" marker-start="url(#a)" marker-end="url(#a)"/></g>
+</svg>
