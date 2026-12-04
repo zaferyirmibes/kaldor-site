@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><rect width="1200" height="1200" fill="#fff"/>
+<defs><pattern id="h" patternUnits="userSpaceOnUse" width="13" height="13" patternTransform="rotate(45)"><path d="M0,0 V13" stroke="#1f2329" stroke-width="1.15"/></pattern>
+<marker id="a" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="12" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,4 L0,7.4 z" fill="#1f2329"/></marker></defs>
+<path d="M67.81,511.43 L79.44,502.7 L215.4,502.7 L222.67,515.79 L222.67,709.91 L217.58,717.18 L73.62,717.18 L67.81,709.91 Z" fill="#fff" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M67.81,568.14 L220.48,568.14 M67.81,587.04 L220.48,587.04 M69.99,640.84 L220.48,640.84 M69.99,649.57 L220.48,649.57" fill="none" stroke="#1f2329" stroke-width="1.2"/>
+<path d="M262.65,531.79 L324.45,531.79 L329.54,537.6 L329.54,608.12 L324.45,613.21 L262.65,613.21 Z" fill="#fff" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M269.92,531.79 L269.92,613.21" fill="none" stroke="#1f2329" stroke-width="1.2"/>
+<path d="M227.03,515.79 L258.29,515.79 L262.65,520.15 L262.65,629.21 L258.29,633.57 L227.03,633.57 L222.67,629.21 L222.67,520.15 Z" fill="#fff" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M233.57,528.15 V552.14 A7.27041,7.27041 0 0 0 248.11,552.14 V528.15 A7.27041,7.27041 0 0 0 233.57,528.15 Z" fill="#fff" stroke="#1f2329" stroke-width="1.5"/>
+<path d="M233.57,601.58 V626.3 A7.27041,7.27041 0 0 0 248.11,626.3 V601.58 A7.27041,7.27041 0 0 0 233.57,601.58 Z" fill="#fff" stroke="#1f2329" stroke-width="1.5"/>
+<path d="M44.54,579.04 L342.63,579.04" fill="none" stroke="#1f2329" stroke-width="1.1" stroke-dasharray="20 5 3 5"/>
+<g data-dim="Dm" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M265.56,515.79 H375.34 M265.56,633.57 H375.34"/><path d="M368.07,516.79 V632.57" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="L" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M67.81,720.82 V741.17 M262.65,637.93 V741.17"/><path d="M68.81,733.9 H261.65" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<path d="M531.66,524.52 L639.26,524.52 L639.26,539.06 L673.43,539.06 L673.43,584.13 L637.08,584.13 L637.08,636.48 L673.43,640.84 L666.89,657.56 L655.26,670.65 L639.26,677.92 L531.66,677.92 L515.66,670.65 L502.58,657.56 L495.31,640.84 L531.66,636.48 L531.66,584.13 L495.31,584.13 L495.31,539.06 L531.66,539.06 Z" fill="#fff" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M531.66,539.06 L639.26,539.06" fill="none" stroke="#1f2329" stroke-width="1.2"/>
+<path d="M528.747,552.873 H539.653 A7.99745,7.99745 0 0 1 539.653,568.867 H528.747 A7.99745,7.99745 0 0 1 528.747,552.873 Z" fill="#fff" stroke="#1f2329" stroke-width="1.5"/>
+<path d="M630.537,552.873 H641.443 A7.99745,7.99745 0 0 1 641.443,568.867 H630.537 A7.99745,7.99745 0 0 1 630.537,552.873 Z" fill="#fff" stroke="#1f2329" stroke-width="1.5"/>
+<path d="M584.01,502.7 L584.01,735.36" fill="none" stroke="#1f2329" stroke-width="1.1" stroke-dasharray="20 5 3 5"/>
+<g data-dim="H1" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M455.32,586.31 H528.75 M455.32,637.21 H528.75"/><path d="M462.59,587.31 V636.21" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="H2" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M639.99,586.31 H709.78 M639.99,637.21 H709.78"/><path d="M702.51,587.31 V636.21" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="F1" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M533.84,680.83 V726.63 M584.01,680.83 V726.63"/><path d="M534.84,719.36 H583.01" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="F2" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M584.01,680.83 V726.63 M634.17,680.83 V726.63"/><path d="M585.01,719.36 H633.17" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="D1" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M486.58,675.74 L511.3,661.2" marker-end="url(#a)"/></g>
+</svg>
