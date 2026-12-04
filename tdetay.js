@@ -1,4 +1,4 @@
-/* KALDOR tutucu detay v5.3 (teknik resimler kendi SVG çizimimiz: tabloda olmayan ölçü grupları gizlenir; teknik resim: alan çizim oranında, tabloda olmayan harfler silinir; panel başlık şeridi altında, kutu başlığı yok; 03.12.2026: uç standardı — fiyat kutusu € + ≈ TL + KDV, 'den başlayan fiyatlar, tek satır lejant, ek yalnız tutucu sayfalarında; bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi; fiyat yalnız € — uç standardı) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+/* KALDOR tutucu detay v5.5 (d1 sıkma sütunu tekil; iki çizimli Weldon resmi) v5.3 (teknik resimler kendi SVG çizimimiz: tabloda olmayan ölçü grupları gizlenir; teknik resim: alan çizim oranında, tabloda olmayan harfler silinir; panel başlık şeridi altında, kutu başlığı yok; 03.12.2026: uç standardı — fiyat kutusu € + ≈ TL + KDV, 'den başlayan fiyatlar, tek satır lejant, ek yalnız tutucu sayfalarında; bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi; fiyat yalnız € — uç standardı) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
    Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -61,7 +61,7 @@
     '#kpd-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#14284B;color:#fff;padding:12px 16px;font-family:Inter,sans-serif;display:none}#kpd-bar .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}#kpd-bar a{height:40px;padding:0 18px;border-radius:8px;background:#fff;color:#14284B;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}';
 
   CSS += '#kpd .h .r>.bt{order:1}#kpd .h .r>.mid{order:2}#kpd .bs .ln{flex-wrap:nowrap}#kpd .bs .ln>span{flex:none;width:132px;min-width:132px}#kpd .bs .lk{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}#kpd .gz{margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}#kpd .gz>div{flex:1 1 420px;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:14px 16px}#kpd .gz h2{margin:0 0 10px;font-size:17px;font-weight:700}#kpd .gz table{width:100%;border-collapse:collapse;font-size:13.5px}#kpd .gz td,#kpd .gz th{text-align:left;padding:7px 8px;border-top:1px solid #EEF1F5;vertical-align:top}#kpd .gz th{color:#5B6675;font-weight:600;width:38%}' +
-    '#kpd .bg{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:5px;background:#14284B;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.03em}#kpd .crp{position:relative;overflow:hidden}#kpd .crp img{position:absolute;left:0;width:100%}#kpd .kuyw{margin-top:24px}#kpd .sp .lg{grid-template-columns:auto 1fr auto 1fr;column-gap:8px}#kpd .rw.hd{font-size:13.5px;font-weight:600;letter-spacing:.01em}#kpd .rw .ac{justify-content:flex-end}#kpd .rw.hd span:last-child{text-align:right}#kpd .lw .ls{flex:1 1 auto}#kpd .lw .sp{flex:1 1 380px;max-width:640px}#kpd .rw[data-r]{padding-top:9px;padding-bottom:9px}#kpd .rw[data-r]:nth-child(even){background:#FAFBFD}#kpd .sp .ov{font-size:10.5px;background:#fff;padding:0 1px;line-height:1.1;letter-spacing:-.1px;text-align:center;box-sizing:border-box;display:none}#kpd .sp .ov.v{transform:translate(-50%,-50%) rotate(-90deg)}#kpd .tw .tb{min-width:0}@media(max-width:1500px){#kpd .lw .ls{flex:1 1 auto}}#kpd .not{font-size:13px;color:#8A5300;background:#FFF6E5;border-radius:6px;padding:6px 10px;align-self:flex-start}';
+    '#kpd .bg{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:5px;background:#14284B;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.03em}#kpd .crp{position:relative;overflow:hidden}#kpd .crp img{position:absolute;left:0;width:100%}#kpd .kuyw{margin-top:24px}#kpd .sp .lg{grid-template-columns:auto 1fr auto 1fr;column-gap:8px}#kpd .rw.hd{font-size:13.5px;font-weight:600;letter-spacing:.01em}#kpd .rw .ac{justify-content:flex-end}#kpd .rw.hd span:last-child{text-align:right}#kpd .lw .ls{flex:1 1 auto}#kpd .lw .sp{flex:1 1 380px;max-width:640px}#kpd .rw[data-r]{padding-top:9px;padding-bottom:9px}#kpd .rw[data-r]:nth-child(even){background:#FAFBFD}#kpd .sp .ov{font-size:10.5px;background:#fff;padding:0 1px;line-height:1.1;letter-spacing:-.1px;text-align:center;box-sizing:border-box;display:none}#kpd .sp .ov.pas{color:#1f2329!important;font-weight:400}#kpd .sp .ov.v{transform:translate(-50%,-50%) rotate(-90deg)}#kpd .tw .tb{min-width:0}@media(max-width:1500px){#kpd .lw .ls{flex:1 1 auto}}#kpd .not{font-size:13px;color:#8A5300;background:#FFF6E5;border-radius:6px;padding:6px 10px;align-self:flex-start}';
   CSS += '#kpd .sp.nocz{display:none}';
   function build() {
     var m = window.productDetailModel, P = window.KTD_P; if (!m || !P || document.getElementById('kpd')) return;
@@ -76,10 +76,12 @@
       if (/^Stok Kodu/i.test(h0)) stk = t; else if (r0.children.length >= 3) { if (!olc) olc = t; } else if (!gen && t.querySelectorAll('tr').length >= 2) gen = t;
     });
     function hdAd(h) { h = h.replace(/\s*\(boy seçenekleri\)/i, '').replace(/\s*\(mm\)/i, '').trim(); var mm = h.match(/\(([A-Za-z]\d?)\)$/); if (mm) return mm[1]; if (/^Sıkma Aralığı/i.test(h)) return 'Sıkma'; if (/^Pens Ölçüsü/i.test(h)) return 'Pens'; if (/^Tutucu Boyu/i.test(h)) return 'L'; if (/\bf1$/i.test(h)) return 'f1'; if (/^Şaft Çapı/i.test(h)) return 'D1'; if (/^(Sıkma|Göbek) Çapı/i.test(h)) return 'd'; if (/^Vida Ölçüsü/i.test(h)) return 'Vida'; if (/^(Uyumlu )?Uç( Ölçüsü)?$/i.test(h)) return 'Uç'; if (/^Ağırlık/i.test(h)) return 'kg'; return h; }
-    var Dh = [], Dr = {}, Dk = [];
+    var Dh = [], Dr = {}, Dk = [], AD = {};
     if (olc) {
       [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) { Dh = v.map(hdAd); return; } if (v[0]) { Dr[nk(v[0])] = v; Dk.push(nk(v[0])); } });
+      Dh.forEach(function (h, j) { if (j && Dh.indexOf('d') < 0 && /^d1\b/i.test(h) && /sıkma|göbek/i.test(h)) { Dh[j] = 'd'; AD.d = 'd1'; } }); /* v5.5: "d1 sıkma çapı" sütunu = d (tekrar eden d sütunu olmasın) */
     }
+    function ad(k) { return AD[k] || k; }
     /* varyasyonlar */
     var VD = {}; (m.productVariantData || []).forEach(function (v) { (VD[v.urunID] = VD[v.urunID] || []).push(v); });
     function tipKisa(t) { return /Sıkma Çapı|Göbek Çapı/i.test(t) ? 'd' : /Boy/i.test(t) ? 'L' : /Pens/i.test(t) ? 'Pens' : /Vida/i.test(t) ? 'Vida' : /Uç/i.test(t) ? 'Uç' : t; }
@@ -177,7 +179,8 @@
     var yazi = {}; String(me[5] || '').split(';').forEach(function (s) { var a2 = s.split(':'); if (a2.length < 2) return; var b2 = a2[1].split(',').map(Number); yazi[a2[0]] = { x: b2[0], y: b2[1], v: b2[2] === 1, w: b2[3] || 14, h: b2[4] || 20 }; });
     var LJ = { L: 'Tutucu boyu', d: N.t === 'mal' ? 'Göbek çapı' : 'Sıkma çapı', D: (N.t === 'er' || N.t === 'mini') ? 'Gövde çapı' : 'Burun çapı', D1: (N.t === 'er' || N.t === 'mini') ? 'Somun çapı' : 'Gövde çapı', D2: 'Gövde çapı', G: 'Boy ayar vidası dişi', M: N.t === 'mal' ? 'Malafa vidası' : 'Boy ayar vidası dişi', Sıkma: 'Pens sıkma aralığı', f1: 'Fonksiyonel genişlik', l1: 'Fonksiyonel boy', Dm: 'Bağlantı çapı', Dmin: N.grp === 'ic' ? 'Min. delik çapı' : 'Min. işleme çapı', l3: 'Bara boyu' };
     if (N.kat) LJ.D1 = 'Gövde çapı';
-    var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [k, LJ[k]]; });
+    if (N.t === 'wel') { LJ.d2 = 'Gövde çapı'; LJ.d3 = 'Flanş tarafı gövde çapı'; }
+    var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [ad(k), LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
     var S = { f: 'all', rows: rows };
     var FL = [['all', 'Tümü']].concat(gruplar.length <= 14 ? gruplar.map(function (g) { return [g, g]; }) : []);
@@ -206,7 +209,7 @@
     function liste() {
       var h = '<div class="lw" id="kpd-liste"><div class="ls"><div class="sh"><div class="lh"><h2>Ölçü seç (mm)</h2><div class="fl">' +
         (FL.length > 2 ? FL.map(function (f) { return '<button type="button" data-f="' + esc(f[0]) + '" class="' + (S.f === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>'; }).join('') : '') + '</div></div>' +
-        '<div class="rw hd">' + kol.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') + '<span>Stok kodu</span><span>Teslim</span><span>Fiyat</span><span>Adet · sepet</span></div></div><div class="tw"><div class="tb">';
+        '<div class="rw hd">' + kol.map(function (k) { return '<span>' + esc(ad(k)) + '</span>'; }).join('') + '<span>Stok kodu</span><span>Teslim</span><span>Fiyat</span><span>Adet · sepet</span></div></div><div class="tw"><div class="tb">';
       S.rows.forEach(function (r, i) {
         if (!ok(r)) return;
         var q = '<div class="qt"><button type="button" data-q="-1" data-i="' + i + '" aria-label="Adedi azalt">−</button><span>' + r.adet + '</span><button type="button" data-q="1" data-i="' + i + '" aria-label="Adedi artır">+</button></div>';
@@ -220,7 +223,7 @@
       h += '</div></div><div class="nt" style="padding:10px 16px">Fiyatlar adet başına · TL karşılığı günün kuruyla, kesin tutar sepette</div><div class="ft"><span>Bayi misiniz? <a href="/UyeGiris">Giriş yapın, bayi fiyatlarını görün</a></span>' + (nt ? '<button type="button" data-wa="1">' + nt + ' ölçü için WhatsApp\'tan teklif iste</button>' : '') + '</div></div>' +
         '<aside class="sp' + (CZ ? '' : ' nocz') + '"><div class="k">' + 'TEKNİK RESİM' + '</div>' + (czAd ? '<div class="czw crp" style="padding-top:' + kh + '%"><img id="kpd-cz" src="' + CZ + '" alt="Teknik resim" style="max-width:none">' +
         Object.keys(yazi).filter(function (k) { var y = yazi[k]; return !SVG && kol.indexOf(k) < 0 && !Object.keys(yazi).some(function (k2) { return kol.indexOf(k2) >= 0 && yazi[k2].x === y.x && yazi[k2].y === y.y; }); }).map(function (k) { return '<span class="mk" data-mk="' + esc(k) + '"></span>'; }).join('') + MK.map(function (q, j) { return '<span class="mk" data-mj="' + j + '"></span>'; }).join('') +
-        Object.keys(yazi).filter(function (k) { return kol.indexOf(k) >= 0; }).map(function (k) { var y = yazi[k]; return '<span class="ov' + (y.v ? ' v' : '') + '" data-ov="' + esc(k) + '"></span>'; }).join('') + '</div>' : (CZ ? '<img src="' + CZ + '" alt="Ölçü tablosu">' : '')) +
+        Object.keys(yazi).filter(function (k) { return kol.indexOf(k.split('#')[0]) >= 0; }).map(function (k) { var y = yazi[k]; return '<span class="ov' + (y.v ? ' v' : '') + '" data-ov="' + esc(k) + '"></span>'; }).join('') + '</div>' : (CZ ? '<img src="' + CZ + '" alt="Ölçü tablosu">' : '')) +
         '<div class="lg1">' + lejant.map(function (l) { return '<b>' + esc(l[0]) + '</b> ' + esc(l[1]).toLocaleLowerCase('tr-TR'); }).join(' · ') + '</div><div class="sel" id="kpd-sel">Satırın üzerine gelin, ölçüler burada görünür.</div></aside></div>';
       return h;
     }
@@ -270,8 +273,9 @@
     root.addEventListener('mouseover', function (e) {
       var w = e.target.closest && e.target.closest('.rw[data-r]'); var el = document.getElementById('kpd-sel'); if (!w || !el) return;
       var r = S.rows[+w.dataset.r]; var V = {}; kol.forEach(function (k, j) { V[k] = r.v[j]; });
-      [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { var k = o.dataset.ov; if (V[k] != null && V[k] !== '–') { o.textContent = k + ' ' + V[k]; o.style.display = 'block'; } else o.style.display = 'none'; }); sigdir();
-      el.innerHTML = '<b>' + esc(r.v[0]) + (V.L ? ' · L ' + esc(V.L) + ' mm' : '') + '</b><br>' + kol.slice(1).filter(function (k) { return k !== 'L'; }).map(function (k) { return esc(k) + ' <b>' + esc(V[k]) + '</b>'; }).join(' · ');
+      var fig = (V.d3 != null && V.d2 != null && sayi(V.d3) && sayi(V.d3) !== sayi(V.d2)) ? '2' : '1'; /* v5.5: iki çizimli resimde (kısa/uzun gövde) değer doğru çizime yazılır */
+      [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { var kk = o.dataset.ov.split('#'), k = kk[0], fg = kk[1]; o.classList.remove('pas'); if (fg && fg !== fig) { o.textContent = ad(k); o.classList.add('pas'); o.style.display = 'block'; } else if (V[k] != null && V[k] !== '–') { o.textContent = ad(k) + ' ' + V[k]; o.style.display = 'block'; } else o.style.display = 'none'; }); sigdir();
+      el.innerHTML = '<b>' + esc(r.v[0]) + (V.L ? ' · L ' + esc(V.L) + ' mm' : '') + '</b><br>' + kol.slice(1).filter(function (k) { return k !== 'L'; }).map(function (k) { return esc(ad(k)) + ' <b>' + esc(V[k]) + '</b>'; }).join(' · ');
     });
     root.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
