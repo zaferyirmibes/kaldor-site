@@ -75,7 +75,7 @@
       if (!h0 || /Taksit/i.test(r0.textContent)) return; /* v5.4: taksit tabloları ölçü tablosu sanılmasın */
       if (/^Stok Kodu/i.test(h0)) stk = t; else if (r0.children.length >= 3) { if (!olc) olc = t; } else if (!gen && t.querySelectorAll('tr').length >= 2) gen = t;
     });
-    function hdAd(h) { h = h.replace(/\s*\(boy seçenekleri\)/i, '').replace(/\s*\(mm\)/i, '').trim(); var mm = h.match(/\(([A-Za-z]\d?)\)$/); if (mm) return mm[1]; if (/^Sıkma Aralığı/i.test(h)) return 'Sıkma'; if (/^Pens Ölçüsü/i.test(h)) return 'Pens'; if (/^Tutucu Boyu/i.test(h)) return 'L'; if (/\bf1$/i.test(h)) return 'f1'; if (/^Şaft Çapı/i.test(h)) return 'D1'; if (/^(Sıkma|Göbek) Çapı/i.test(h)) return 'd'; if (/^Vida Ölçüsü/i.test(h)) return 'Vida'; if (/^(Uyumlu )?Uç( Ölçüsü)?$/i.test(h)) return 'Uç'; if (/^Ağırlık/i.test(h)) return 'kg'; return h; }
+    function hdAd(h) { h = h.replace(/\s*\(boy seçenekleri\)/i, '').replace(/\s*\(mm\)/i, '').trim(); var mm = h.match(/\(([A-Za-z]\d?)\)$/); if (mm) return mm[1]; if (/^Sıkma Aralığı/i.test(h)) return 'Sıkma'; if (/^Pens Ölçüsü/i.test(h)) return 'Pens'; if (/^Tutucu Boyu/i.test(h)) return 'L'; if (/\bf1$/.test(h)) return 'f1'; if (/^Şaft Çapı/i.test(h)) return 'D1'; if (/^(Sıkma|Göbek) Çapı/i.test(h)) return 'd'; if (/^Vida Ölçüsü/i.test(h)) return 'Vida'; if (/^(Uyumlu )?Uç( Ölçüsü)?$/i.test(h)) return 'Uç'; if (/^Ağırlık/i.test(h)) return 'kg'; return h; }
     var Dh = [], Dr = {}, Dk = [], AD = {};
     if (olc) {
       [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) { Dh = v.map(hdAd); return; } if (v[0]) { Dr[nk(v[0])] = v; Dk.push(nk(v[0])); } });
