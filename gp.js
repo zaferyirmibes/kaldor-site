@@ -16,7 +16,7 @@ window.GPF=async function(id,ex){
  var before=window.__B||[]; var nid=null, after;
  var ov0=document.getElementById('__ov'); if(ov0) ov0.remove();
  for(let k=0;k<50;k++){ after=GLI(fr); var n=after.find(x=>!before.some(y=>y[0]===x[0])); if(n){nid=n[0];break;} await sl(500); }
- const bail=(m)=>{ location.href='about:blank'; return {id:id,err:m,list:(after||[]).map(x=>x[1]).join(' ')}; };
+ const bail=(m)=>{ var ov=document.createElement('div'); ov.id='__ov2'; ov.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483647;background:rgba(0,0,0,0)'; document.body.appendChild(ov); return {id:id,err:m,list:(after||[]).map(x=>x[1]).join(' ')}; };
  if(!nid){ var ov=document.createElement('div'); ov.id='__ov'; ov.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483647;background:rgba(0,0,0,0)'; document.body.appendChild(ov); return {id:id,err:'wait'}; }
  await sl(1500); after=GLI(fr);
  var oldLi=old?after.find(x=>x[1]===old):null;
