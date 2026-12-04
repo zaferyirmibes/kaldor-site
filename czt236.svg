@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><rect width="1200" height="1200" fill="#fff"/>
+<defs><pattern id="h" patternUnits="userSpaceOnUse" width="13" height="13" patternTransform="rotate(45)"><path d="M0,0 V13" stroke="#1f2329" stroke-width="1.15"/></pattern><pattern id="h2" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(-45)"><path d="M0,0 V9" stroke="#1f2329" stroke-width="1"/></pattern>
+<marker id="a" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="12" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,4 L0,7.4 z" fill="#1f2329"/></marker></defs>
+<path d="M84.8,647.7 L183.9,647.7 L183.9,614.6 L735.7,614.6 L735.7,624.4 L814.6,624.4 L961,649.2 L961,664.2 L1034.5,664.2 L1034.5,696.8 L861.9,696.8 L551.8,696.8 L551.8,781.6 L530.8,781.6 L519.5,754.6 L497.7,754.6 L480.4,781.6 L460.2,781.6 L460.2,735.1 L441.4,735.1 L441.4,727.6 L84.8,672 Z" fill="url(#h)" fill-rule="evenodd" stroke="none"/>
+<path d="M861.9,696.8 L1036.1,696.8 L1036.1,714.3 L1030.1,720.3 L867.9,720.3 L861.9,714.3 Z" fill="url(#h2)" fill-rule="evenodd" stroke="none"/>
+<path d="M84.8,526.8 L441.4,471.2 L441.4,463.7 L460.2,463.7 L460.2,417.2 L480.4,417.2 L497.7,444.2 L519.5,444.2 L530.8,417.2 L551.8,417.2 L551.8,502 L861.9,502 L861.9,696.8 L551.8,696.8 L551.8,781.6 L530.8,781.6 L519.5,754.6 L497.7,754.6 L480.4,781.6 L460.2,781.6 L460.2,735.1 L441.4,735.1 L441.4,727.6 L84.8,672" fill="none" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M867.9,478.5 L1030.1,478.5 L1036.1,484.5 L1036.1,714.3 L1030.1,720.3 L867.9,720.3 L861.9,714.3 L861.9,484.5 Z" fill="none" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84.8,647.7 L183.9,647.7 L183.9,614.6 L735.7,614.6 L735.7,624.4 L814.6,624.4 L961,649.2 L961,664.2 L1034.5,664.2 L1034.5,696.8 M84.8,526.8 V672 M861.9,696.8 H1036.1" fill="none" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M460.2,463.7 V599.4 M551.8,502 V599.4" fill="none" stroke="#1f2329" stroke-width="1.3"/>
+<path d="M468,599.4 V518.6 H515 Q546,518.6 546,555 V599.4 Z" fill="none" stroke="#1f2329" stroke-width="1.6"/>
+<path d="M814.6,574.1 L961,551.6 H1028" fill="none" stroke="#1f2329" stroke-width="1.1" stroke-dasharray="9 5"/>
+<path d="M60,599.4 H1086.1" fill="none" stroke="#1f2329" stroke-width="1.1" stroke-dasharray="20 5 3 5"/>
+<g data-dim="L" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M460.2,411 V309 M1033.5,472 V309"/><path d="M461.2,318.8 H1032.5" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="D" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M1037.5,502 H1080 M1037.5,696.8 H1080"/><path d="M1069.8,503 V695.8" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="D1" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M1039.1,478.5 H1133 M1039.1,720.3 H1133"/><path d="M1122.4,479.5 V719.3" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<path d="M949.7,855.3 V722.3" fill="none" stroke="#1f2329" stroke-width="1.1" marker-end="url(#a)"/>
+<text x="949.7" y="882.3" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1f2329" text-anchor="middle">ER somun</text>
+</svg>
