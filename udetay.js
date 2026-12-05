@@ -20,7 +20,7 @@
   function nk(s) { return String(s || '').toLocaleLowerCase('tr-TR').replace(/mm|ø|ø|\s|·|°|\.|\*/g, ''); }
   function sk0(s) { return parseFloat(String(s || '').replace(/^[^\d]*/, '').replace(',', '.')) || 0; }
   function sayi(s) { var x = parseFloat(String(s || '').replace(/[^\d,.]/g, '').replace(',', '.')); return isNaN(x) ? 0 : x; }
-  var CSS = '#kpd .sp .pz .pl{display:none}#kpd{font-family:Inter,system-ui,sans-serif;color:#0E1A2B;margin:8px 0 28px}#kpd *{box-sizing:border-box}' +
+  var CSS = '#kpd .sp .pz .pl{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;color:#7A8594;margin:0 0 6px;line-height:1.35}#kpd{font-family:Inter,system-ui,sans-serif;color:#0E1A2B;margin:8px 0 28px}#kpd *{box-sizing:border-box}' +
     '#kpd .h{display:flex;flex-wrap:wrap;gap:28px;align-items:stretch}' +
     '#kpd .g{flex:1 1 460px;max-width:570px;min-width:0;display:flex;gap:10px;align-items:flex-start}' +
     '#kpd .th{display:flex;flex-direction:column;gap:10px;flex:none}#kpd .th button{width:76px;height:76px;padding:0;border-radius:8px;border:2px solid #E3E7EE;background:#fff;cursor:pointer;overflow:hidden}#kpd .th button.on{border-color:#1F4E8C}#kpd .th img{width:100%;height:100%;object-fit:contain}' +
@@ -267,7 +267,7 @@
       var yan = mod !== 'alt', W = Math.round(K.width - P - 20);
       if (yan) { ls.style.flex = '0 0 ' + W + 'px'; if (sp) { sp.style.flex = '0 0 ' + P + 'px'; sp.style.maxWidth = P + 'px'; } } else { ls.style.flex = '1 1 100%'; if (sp) { sp.style.flex = '0 1 ' + PANEL + 'px'; sp.style.maxWidth = PANEL + 'px'; } }
       if (sp) { var hd = root.querySelector('.lw .rw.hd'), se = sp.querySelector('.sel'); sp.style.marginTop = '0px'; sp.style.top = '';
-        if (yan && hd) { var lt = ls.getBoundingClientRect().top, M = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - lt)); /* panel üstü = tablo başlık şeridinin altı */ if (lt < 0 && hiza.M != null) M = hiza.M; else hiza.M = M; /* başlık yapışıkken ölçme */ sp.style.marginTop = M + 'px'; sp.style.top = Math.max(12, Math.min(M, window.innerHeight - sp.offsetHeight - 8)) + 'px'; } else sp.style.marginTop = ''; }
+        if (yan && hd) { var lt = ls.getBoundingClientRect().top, M = 0; /* v1.4: panel üstü = ölçü seç kartının üstü */ if (lt < 0 && hiza.M != null) M = hiza.M; else hiza.M = M; /* başlık yapışıkken ölçme */ sp.style.marginTop = M + 'px'; sp.style.top = Math.max(12, Math.min(M, window.innerHeight - sp.offsetHeight - 8)) + 'px'; } else sp.style.marginTop = ''; }
       var R = yan ? K.left + W : ls.getBoundingClientRect().right;
       var bw = Math.round(R - bs.getBoundingClientRect().left);
       if (bw >= 460) { bs.style.width = bw + 'px'; bs.style.maxWidth = 'none'; if (d) d.style.maxWidth = Math.round(R - d.getBoundingClientRect().left) + 'px'; } else { bs.style.width = ''; bs.style.maxWidth = ''; if (d) d.style.maxWidth = ''; }
@@ -277,10 +277,10 @@
     function render() { root.innerHTML = hero() + liste() + '<div id="kpd-kuy" class="kuyw"></div>' + genel(); if (kuy) root.querySelector('#kpd-kuy').appendChild(kuy); cizBar(); hiza(); etiketle(); if (!(S.sel >= 0 && ok(S.rows[S.sel]))) { S.sel = S.rows.indexOf(S.rows.filter(ok)[0]); var w0 = root.querySelector('.rw[data-r="' + S.sel + '"]'); if (w0) w0.classList.add('sec'); } seciliGoster(); }
     function trs(v) { return v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'; }
     function selHtml(r) {
-      if (!(r.fiyat > 0)) return '<div class="pz"><div class="pb">Fiyat sorunuz</div></div>';
+      if (!(r.fiyat > 0)) return '<div class="pz"><div class="pl">SEÇİLİ ÜRÜN · ' + esc(N.f + ' ' + r.olcu) + '</div><div class="pb">Fiyat sorunuz</div></div>';
       var kt = r.tlf * KUT;
       var c = TK[nk(r.isl)];
-      return '<div class="pz"><div class="pl">' + esc(N.f + ' ' + r.olcu) + (r.isl ? ' · ' + esc(r.isl) + (c ? ' (' + esc(c) + ')' : '') : '') + '</div><div class="pm"><b>' + eur(r.fiyat * KUT) + '</b>' + (KUT > 1 ? '<i>/ ' + KUT + '’lu kutu</i>' : '') + '</div>' + (kt ? '<div class="pt">≈ ' + trs(kt) + ' <i>+ KDV</i></div>' : '') +
+      return '<div class="pz"><div class="pl">SEÇİLİ ÜRÜN · ' + esc(N.f + ' ' + r.olcu) + (r.isl ? ' · ' + esc(r.isl) + (c ? ' (' + esc(c) + ')' : '') : '') + '</div><div class="pm"><b>' + eur(r.fiyat * KUT) + '</b>' + (KUT > 1 ? '<i>/ ' + KUT + '’lu kutu</i>' : '') + '</div>' + (kt ? '<div class="pt">≈ ' + trs(kt) + ' <i>+ KDV</i></div>' : '') +
         (KUT > 1 ? '<div class="pk">adet ' + eur(r.fiyat) + (r.tlf ? ' ≈ ' + trs(r.tlf) : '') + '</div>' : '') + '</div>';
     }
     function goster(r) {

@@ -346,7 +346,7 @@
 /* v4.2 fiyat kutusu: uç sayfalarıyla aynı standart (teknik resim üstünde seçili ölçü + fiyat, seçili satır, başlık hizası) */
 (function () {
   var CSS = '#kpd .sp #kpd-sel{display:none!important}#kpd .sp .pzw{background:#fff;border:1px solid #E3E7EE;border-radius:10px;padding:16px 18px;margin:0 0 16px;font-size:13.5px;line-height:1.4}' +
-    '#kpd .pzw .pl{display:none}#kpd .pzw .pm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}#kpd .pzw .pm b{font-size:26px;font-weight:700;color:#14284B;letter-spacing:-.01em}' +
+    '#kpd .pzw .pl{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;color:#7A8594;margin:0 0 6px;line-height:1.35}#kpd .pzw .pm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}#kpd .pzw .pm b{font-size:26px;font-weight:700;color:#14284B;letter-spacing:-.01em}' +
     '#kpd .pzw .pt{font-size:16px;font-weight:700;color:#14284B;margin-top:2px}#kpd .pzw .pt i{font-style:normal;font-weight:500;font-size:13px;color:#7A8594}#kpd .pzw .pb{font-size:20px;font-weight:700;color:#14284B}' +
     '#kpd .rw[data-r]{cursor:pointer}#kpd .rw[data-r].sec,#kpd .rw[data-r].sec:nth-child(even){background:#E8F0FB;box-shadow:inset 3px 0 0 #1F4E8C}#kpd .lw .sp{position:sticky;align-self:flex-start}#kpd .lw{flex-wrap:wrap}' +
     '#kpd.cmp2 .ac{gap:4px}#kpd.cmp2 .rw .b1{padding:0 9px;font-size:12px}#kpd.cmp2 .qt button{width:24px}#kpd.cmp2 .rw .tl{font-size:12px}#kpd .tb small.tr{display:none}#kpd .sp .lg1{font-size:12px;color:#7A8594;line-height:1.6;margin-top:10px}#kpd .sp .lg1 b{color:#36414F;font-weight:600}#kpd.cmp2 .lw{gap:16px;column-gap:16px}#kpd.cmp2 .sp{padding:14px}#kpd.cmp2 .sp .pzw{padding:14px}#kpd.cmp2 .pzw .pm b{font-size:23px}';
@@ -356,7 +356,11 @@
   function kutu(k, w) {
     var box = k.querySelector('.sp .pzw'); if (!box || !w) return;
     var h = kol(k), c = w.children, iL = h.indexOf('L'), iF = h.findIndex(function (x) { return /fiyat/i.test(x); });
-    var bag = k.querySelector('.ml .bg'), ad = (bag ? bag.textContent.trim() + ' · ' : '') + c[0].textContent.trim() + (h[1] === 'Uyumlu uç' && c[1] ? ' · ' + c[1].textContent.trim() : '') + (iL > 0 && c[iL] && /\d/.test(c[iL].textContent) ? ' · L ' + c[iL].textContent.trim() + ' mm' : '');
+    var pr = [c[0].textContent.trim()], v1 = c[1] ? c[1].textContent.trim() : '';
+    if (h[1] === 'Uyumlu uç' && v1) pr.push(v1);
+    if (iL > 0 && c[iL] && /\d/.test(c[iL].textContent)) pr.push('L ' + c[iL].textContent.trim());
+    else if (h[1] && h[1].length <= 3 && /\d/.test(v1)) pr.push(h[1] + ' ' + v1);
+    var ad = 'SEÇİLİ ÜRÜN · ' + pr.join(' / ');
     var fc = iF >= 0 ? c[iF] : null, eur = '', tl = '';
     if (fc) { var b = fc.querySelector('b'), sm = fc.querySelector('small'); eur = b ? b.textContent.trim() : ''; tl = sm ? sm.textContent.trim() : ''; }
     box.innerHTML = '<div class="pl">' + esc(ad) + '</div>' + (/€/.test(eur) ? '<div class="pm"><b>' + esc(eur) + '</b></div>' + (tl ? '<div class="pt">' + esc(tl) + ' <i>+ KDV</i></div>' : '') : '<div class="pb">Fiyat sorunuz</div>');
@@ -386,7 +390,7 @@
     sp.style.marginTop = '0px'; sp.style.top = '';
     if (!yan) { sp.style.marginTop = ''; return; }
     var lt = ls.getBoundingClientRect().top, bx = sp.querySelector('.pzw');
-    var M = Math.max(0, Math.round(hd.getBoundingClientRect().bottom - lt)); /* panel üstü = tablo başlık şeridinin altı */
+    var M = 0; /* v4.3: panel üstü = ölçü seç kartının üstü */
     if (lt < 0 && M0 != null) M = M0; else M0 = M;
     sp.style.marginTop = M + 'px'; sp.style.top = Math.max(12, Math.min(M, window.innerHeight - sp.offsetHeight - 8)) + 'px';
   }
