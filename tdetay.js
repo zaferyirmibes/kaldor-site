@@ -236,7 +236,7 @@
         kol.forEach(function (k, j) { var h0 = KH0[keep[j]]; if (k !== h0 && !KOLJ[k]) KOLJ[k] = h0.replace(/\s*\([^)]*\)\s*$/, ''); });
         if (sabit.length && gen) { var gc = gen.cloneNode(true), tb0 = gc.querySelector('tbody') || gc; sabit.forEach(function (s) { var tr = document.createElement('tr'); tr.innerHTML = '<td></td><td></td>'; tr.children[0].textContent = s[0]; tr.children[1].textContent = s[1]; tb0.appendChild(tr); }); gen = gc; }
       }
-      var oy = document.querySelector('.productOnYazi') || document.querySelector('#divOnyazi'), sd = [];
+      var oy = document.querySelector('#divOnyazi .left_line') || document.querySelector('#divOnyazi') || document.querySelector('.productOnYazi'), sd = [];
       if (oy) { var ps = oy.querySelectorAll('p'); sd = (ps.length ? [].map.call(ps, function (p) { return p.textContent; }) : oy.innerText.split(/\n+/)).map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean); }
       if (!sd.length) sd = String(m.productShortDescription || '').replace(/<[^>]+>/g, '\n').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
       bag = ''; bagAlt = sd.length > 1 ? sd[0] : ''; ac = sd.length > 1 ? sd.slice(1).join(' ') : (sd[0] || '');
