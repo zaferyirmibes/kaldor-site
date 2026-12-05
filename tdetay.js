@@ -12,7 +12,7 @@
     var c = (nm.match(/^(BBT40|BBT50|BT30|BT40|BT50|SK40|SK50|HSK63|HSK100|HSK-T63|HSK-T100|Capto C6|Capto C8)(?=\s)/) || [])[1] || '';
     var s = /\bPRO\s*$/.test(nm) ? 'PRO' : (/\bCORE\s*$/.test(nm) ? 'CORE' : '');
     var ad = nm.replace(c, '').replace(/\b(PRO|CORE)\s*$/, '').trim();
-    if (/Antivibrasyon/i.test(nm)) { var bas0 = /Başlığı/i.test(nm); return { c: c, s: s, t: 'av', tAd: bas0 ? 'Antivibrasyon başlığı' : 'Antivibrasyon', tKucuk: 'antivibrasyon', ad: ad.replace(/\s*\((SRDT|DT|SR)\)\s*/g, ' ').replace(/\s+/g, ' ').trim(), av: true, bas: bas0, yon: /\bSağ\b/.test(nm) ? 'Sağ' : /\bSol\b/.test(nm) ? 'Sol' : '' }; }
+    if (/Antivibrasyon/i.test(nm)) { var bas0 = /Başlığı/i.test(nm); return { c: c, s: s, t: 'av', tAd: bas0 ? 'Antivibrasyon başlığı' : 'Antivibrasyon', tKucuk: 'antivibrasyon', ad: ad.replace(/\s*\((SRDT|DT|SR)\)\s*/g, ' ').replace(/\s+/g, ' ').trim(), av: true, bas: bas0, yon: /(^|\s)Sağ(\s|$)/.test(nm) ? 'Sağ' : /(^|\s)Sol(\s|$)/.test(nm) ? 'Sol' : '' }; }
     var bmm = nm.match(/\b(BMT\d\d)\b/); if (bmm) { var st0 = /Statik/i.test(nm); return { c: bmm[1], s: '', t: 'bmt', tAd: st0 ? 'Statik takım' : 'Canlı takım', tKucuk: st0 ? 'statik takım' : 'canlı takım', ad: nm.replace(bmm[1], '').replace(/\s+/g, ' ').trim(), bmt: true, statik: st0 }; }
     if (/Kater Adaptörü/i.test(nm)) return { c: c, s: s, t: 'adp', tAd: 'Kater adaptörü', tKucuk: ad.replace(/^[A-ZÇÜ]/, function (x) { return x.toLocaleLowerCase('tr-TR'); }).toLocaleLowerCase('tr-TR'), ad: ad, kat: true };
     if (/Kater/i.test(nm)) {
@@ -96,7 +96,7 @@
     function ad(k) { return AD[k] || k; }
     /* varyasyonlar */
     var VD = {}; (m.productVariantData || []).forEach(function (v) { (VD[v.urunID] = VD[v.urunID] || []).push(v); });
-    function tipKisa(t) { if (N.t === 'bmt') { if (/Merkez Yüksekliği/i.test(t)) return N.statik ? 'H' : 'C'; if (/Tutucu Boyu/i.test(t)) return 'G'; } return /Sıkma Çapı|Göbek Çapı/i.test(t) ? 'd' : /Boy/i.test(t) ? 'L' : /Pens/i.test(t) ? 'Pens' : /Vida/i.test(t) ? 'Vida' : /Uç/i.test(t) ? 'Uç' : t; }
+    function tipKisa(t) { if (N.t === 'av' && /Bara Boyu/i.test(t)) return 'Bara Boyu'; if (N.t === 'bmt') { if (/Merkez Yüksekliği/i.test(t)) return N.statik ? 'H' : 'C'; if (/Tutucu Boyu/i.test(t)) return 'G'; } return /Sıkma Çapı|Göbek Çapı/i.test(t) ? 'd' : /Boy/i.test(t) ? 'L' : /Pens/i.test(t) ? 'Pens' : /Vida/i.test(t) ? 'Vida' : /Uç/i.test(t) ? 'Uç' : t; }
     var ilkTip = '';
     var hasD = Dh.indexOf('d') > 0;
     var kol = [];
