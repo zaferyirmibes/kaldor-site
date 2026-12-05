@@ -1,4 +1,4 @@
-/* KALDOR uç (insert) detay v1.1 (05.12.2026: RCMT/RCMX yuvarlak uç desteği) — standart: tutucu detay (BT40 ER Pens CORE) düzeni, aynı ölçüler.
+/* KALDOR uç (insert) detay v1.2 (05.12.2026: RCMT/RCMX yuvarlak uç + MGMN/MRMN kanal ucu desteği) — standart: tutucu detay (BT40 ER Pens CORE) düzeni, aynı ölçüler.
    Ürün listesi + teknik resim harf yerleri + resim tablosundan ek ölçüler udata.js'te (window.KUD_P, window.KUD_L). */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -57,7 +57,7 @@
     var m = window.productDetailModel, P = window.KUD_P; if (!m || !P || document.getElementById('kpd')) return;
     var me = null; P.forEach(function (p) { if (p[0] === m.productId) me = p; }); if (!me) return;
     var anchor = document.querySelector('.ProductDetail'); if (!anchor) return;
-    var N = coz(me[2]);
+    var N = coz(me[2]); var KNL = N.tip === 'Kanal Ucu';
     /* tablolar */
     var gen = null, olc = null, alan = document.querySelector('#divUrunOzellikAlani');
     [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) {
@@ -66,7 +66,8 @@
     });
     var genR = {}, genL = []; if (gen) [].forEach.call(gen.querySelectorAll('tr'), function (tr) { var c2 = tr.children; if (c2.length >= 2) { var k = c2[0].textContent.trim(), v = (c2[1].innerText || c2[1].textContent).trim(); genR[k] = v; genL.push([k, v]); } });
     /* ölçü tablosu: İşlem | Ölçü | IC | s | r | ap | fn */
-    function hdAd(h) { h = h.replace(/\s*\((mm|mm\/dev)\)/i, '').trim(); if (/^IC/i.test(h) || h === 'd') return 'IC'; if (h === 'd1') return 'Ød'; if (/ap$/.test(h) || /Talaş derinliği/i.test(h)) return 'ap'; if (/fn$/.test(h) || /İlerleme/i.test(h)) return 'fn'; return h; }
+    if (KNL) { var mz0 = String(genR['Malzeme'] || ''); N.mat = mz0.replace(/\s*\(.*$/, '').trim() || N.mat; N.iso = (mz0.match(/ISO\s+([A-Z\/]+)/) || [])[1] || N.iso; }
+    function hdAd(h) { h = h.replace(/\s*\((mm|mm\/dev)\)/i, '').trim(); if (/^Genişlik\s+b$/i.test(h)) return 'b'; if (/^Uç boyu\s+l$/i.test(h)) return 'l'; var fm0 = h.match(/fn\s*[–-]\s*(.+)$/i); if (fm0) return 'fn ' + fm0[1].trim().toLocaleLowerCase('tr-TR'); if (/^IC/i.test(h) || h === 'd') return 'IC'; if (h === 'd1') return 'Ød'; if (/ap$/.test(h) || /Talaş derinliği/i.test(h)) return 'ap'; if (/fn$/.test(h) || /İlerleme/i.test(h)) return 'fn'; return h; }
     var Dh = [], Dr = {};
     if (olc) [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) { Dh = v.map(hdAd); return; } var io = Dh.indexOf('İşlem'), oo = Dh.indexOf('Ölçü'); Dr[nk((io >= 0 ? v[io] : '') + (oo >= 0 ? v[oo] : v[0]))] = v; });
     /* talaş kırıcı kodları: "GF – finiş · MB – genel işleme · GR – kaba" */
@@ -92,12 +93,14 @@
     var SK = { '02': '2,38', 'T3': '3,97', '03': '3,18', '04': '4,76', '06': '6,35', '07': '7,94', '09': '9,52' };
     var kol = ['İşlem', 'Ölçü', 'IC', 's', 'r'].concat(EK.h || []).concat(['ap', 'fn']);
     kol.shift();
+    if (KNL) kol = ['Ölçü'].concat(Dh.filter(function (k) { return k !== 'İşlem' && k !== 'Ölçü'; }));
     rows.forEach(function (r) {
       var V = {}; V['İşlem'] = r.isl; V['Ölçü'] = r.olcu;
       ['IC', 's', 'r', 'ap', 'fn'].forEach(function (k) { var j = Dh.indexOf(k); V[k] = r.d && j >= 0 ? r.d[j] : '–'; });
       /* tabloda satırı olmayan ölçüler: IC / s / r ISO koddan (ör. 15 04 08 → IC 12,7 · s 4,76 · r 0,8) */
       var pc = String(r.olcu).split(/\s+/); if (pc.length === 3) { if (V.IC === '–' && ICK[N.f.charAt(0)] && ICK[N.f.charAt(0)][pc[0]]) V.IC = ICK[N.f.charAt(0)][pc[0]]; if (V.s === '–' && SK[pc[1]]) V.s = SK[pc[1]]; if (V.r === '–' && /^\d\d$/.test(pc[2]) && +pc[2] > 0) V.r = String(+pc[2] / 10).replace('.', ','); }
       var ek = (EK.v || {})[String(r.olcu).replace(/\s.*$/, '')]; (EK.h || []).forEach(function (k, j) { var jd = Dh.indexOf(k); V[k] = ek && ek[j] ? ek[j] : (r.d && jd >= 0 && r.d[jd] ? r.d[jd] : '–'); });
+      if (KNL) Dh.forEach(function (k, j) { if (k !== 'İşlem' && k !== 'Ölçü' && (V[k] == null || V[k] === '–')) V[k] = r.d && r.d[j] ? r.d[j] : '–'; });
       r.V = V; r.v = kol.map(function (k) { return V[k]; }); r.grp = r.isl;
     });
     /* yuvarlak uç (RCMT/RCMX): köşe radyüsü kolonu yok */
@@ -120,6 +123,7 @@
     var islMetin = islAd.length > 1 ? islAd.slice(0, -1).join(', ') + ' ve ' + islAd[islAd.length - 1] : (islAd[0] || '');
     var ac = (formAc ? formAc.charAt(0).toLocaleUpperCase('tr-TR') + formAc.slice(1) + ' ' : '') + N.f + ' ' + N.tip.toLocaleLowerCase('tr-TR') + '.' + (kalKisa ? ' ' + kalKisa + (islMetin ? '; ' + islMetin + ' tornalama için.' : '.') : '');
     if (ac.length > 165 && kalCok.length < 2) ac = ac.replace(/;[^;]*$/, '.');
+    if (KNL) { var fa0 = String(genR['Form'] || '').replace(/^[A-Z]{4}\s*[–-]\s*/, '').trim(); ac = (fa0 ? fa0.charAt(0).toLocaleUpperCase('tr-TR') + fa0.slice(1) + '. ' : '') + (kalKisa ? kalKisa + '.' : ''); }
     var tkKod = ISL.map(function (x) { return TK[nk(x)] || ''; }).filter(Boolean);
     var bagAlt = tkKod.length ? tkKod.join(' / ') + ' talaş kırıcı' : '';
     var malz = genR['Malzeme'] || (N.mat + (N.iso ? ' (ISO ' + N.iso + ')' : ''));
@@ -132,6 +136,7 @@
     var ISOL = [['P', 'Çelik'], ['M', 'Paslanmaz'], ['K', 'Döküm'], ['S', 'Süper Alaşım'], ['H', 'Sertleştirilmiş Çelik']].map(function (z) { var cur = z[1] === N.mat; var f = cur ? null : L2.filter(function (x) { return x.f === N.f && x.mat === z[1] && !x.agir; })[0]; return { iso: z[0], ad: z[1] === 'Sertleştirilmiş Çelik' ? 'Sertleştirilmiş' : z[1], cur: cur, u: f ? f.u : '' }; });
     ISOL = ISOL.filter(function (z) { return !z.cur; }); var isoVar = ISOL.some(function (z) { return z.u; });
     var satir = []; if (isoVar) satir.push(['Malzeme seç:', ISOL, 'iso']); if (bf.length) satir.push(['Farklı uç formu:', bf]); if (ag) satir.push(['Ağır kaba işleme:', [[ag.f + ' ' + ag.mat, ag.u]]]);
+    if (KNL) { satir = []; var KL0 = (window.KUD_L || []).filter(function (u) { return u[2] !== m.productId && /Kanal Ucu/i.test(u[0]); }).map(function (u) { return [u[0].replace(/\s*Kanal Ucu\s*/i, ' ').replace(/\s+/g, ' ').trim(), '/' + u[1]]; }); if (KL0.length) satir.push(['Diğer kanal uçları:', KL0]); }
     /* resimler */
     var resimler = (m.productImages || []).map(function (i) { var s = ''; for (var k in i) if (typeof i[k] === 'string' && /\.(jpg|png|webp)$/i.test(i[k])) { s = i[k]; break; } return s.split('/').pop(); }).filter(Boolean);
     var czAd = me[3]; var CZ = czAd ? IMG + czAd : '';
@@ -139,7 +144,8 @@
     var yazi = {}; String(me[5] || '').split(';').forEach(function (s) { var a2 = s.split(':'); if (a2.length < 2) return; var b2 = a2[1].split(',').map(Number); yazi[a2[0]] = { x: b2[0], y: b2[1], v: b2[2] === 1, w: b2[3] || 14, h: b2[4] || 20 }; });
     var LJ = { IC: 'Yazılı daire çapı', s: 'Uç kalınlığı', r: 'Köşe radyüsü', L: 'Kesme kenarı boyu', 'Ød': 'Delik çapı', ap: 'Talaş derinliği (mm)', fn: 'İlerleme (mm/dev)' };
     if (N.f.charAt(0) === 'R') LJ.IC = 'Uç çapı';
-    var KISA = { IC: N.f.charAt(0) === 'R' ? 'Uç çapı' : 'Yazılı daire', s: 'Kalınlık', r: 'Köşe radyüsü', L: 'Kesme kenarı', 'Ød': 'Delik' };
+    LJ.b = 'Kanal genişliği'; LJ.l = 'Uç boyu';
+    var KISA = { IC: N.f.charAt(0) === 'R' ? 'Uç çapı' : 'Yazılı daire', s: 'Kalınlık', r: 'Köşe radyüsü', L: 'Kesme kenarı', 'Ød': 'Delik', b: 'Kanal genişliği', l: 'Uç boyu' };
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [k, LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat * KUT; });
     var S = { f: 'all', rows: rows, sel: -1 };
@@ -150,7 +156,7 @@
     var root = document.createElement('div'); root.id = 'kpd';
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
     var GW = { 'İşlem': 'minmax(84px,.9fr)', 'Ölçü': 'minmax(96px,1fr)', ap: 'minmax(68px,.7fr)', fn: 'minmax(68px,.7fr)' };
-    var KCb = kol.map(function (k) { return GW[k] || 'minmax(36px,.4fr)'; }).join(' '), KCN = KCb + ' minmax(106px,.9fr) minmax(104px,.9fr) 208px', KCC = KCb + ' minmax(98px,.8fr) minmax(82px,.8fr) 176px';
+    var KCb = kol.map(function (k) { return GW[k] || (/^fn /.test(k) ? 'minmax(78px,.8fr)' : '') || 'minmax(36px,.4fr)'; }).join(' '), KCN = KCb + ' minmax(106px,.9fr) minmax(104px,.9fr) 208px', KCC = KCb + ' minmax(98px,.8fr) minmax(82px,.8fr) 176px';
     root.style.setProperty('--kc', KCN);
     var kh = KH;
     var etiket = 'KALDOR' + (kalKod ? ' · ' + kalKod : ''), baslik = N.f + ' ' + N.tip + ' · ' + (N.mat || '');
@@ -171,7 +177,7 @@
     function hucre(k, x, r) {
       if (k === 'İşlem') { var c = TK[nk(x)]; return '<b>' + esc(x) + (c ? '<small class="s2">' + esc(c) + '</small>' : '') + '</b>'; }
       if (k === 'Ölçü') return '<span><b style="color:#14284B">' + esc(x) + '</b></span>';
-      if (k === 'ap' || k === 'fn') return '<span>' + ikiSatir(x) + '</span>';
+      if (k === 'ap' || k === 'fn' || /^fn /.test(k)) return '<span>' + ikiSatir(x) + '</span>';
       return '<span>' + esc(x) + '</span>';
     }
     function liste() {
@@ -190,7 +196,7 @@
           '<div class="ac">' + q + act + '</div></div>';
       });
       var nt = S.rows.filter(function (r) { return r.teklif; }).length;
-      h += '</div></div><div class="nt" style="padding:10px 16px">' + (KUT > 1 ? 'Satış birimi ' + KUT + '’lu kutu · ' : '') + 'ap / fn: üstte önerilen başlangıç değeri, altta uygulanabilir aralık' + (S.rows.some(function (r) { return ok(r) && /^[\d,]+\s*–\s*[\d,]+$/.test(String(r.V.ap || '').trim()); }) ? ' · Yalnız aralık verilen ölçüler katalogda yok, en yakın katalog ölçüsüne göre' : '') + ' · TL karşılığı günün kuruyla, kesin tutar sepette</div><div class="ft"><span>Bayi misiniz? <a href="/UyeGiris">Giriş yapın, bayi fiyatlarını görün</a></span>' + (nt ? '<button type="button" data-wa="1">' + nt + ' ölçü için WhatsApp\'tan teklif iste</button>' : '') + '</div></div>' +
+      h += '</div></div><div class="nt" style="padding:10px 16px">' + (KUT > 1 ? 'Satış birimi ' + KUT + '’lu kutu · ' : '') + (KNL ? 'fn: uygulanabilir ilerleme aralığı (mm/dev)' : 'ap / fn: üstte önerilen başlangıç değeri, altta uygulanabilir aralık') + (S.rows.some(function (r) { return ok(r) && /^[\d,]+\s*–\s*[\d,]+$/.test(String(r.V.ap || '').trim()); }) ? ' · Yalnız aralık verilen ölçüler katalogda yok, en yakın katalog ölçüsüne göre' : '') + ' · TL karşılığı günün kuruyla, kesin tutar sepette</div><div class="ft"><span>Bayi misiniz? <a href="/UyeGiris">Giriş yapın, bayi fiyatlarını görün</a></span>' + (nt ? '<button type="button" data-wa="1">' + nt + ' ölçü için WhatsApp\'tan teklif iste</button>' : '') + '</div></div>' +
         '<aside class="sp' + (CZ ? '' : ' nocz') + '"><div class="sel" id="kpd-sel"></div><div class="k">TEKNİK RESİM</div>' + (czAd ? '<div class="czw crp" style="padding-top:' + kh + '%"><img id="kpd-cz" src="' + CZ + '" alt="Teknik resim" style="max-width:none">' +
         Object.keys(yazi).filter(function (k) { return kol.indexOf(k) >= 0; }).map(function (k) { var y = yazi[k]; return '<span class="ov' + (y.v ? ' v' : '') + '" data-ov="' + esc(k) + '"></span>'; }).join('') + '</div>' : '') +
         '<div class="lg1">' + lejant.filter(function (l) { return l[0] !== 'ap' && l[0] !== 'fn'; }).map(function (l) { return '<b>' + esc(l[0]) + '</b> ' + esc(KISA[l[0]] || l[1]).toLocaleLowerCase('tr-TR'); }).join(' · ') + '</div></aside></div>';
@@ -201,6 +207,7 @@
       var li = alan ? [].map.call(alan.querySelectorAll('li'), function (x) { return x.textContent.replace(/\s+/g, ' ').trim(); }).filter(function (t) { return /talaş kırıcı:/i.test(t); }) : [];
       var vc = '', nt2 = ''; if (alan) [].forEach.call(alan.querySelectorAll('p'), function (p) { var t = p.textContent.replace(/\s+/g, ' ').trim(); if (/^Kesme hızı/i.test(t)) vc = t; else if (/^Değerler başlangıç/i.test(t)) nt2 = t; });
       var k = (li.length || vc) ? '<div class="kv"><h2>Kesme verileri ve talaş kırıcılar</h2>' + (vc ? '<p>' + esc(vc).replace(/^(Kesme hızı \(Vc\):)/, '<b>$1</b>') + '</p>' : '') + (li.length ? '<ul>' + li.map(function (t) { return '<li>' + esc(t).replace(/^([^:]+:)/, '<b>$1</b>') + '</li>'; }).join('') + '</ul>' : '') + (nt2 ? '<p class="nt2">' + esc(nt2) + '</p>' : '') + '</div>' : '';
+      if (KNL && alan) { var ex = [].filter.call(alan.querySelectorAll('table'), function (t) { return t !== gen && t !== olc && !/Taksit/.test(t.textContent); }); if (ex.length) k += '<div class="kv"><h2>Kesme verileri</h2>' + ex.map(function (t) { return '<table>' + [].map.call(t.querySelectorAll('tr'), function (tr, i) { return '<tr>' + [].map.call(tr.children, function (c, j) { var tg = (!i || !j) ? 'th' : 'td'; return '<' + tg + ' style="width:auto">' + esc(c.textContent.trim()) + '</' + tg + '>'; }).join('') + '</tr>'; }).join('') + '</table>'; }).join('') + '</div>'; }
       return (g || k) ? '<div class="gz">' + g + k + '</div>' : '';
     }
     function cizBar() {
