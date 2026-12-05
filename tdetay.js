@@ -239,7 +239,8 @@
         HS.forEach(function (h) { var j = -1; KH0.forEach(function (x, q) { if (j < 0 && q !== kIx && h[0].test(x)) j = q; }); if (j >= 0) { ix.push(j); nh.push(h[1]); } });
         KR = KR.map(function (r) { return ix.map(function (j, q) { var v = r[j] || ''; return nh[q] === 'Kalite' ? v.split(/\s+[–-]\s+|\s*\(/)[0] : v; }); }); KH0 = nh; kIx = 0;
         var MO = []; (m.productVariantData || []).forEach(function (v) { if (/Malzeme/i.test(v.ekSecenekTipiTanim) && MO.indexOf(String(v.tanim).trim()) < 0) MO.push(String(v.tanim).trim()); }); var oi = function (a) { var i = MO.indexOf(a); return i < 0 ? 99 : i; };
-        KR.sort(function (a, b) { return (oi(a[1]) - oi(b[1])) || String(a[2]).localeCompare(String(b[2]), 'tr', { numeric: true }) || String(a[3]).localeCompare(String(b[3]), 'tr') || String(a[4]).localeCompare(String(b[4]), 'tr'); });
+        var ri = nh.indexOf('r'), bo = function (x) { return String(x).trim().split(/\s+/).slice(0, 2).join(' '); };
+        KR.sort(function (a, b) { return (oi(a[1]) - oi(b[1])) || bo(a[2]).localeCompare(bo(b[2]), 'tr', { numeric: true }) || (ri > 0 ? sayi(a[ri]) - sayi(b[ri]) : 0) || String(a[3]).localeCompare(String(b[3]), 'tr') || String(a[4]).localeCompare(String(b[4]), 'tr'); });
         KOLJ.IC = 'Yazılı daire çapı'; KOLJ.s = 'Kalınlık'; KOLJ.r = 'Köşe radyüsü'; KOLJ.ap = 'Talaş derinliği'; KOLJ.fn = 'İlerleme (mm/dev)';
       }
       var KK = KH0.map(hk), keep = [], sabit = [];
