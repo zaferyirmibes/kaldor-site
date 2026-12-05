@@ -62,11 +62,20 @@ var M=[
  {t:'Canlı Takımlar',h:'bmt-canli-takimlar',c:[C('BMT Canlı Takımlar',[['Eksenel (0°)','bmt-0-derece-eksenel-canli-takimlar'],['Radyal (90°)','bmt-90-derece-radyal-canli-takimlar'],['Çift çıkışlı','bmt-cift-cikisli-canli-takimlar']],'bmt-canli-takimlar'),C('VDI Canlı Takımlar',[['Eksenel (0°)',Y],['Radyal (90°)',Y],['Açılı',Y]])]},
  {t:'Statik Taret Blokları',h:'bmt-statik-takimlar',c:[C('BMT Statik Bloklar',[['Dış çap blokları','bmt-dis-cap-tutucular'],['İç çap blokları','bmt-ic-cap-bara-tutucular'],['Alın işleme blokları','bmt-alin-tutucular'],['Çok yönlü bloklar','bmt-cok-yonlu-tutucular']],'bmt-statik-takimlar'),C('VDI Statik Bloklar',[['Dış çap blokları',Y],['İç çap blokları',Y],['Çiftli bloklar',Y]])]},
  {t:'Kater Yedek Parçaları',c:[C('Yedek Parçalar',[['Kater vidaları',Y],['Baskı pabuçları',Y],['Altlıklar / şimler',Y],['Torx anahtarlar',Y]])]}]},
-{id:'ft',t:'Freze Takımları',h:'freze-takimlari',r:[
- {t:'Parmak Frezeler',h:'parmak-frezeler',c:[C('Düz Uçlu',[['Çelik için','parmak-frezeler?filtre=td-5|11'],['Paslanmaz için','parmak-frezeler?filtre=td-5|12'],['Sertleştirilmiş çelik için','parmak-frezeler?filtre=td-5|13'],['Alüminyum için','parmak-frezeler?filtre=td-5|14']],'parmak-frezeler'),C('Küre Uçlu',[['Kısa seri',Y],['Uzun seri',Y]]),C('Köşe Radyüslü',[['Genel amaçlı',Y],['Sert malzeme',Y]]),C('Kaba Talaş',[['Talaş kırıcılı',Y]]),C('Mikro',[['Ø0,2 – Ø3',Y]])]},
- {t:'Değişken Uçlu Frezeler',c:[C('90° Omuz Frezeleri',[['Saplı',Y],['Kovanlı',Y]]),C('Yüzey / Tarama',[['45° tarama',Y]]),C('Yüksek İlerleme',[['Saplı',Y],['Vidalı başlık',Y]]),C('Kopya Frezeleri',[['Yuvarlak uçlu',Y]])]},
- {t:'Özel Frezeler',c:[C('T Kanal Frezeleri',[['T kanal',Y]]),C('Disk ve Testere',[['Disk freze',Y]]),C('Pah Frezeleri',[['45° pah',Y]]),C('Diş Frezeleri',[['Metrik',Y]])]},
- {t:'Modüler Frezeler',c:[C('Vidalı Başlıklar',[['Başlıklar',Y]]),C('Gövdeler',[['Modüler gövdeler',Y]]),C('Uzatma ve Adaptör',[['Uzatmalar',Y]])]}]},
+{id:'pf',t:'Parmak Frezeler',h:'parmak-frezeler',r:[
+ {t:'Düz Uçlu Frezeler',h:'parmak-frezeler',c:[C('Düz Uçlu',[['Çelik için','parmak-frezeler?filtre=td-5|11'],['Paslanmaz için','parmak-frezeler?filtre=td-5|12'],['Sert çelik için','parmak-frezeler?filtre=td-5|13'],['Alüminyum için','parmak-frezeler?filtre=td-5|14']],'parmak-frezeler')]},
+ {t:'Küre Uçlu Frezeler',c:[C('Küre Uçlu',[['Kısa seri',Y],['Uzun seri',Y]])]},
+ {t:'Köşe Radyüslü Frezeler',c:[C('Köşe Radyüslü',[['Genel amaçlı',Y],['Sert malzeme',Y]])]},
+ {t:'Kaba Talaş Frezeleri',c:[C('Kaba Talaş',[['Talaş kırıcılı',Y]])]},
+ {t:'Mikro Frezeler',c:[C('Mikro',[['Ø0,2 – Ø3',Y]])]},
+ {t:'Özel Frezeler',c:[C('Özel',[['Pah frezeleri',Y],['T kanal frezeleri',Y],['Diş frezeleri',Y]])]}]},
+{id:'ft',t:'Freze Takımları',r:[
+ {t:'Alın Freze Takımları',c:[C('Alın Freze',[['Kovanlı',Y]])]},
+ {t:'90° Omuz Freze Takımları',c:[C('90° Omuz',[['Saplı',Y],['Kovanlı',Y]])]},
+ {t:'Yüksek İlerlemeli Frezeler',c:[C('Yüksek İlerleme',[['Saplı',Y],['Vidalı başlık',Y]])]},
+ {t:'Kanal Freze Takımları',c:[C('Kanal',[['Disk frezeler',Y],['Testere frezeler',Y]])]},
+ {t:'Profil Freze Takımları',c:[C('Profil',[['Yuvarlak uçlu (kopya)',Y]])]},
+ {t:'Modüler Freze Takımları',c:[C('Modüler',[['Vidalı başlıklar',Y],['Gövdeler',Y],['Uzatma ve adaptörler',Y]])]}]},
 {id:'dt',t:'Delik İşleme',r:[
  {t:'Matkaplar',c:[C('Karbür Matkaplar',[['Soğutmalı',Y],['Soğutmasız',Y]]),C('U-Drill',[['2xD',Y],['3xD',Y],['4xD',Y]]),C('Başlıklı Matkaplar',[['Değiştirilebilir başlık',Y]]),C('HSS / Punta',[['HSS-Co',Y],['Punta',Y]])]},
  {t:'Kılavuzlar',c:[C('Spiral Kanallı',[['Kör delik',Y]]),C('Spiral Uçlu',[['Boydan delik',Y]]),C('Form Kılavuz',[['Talaşsız',Y]])]},
@@ -93,7 +102,7 @@ var M=[
 {id:'ak',t:'Aksesuarlar',r:[
  {t:'Soğutma',c:[C('Soğutma Ekipmanları',[['Soğutma nozülleri',Y],['Soğutma hortumları',Y],['Bağlantı parçaları',Y]])]},
  {t:'Atölye ve Bakım',c:[C('Bakım',[['Takım bakım ürünleri',Y],['Temizlik ürünleri',Y]]),C('Atölye',[['Tork anahtarları',Y],['Takım arabaları ve dolapları',Y]])]}]},
-{id:'oe',t:'Ölçü Ekipmanları',r:[
+{id:'oe',t:'Ölçüm Ekipmanları',r:[
  {t:'Kumpaslar',c:[C('Kumpaslar',[['Dijital',Y],['Mekanik',Y],['Derinlik',Y]])]},
  {t:'Mikrometreler',c:[C('Mikrometreler',[['Dış çap',Y],['İç çap',Y],['Derinlik',Y]])]},
  {t:'Komparatörler',c:[C('Komparatörler',[['Saatli',Y],['Dijital',Y],['Sehpalar',Y]])]},
@@ -102,7 +111,7 @@ var M=[
 {id:'mk',t:'Markalar',h:'kaldor',r:[
  {t:'KALDOR',h:'kaldor',c:[C('KALDOR Ürünleri',[['Kesici uçlar','kesici-uclar'],['Torna takımları','takimlar'],['Takım tutucular','tutucu'],['Mill-Turn takımları','capto']],'kaldor'),C('Markalar',[['Tüm markalar','kaldor'],['A–Z marka listesi',Y]])]}]}];
 var IMG='https://static.ticimax.cloud/cdn-cgi/image/width=400,quality=85,format=webp/75802/Uploads/UrunResimleri/buyuk/';
-var BN={ft:['kaldor-pro-kati-karbur-parmak-freze-pa--4d4f-','KALDOR parmak frezeler','CORE ve PRO katı karbür parmak frezeler: çelik, paslanmaz, sert çelik ve alüminyum için.','Frezeleri incele','parmak-frezeler'],
+var BN={pf:['kaldor-pro-kati-karbur-parmak-freze-pa--4d4f-','KALDOR Parmak Frezeler','CORE ve PRO serisi karbür frezeler.','KALDOR\'u Keşfet →','kaldor'],
 ku:['cnmg-paslanmaz-finis-torna-ucu-8f6f9c','KALDOR Kesici Uçlar','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 tt:['mazak-bmt68-90-radyal-canli-takim-d1d2d4','KALDOR Torna Takımları','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 tut:['hsk63-shrink-sogutma-kanalli-tutucu-4e0d9a','Takım tutucular','Pens, hidrolik ve shrink; BT, SK ve HSK.','Tutucuları incele','tutucu'],
@@ -215,6 +224,43 @@ var css='#kmx .kx-body[data-c="tt"] .kx-main{padding:22px 26px 16px!important}#k
 '#kmx .p-c4.sn h5,#kmx .p-c4.sn .p-sh{color:#8A94A3!important}#kmx .p-c4.sn .p-cd,#kmx .p-c4.sn .p-cd span{color:#A9B0BA}'+
 '#kmx .p-2c{display:grid;grid-template-columns:1fr 1fr;gap:10px}#kmx .p-ft2{justify-content:space-between}#kmx .p-ft2 span{font:400 13px Inter,sans-serif;color:#A3ABB6}#kmx .p-ft2 a{margin-left:0!important}';
 var s2=D.createElement('style');s2.id='kmx-tt2';s2.textContent=css;D.head.appendChild(s2)}
+/* PF+FT MENU v1 (05.12.2026) — Parmak Frezeler / Freze Takımları ayrımı */function pfV2(w){
+function sb(t,h,cd,sn){return '<div class="p-sb"><div class="p-sh">'+(h&&!sn?'<a href="/'+h+'">'+t+'</a>':t)+'</div>'+(cd||'')+'</div>'}
+function card(t,h,inner,sn,tag){return '<div class="kx-card p-c4'+(sn?' sn':'')+'"><h5><span>'+(h&&!sn?'<a href="/'+h+'">'+t+'</a>':t)+'</span>'+(tag?'<small class="p-tg">'+tag+'</small>':'')+(sn?'<u>Yakında</u>':'')+'</h5>'+inner+'</div>'}
+function plain(l){return '<div class="p-cd">'+l.map(function(x){return '<span>'+x+'</span>'}).join('<i>·</i>')+'</div>'}
+var C=[['P','#1F6FD1','Çelik',11],['M','#E0A800','Paslanmaz',12],['K','#D9342B','Döküm',0],['N','#2E9E4F','Alüminyum',14],['S','#E07B1A','Süper Alaşım',0],['H','#67707B','Sert Çelik',13]];
+function mat(live){return '<div class="p-lab">Malzemeye göre seçim</div><div class="p-mt">'+C.map(function(c){return live&&c[3]?'<a href="/parmak-frezeler?filtre=td-5|'+c[3]+'"><q style="background:'+c[1]+'">'+c[0]+'</q><b>'+c[2]+'</b></a>':'<span class="sn"><q style="background:'+c[1]+'">'+c[0]+'</q><b>'+c[2]+'</b><u>Yakında</u></span>'}).join('')+'</div>'}
+var YK='<div class="p-yk2">Bu grup yakında sitede. Talep ve ön bilgi için <a href="https://wa.me/905013335887" target="_blank" rel="noopener">WhatsApp\'tan yazın →</a></div>';
+function ft(h,t){return '<div class="kx-ft p-ft2"><span></span><a href="/'+h+'">'+t+' →</a></div>'}
+function m(b,i,html){var e=b.querySelector('.kx-main[data-i="'+i+'"]');if(e)e.innerHTML=html}
+// PARMAK FREZELER
+var b=w.querySelector('.kx-body[data-c="pf"]');
+if(b){
+ var F='parmak-frezeler?filtre=td-5|';
+ function ttl(t,sub){return '<div class="p-ttl">'+t+(sub?'<small>'+sub+'</small>':'')+'</div>'}
+ var AG='<div class="p-lab">Ağız sayısına göre hızlı erişim</div><div class="p-hz"><a href="/parmak-frezeler?agiz=2">2 Ağız</a><span class="sn">3 Ağız <u>Yakında</u></span><a href="/parmak-frezeler?agiz=4">4 Ağız</a></div>';
+ m(b,0,ttl('Düz Uçlu Frezeler')+mat(1)+AG+ft('parmak-frezeler','Tüm düz uçlu frezeleri incele'));
+ var PY=[[1,'Küre Uçlu Frezeler','Kısa seri · Uzun seri'],[2,'Köşe Radyüslü Frezeler','Genel amaçlı · Sert malzeme'],[3,'Kaba Talaş Frezeleri','Talaş kırıcılı'],[4,'Mikro Frezeler','Ø0,2 – Ø3 mm'],[5,'Özel Frezeler','Pah · T kanal · Diş frezeleri']];
+ PY.forEach(function(p){m(b,p[0],ttl(p[1],p[2])+mat(0)+YK+ft('parmak-frezeler','Tüm parmak frezeleri incele'))});
+}
+// ağız filtresi (?agiz=2|4): alüminyum 2 ağız, diğerleri 4 ağız
+(function(){var g=(location.search.match(/[?&]agiz=(\d)/)||[])[1];if(!g||!/^\/parmak-frezeler\/?$/i.test(location.pathname))return;
+ function ap(){D.querySelectorAll('.productItem').forEach(function(p){var a=p.querySelector('a[href]');if(!a)return;var al=/-aluminyum(?:[?#/]|$)/.test(a.getAttribute('href'));var it=p.closest('.ItemOrj')||p;it.style.display=((g==='2')===al)?'':'none'})}
+ ap();var n=0,t=setInterval(function(){ap();if(++n>40)clearInterval(t)},250);
+ try{new MutationObserver(ap).observe(D.body,{childList:true,subtree:true})}catch(e){}})();
+// FREZE TAKIMLARI (değiştirilebilir uçlu gövdeler — yakında)
+var f=w.querySelector('.kx-body[data-c="ft"]');
+if(f){
+ var FY=[[0,'Alın Freze Takımları',[['Kovanlı']],['SEMT','SEKT','ONMU']],[1,'90° Omuz Freze Takımları',[['Saplı'],['Kovanlı']],['APMT','APKT']],[2,'Yüksek İlerlemeli Frezeler',[['Saplı'],['Vidalı Başlık']],['LNMU','WNMU']],[3,'Kanal Freze Takımları',[['Disk Frezeler'],['Testere Frezeler']],0],[4,'Profil Freze Takımları',[['Yuvarlak Uçlu (Kopya)']],['RPMT','RDMT']],[5,'Modüler Freze Takımları',[['Vidalı Başlıklar'],['Gövdeler'],['Uzatma ve Adaptörler']],0]];
+ FY.forEach(function(p){m(f,p[0],'<div class="p-g1">'+card(p[1],0,p[2].map(function(s){return sb(s[0],0,'',1)}).join('')+(p[3]?sb('Uyumlu Uçlar',0,plain(p[3]),1):''),1)+'</div>'+YK+'<div class="kx-ft p-ft2"><span></span><a href="/kesici-uclar">Tüm kesici uçları incele →</a></div>')});
+}
+var css='#kmx .kx-body[data-c="pf"] .kx-main,#kmx .kx-body[data-c="ft"] .kx-main{padding:22px 26px 16px!important}#kmx .kx-body[data-c="pf"],#kmx .kx-body[data-c="ft"]{min-height:430px}'+
+'#kmx .kx-body[data-c="pf"] .kx-ft,#kmx .kx-body[data-c="ft"] .kx-ft{padding-top:12px!important}#kmx .kx-body[data-c="pf"] .kx-ft a,#kmx .kx-body[data-c="ft"] .kx-ft a{font-weight:600!important}'+
+'#kmx .kx-body[data-c="pf"] .kx-bn>b{font-size:15px!important}#kmx .kx-body[data-c="pf"] .kx-bn .kx-btn{margin-top:14px!important;font-size:13.5px!important}#kmx .kx-body[data-c="pf"] .kx-bn p{margin-bottom:6px!important}'+
+'#kmx .kx-body[data-c="pf"] .p-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}#kmx .p-g1{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:14px}'+
+'#kmx .p-c4 h5 .p-tg{font:500 12px Inter,sans-serif;color:#8A94A3;margin-left:2px}#kmx .kx-body[data-c="pf"] .p-mt{margin-bottom:10px}#kmx .kx-body[data-c="pf"] .p-mt>span.sn u{margin-left:auto}'+
+'#kmx .p-ttl{font:700 16px Manrope,Inter,sans-serif;color:#0F1723;margin:0 0 16px}#kmx .p-ttl small{display:block;margin-top:4px;font:500 13.5px Inter,sans-serif;color:#8A94A3}#kmx .p-hz>span.sn{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px;border:1px dashed #E3E7ED;border-radius:8px;font:500 13px Inter,sans-serif;color:#A3ABB6}#kmx .p-yk2{font:400 13.5px Inter,sans-serif;color:#8A94A3;margin-bottom:12px;line-height:30px}#kmx .p-yk2 a{color:#1F5FC4;text-decoration:none;font-weight:500}';
+var s2=D.createElement('style');s2.id='kmx-pf2';s2.textContent=css;D.head.appendChild(s2)}
 var DL=200;
 var wn=D.getElementById('wide-nav');
 if(wn){
@@ -228,6 +274,7 @@ w.innerHTML='<div class="kx-bar">'+tops+'</div><div class="kx-dim"></div><div cl
 wn.appendChild(w);
 try{kuV2(w)}catch(e){}
 try{ttV2(w)}catch(e){}
+try{pfV2(w)}catch(e){}
 var tmr,dim=w.querySelector('.kx-dim'),pn=w.querySelector('.kx-panel'),bar=w.querySelector('.kx-bar');
 function fit(){var t=bar.querySelectorAll('.kx-top'),wr=w.getBoundingClientRect(),a=t[0].getBoundingClientRect(),b=t[t.length-1].getBoundingClientRect(),L=a.left-wr.left,W=b.right-a.left,min=Math.min(1120,innerWidth-32);if(W<min){L-=(min-W)/2;W=min}L=Math.max(16-wr.left,Math.min(L,innerWidth-16-wr.left-W));pn.style.left=L+'px';pn.style.width=W+'px'}
 function sel(b,i){b.querySelectorAll('.kx-ri,.kx-main').forEach(function(e){e.classList.toggle('on',e.dataset.i==i)})}
