@@ -65,7 +65,7 @@
     '#kpd .tt{margin-top:24px}#kpd .tt h2{margin:0 0 6px;font-size:17px;font-weight:700}#kpd .tt .s{font-size:13.5px;color:#5B6675;margin-bottom:12px}#kpd .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}#kpd .cg a{background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:14px 16px;text-decoration:none;color:#0E1A2B;display:flex;flex-direction:column;gap:4px}#kpd .cg a span{font-size:13px;color:#5B6675}#kpd .cg a i{font-style:normal;font-size:13px;font-weight:600;color:#1F4E8C}' +
     '#kpd-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#14284B;color:#fff;padding:12px 16px;font-family:Inter,sans-serif;display:none}#kpd-bar .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}#kpd-bar a{height:40px;padding:0 18px;border-radius:8px;background:#fff;color:#14284B;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}';
 
-  CSS += '#kpd .h .r>.bt{order:1}#kpd .h .r>.mid{order:2}#kpd .bs .ln{flex-wrap:nowrap}#kpd .bs .ln>span{flex:none;width:132px;min-width:132px}#kpd .bs .lk{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}#kpd .gz{margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}#kpd .gz>div{flex:1 1 420px;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:14px 16px}#kpd .gz h2{margin:0 0 10px;font-size:17px;font-weight:700}#kpd .gz table{width:100%;border-collapse:collapse;font-size:13.5px}#kpd .gz td,#kpd .gz th{text-align:left;padding:7px 8px;border-top:1px solid #EEF1F5;vertical-align:top}#kpd .gz th{color:#5B6675;font-weight:600;width:38%}' +
+  CSS += '#kpd .h .r>.bt{order:1}#kpd .h .r>.mid{order:2}#kpd .bs .ln{flex-wrap:nowrap}#kpd .bs .ln>span{flex:none;width:132px;min-width:132px}#kpd .bs .lk{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}#kpd .gz{margin-top:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}#kpd .gz>div{flex:1 1 420px;background:#fff;border:1px solid #E3E7EE;border-radius:12px;padding:14px 16px}#kpd .gz h2{margin:0 0 10px;font-size:17px;font-weight:700}#kpd .gz table{width:100%;border-collapse:collapse;font-size:13.5px}#kpd .gz td,#kpd .gz th{text-align:left;padding:7px 8px;border-top:1px solid #EEF1F5;vertical-align:top}#kpd .gz th{color:#5B6675;font-weight:600;width:38%}#kpd .gz .ekt th{width:auto;white-space:nowrap}#kpd .gz .ekt td{font-size:13px}' +
     '#kpd .bg{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:5px;background:#14284B;color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.03em}#kpd .crp{position:relative;overflow:hidden}#kpd .crp img{position:absolute;left:0;width:100%}#kpd .kuyw{margin-top:24px}#kpd .sp .lg{grid-template-columns:auto 1fr auto 1fr;column-gap:8px}#kpd .rw.hd{font-size:13.5px;font-weight:600;letter-spacing:.01em}#kpd .rw .ac{justify-content:flex-end}#kpd .rw.hd span:last-child{text-align:right}#kpd .lw .ls{flex:1 1 auto}#kpd .lw .sp{flex:1 1 380px;max-width:640px}#kpd .rw[data-r]{padding-top:9px;padding-bottom:9px}#kpd .rw[data-r]:nth-child(even){background:#FAFBFD}#kpd .sp .ov{font-size:10.5px;background:#fff;padding:0 1px;line-height:1.1;letter-spacing:-.1px;text-align:center;box-sizing:border-box;display:none}#kpd .sp .ov.pas{color:#1f2329!important;font-weight:400}#kpd .sp .ov.v{transform:translate(-50%,-50%) rotate(-90deg)}#kpd .tw .tb{min-width:0}@media(max-width:1500px){#kpd .lw .ls{flex:1 1 auto}}#kpd .not{font-size:13px;color:#8A5300;background:#FFF6E5;border-radius:6px;padding:6px 10px;align-self:flex-start}';
   CSS += '#kpd .sp.nocz{display:none}';
   function build() {
@@ -241,7 +241,12 @@
         var MO = []; (m.productVariantData || []).forEach(function (v) { if (/Malzeme/i.test(v.ekSecenekTipiTanim) && MO.indexOf(String(v.tanim).trim()) < 0) MO.push(String(v.tanim).trim()); }); var oi = function (a) { var i = MO.indexOf(a); return i < 0 ? 99 : i; };
         var ri = nh.indexOf('r'), bo = function (x) { return String(x).trim().split(/\s+/).slice(0, 2).join(' '); };
         KR.sort(function (a, b) { return (oi(a[1]) - oi(b[1])) || bo(a[2]).localeCompare(bo(b[2]), 'tr', { numeric: true }) || (ri > 0 ? sayi(a[ri]) - sayi(b[ri]) : 0) || String(a[3]).localeCompare(String(b[3]), 'tr') || String(a[4]).localeCompare(String(b[4]), 'tr'); });
-        KOLJ.IC = 'Yazılı daire çapı'; KOLJ.s = 'Kalınlık'; KOLJ.r = 'Köşe radyüsü'; KOLJ.ap = 'Talaş derinliği'; KOLJ.fn = 'İlerleme (mm/dev)';
+        KOLJ.IC = 'Yazılı daire çapı'; KOLJ.s = 'Kalınlık'; KOLJ.r = 'Köşe radyüsü';
+        /* v5.9d: tablo dar — malzeme filtrede (kaliteyle), ap/fn/kalite tabloda değil "Kesme verileri"nde */
+        var im = nh.indexOf('Malzeme'), ik = nh.indexOf('Kalite'), ike = nh.indexOf('Kesim tipi'); N.flab = {}; if (im > 0 && ik > 0) KR.forEach(function (r) { if (r[ik]) N.flab[r[im]] = r[im] + ' · ' + r[ik]; });
+        var tut = nh.map(function (h, q) { return ['ap', 'fn', 'Kalite'].indexOf(h) < 0 ? q : -1; }).filter(function (q) { return q >= 0; });
+        KR = KR.map(function (r) { return tut.map(function (q) { var v = r[q]; return q === ike ? String(v).replace(/\s+kesim$/i, '') : v; }); }); KH0 = tut.map(function (q) { return nh[q] === 'Kesim tipi' ? 'Kesim' : nh[q]; });
+        N.ekT = []; [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) { var r0 = t.querySelector('tr'); if (!r0 || r0.children.length < 3 || /Taksit/.test(t.textContent)) return; var h0 = r0.children[0].textContent.trim(); if (!/^(İşlem|Kesim tipi|Malzeme)$/i.test(h0)) return; N.ekT.push([/^İşlem/i.test(h0) ? 'İşlem ve kesme verileri' : /^Kesim/i.test(h0) ? 'Kesim tipi' : 'Malzeme ve kalite', [].map.call(t.querySelectorAll('tr'), function (tr) { return [].map.call(tr.children, function (x) { return x.textContent.trim(); }); })]); });
       }
       var KK = KH0.map(hk), keep = [], sabit = [];
       KK.forEach(function (k, j) { if (j === kIx) return; var vs = KR.map(function (r) { return r[j]; }); var ayni = KR.length > 1 && vs.every(function (x) { return x === vs[0]; }); if (ayni && !/^(Dmin|Dmax|[A-Z][A-Za-z]?\d?|d\d|R maks\.)$/.test(k)) sabit.push([KH0[j].replace(/\s*\(mm\)\s*$/i, ''), vs[0]]); else keep.push(j); });
@@ -257,6 +262,7 @@
         rows.length = 0; nr.forEach(function (r) { rows.push(r); });
         gruplar = gv.length >= 2 && gv.length <= 8 ? gv : [];
         kol.forEach(function (k, j) { var h0 = KH0[keep[j]].replace(/\s*\([^)]*\)\s*$/, '').trim(); if (k !== h0 && !KOLJ[k] && h0.toLowerCase() !== String(k).toLowerCase()) KOLJ[k] = h0; });
+        if (N.ht && kol[0] === 'Malzeme' && gruplar.length) { kol.shift(); rows.forEach(function (r) { r.v.shift(); }); }
         if (sabit.length && gen) { var gc = gen.cloneNode(true), tb0 = gc.querySelector('tbody') || gc; var gvar = {}; [].forEach.call(gc.querySelectorAll('tr'), function (x) { if (x.children[0]) gvar[x.children[0].textContent.trim().toLowerCase()] = 1; }); sabit.forEach(function (s) { if (gvar[String(s[0]).trim().toLowerCase()]) return; var tr = document.createElement('tr'); tr.innerHTML = '<td></td><td></td>'; tr.children[0].textContent = s[0]; tr.children[1].textContent = s[1]; tb0.appendChild(tr); }); gen = gc; }
       }
       var oy = document.querySelector('#divOnyazi .left_line') || document.querySelector('#divOnyazi') || document.querySelector('.productOnYazi'), sd = [];
@@ -319,7 +325,7 @@
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [ad(k), LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
     var S = { f: (N.t === 'ko' && N.ht && gruplar.length > 1) ? gruplar[0] : 'all', rows: rows };
-    var FL = [['all', 'Tümü']].concat(gruplar.length <= 14 ? gruplar.map(function (g) { return [g, g]; }) : []);
+    var FL = [['all', 'Tümü']].concat(gruplar.length <= 14 ? gruplar.map(function (g) { return [g, (N.flab && N.flab[g]) || g]; }) : []);
     function ok(r) { return S.f === 'all' || r.grp === S.f; }
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -366,7 +372,8 @@
     function genel() {
       if (!gen) return '';
       var tr = [].map.call(gen.querySelectorAll('tr'), function (x) { var c2 = x.children; return '<tr><th>' + esc(c2[0].textContent.trim()) + '</th><td>' + esc((c2[1] || c2[0]).textContent.trim()) + '</td></tr>'; }).join('');
-      return '<div class="gz"><div><h2>Genel özellikler</h2><table>' + tr + '</table></div></div>';
+      var ek = (N.ekT || []).map(function (e) { return '<div><h2>' + esc(e[0]) + '</h2><table class="ekt">' + e[1].map(function (r, i) { return '<tr>' + r.map(function (c) { return i ? '<td>' + esc(c) + '</td>' : '<th>' + esc(c) + '</th>'; }).join('') + '</tr>'; }).join('') + '</table></div>'; }).join('');
+      return '<div class="gz"><div><h2>Genel özellikler</h2><table>' + tr + '</table></div>' + ek + '</div>';
     }
     function cizBar() {
       var n = 0, t = 0, tt = 0; S.rows.forEach(function (r) { if (r.sepette) { n++; t += r.fiyat * r.adet; tt += r.tlf * r.adet; } });
@@ -481,7 +488,7 @@
     var P = 330, W = Math.round(K.width - P - 16);
     k.classList.add('cmp2'); if (KC0) k.style.setProperty('--kc', KC0.replace('minmax(186px,2fr)', 'minmax(150px,1.6fr)').replace('minmax(124px,1.4fr)', 'minmax(106px,1.1fr)').replace(/206px$/, '184px'));
     ls.style.flex = '0 0 ' + W + 'px'; sp.style.flex = '0 0 ' + P + 'px'; sp.style.maxWidth = P + 'px';
-    if (tw.scrollWidth > tw.clientWidth + 2) { k.classList.remove('cmp2'); if (KC0) k.style.setProperty('--kc', KC0); ls.style.flex = '1 1 100%'; sp.style.flex = '0 1 432px'; sp.style.maxWidth = '432px'; }
+    if (tw.scrollWidth > tw.clientWidth + 2 && !k.getAttribute('data-ko')) { k.classList.remove('cmp2'); if (KC0) k.style.setProperty('--kc', KC0); ls.style.flex = '1 1 100%'; sp.style.flex = '0 1 432px'; sp.style.maxWidth = '432px'; }
     var im = k.querySelector('#kpd-cz'); if (im) try { im.dispatchEvent(new Event('load')); } catch (e) { } /* teknik resmi yeni panel genişliğine yerleştir */
   }
   function hiza(k) {
