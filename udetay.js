@@ -1,4 +1,4 @@
-/* KALDOR uç (insert) detay v1 (02.12.2026) — standart: tutucu detay (BT40 ER Pens CORE) düzeni, aynı ölçüler.
+/* KALDOR uç (insert) detay v1.1 (05.12.2026: RCMT/RCMX yuvarlak uç desteği) — standart: tutucu detay (BT40 ER Pens CORE) düzeni, aynı ölçüler.
    Ürün listesi + teknik resim harf yerleri + resim tablosundan ek ölçüler udata.js'te (window.KUD_P, window.KUD_L). */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -6,7 +6,7 @@
   var KH = 60, PANEL = 432;
   var MATS = [['Sertleştirilmiş Çelik', 'H'], ['Süper Alaşım', 'S'], ['Paslanmaz', 'M'], ['Döküm', 'K'], ['Çelik', 'P']];
   var ISOC = { P: ['#1F5FBF', '#fff'], M: ['#F2C200', '#14284B'], K: ['#D62828', '#fff'], S: ['#E07B00', '#fff'], H: ['#7A8594', '#fff'] };
-  var FSIRA = ['CNMG', 'DNMG', 'WNMG', 'TNMG', 'SNMG', 'VNMG', 'CCMT', 'DCMT', 'TCMT', 'SCMT', 'VBMT', 'CNMA', 'DNMA', 'WNMA', 'TNMA', 'SNMA', 'VNMA', 'CNMM', 'SNMM'];
+  var FSIRA = ['CNMG', 'DNMG', 'WNMG', 'TNMG', 'SNMG', 'VNMG', 'CCMT', 'DCMT', 'TCMT', 'SCMT', 'VBMT', 'CNMA', 'DNMA', 'WNMA', 'TNMA', 'SNMA', 'VNMA', 'CNMM', 'SNMM', 'RCMT', 'RCMX'];
   function coz(nm) {
     var f = (nm.match(/^([A-Z]{4})\s/) || [])[1] || '';
     var mat = '', iso = ''; for (var i = 0; i < MATS.length; i++) if (nm.indexOf(MATS[i][0]) >= 0) { mat = MATS[i][0]; iso = MATS[i][1]; break; }
@@ -66,7 +66,7 @@
     });
     var genR = {}, genL = []; if (gen) [].forEach.call(gen.querySelectorAll('tr'), function (tr) { var c2 = tr.children; if (c2.length >= 2) { var k = c2[0].textContent.trim(), v = (c2[1].innerText || c2[1].textContent).trim(); genR[k] = v; genL.push([k, v]); } });
     /* ölçü tablosu: İşlem | Ölçü | IC | s | r | ap | fn */
-    function hdAd(h) { h = h.replace(/\s*\((mm|mm\/dev)\)/i, '').trim(); if (/^IC/i.test(h)) return 'IC'; if (/ap$/.test(h) || /Talaş derinliği/i.test(h)) return 'ap'; if (/fn$/.test(h) || /İlerleme/i.test(h)) return 'fn'; return h; }
+    function hdAd(h) { h = h.replace(/\s*\((mm|mm\/dev)\)/i, '').trim(); if (/^IC/i.test(h) || h === 'd') return 'IC'; if (h === 'd1') return 'Ød'; if (/ap$/.test(h) || /Talaş derinliği/i.test(h)) return 'ap'; if (/fn$/.test(h) || /İlerleme/i.test(h)) return 'fn'; return h; }
     var Dh = [], Dr = {};
     if (olc) [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) { Dh = v.map(hdAd); return; } var io = Dh.indexOf('İşlem'), oo = Dh.indexOf('Ölçü'); Dr[nk((io >= 0 ? v[io] : '') + (oo >= 0 ? v[oo] : v[0]))] = v; });
     /* talaş kırıcı kodları: "GF – finiş · MB – genel işleme · GR – kaba" */
@@ -97,9 +97,11 @@
       ['IC', 's', 'r', 'ap', 'fn'].forEach(function (k) { var j = Dh.indexOf(k); V[k] = r.d && j >= 0 ? r.d[j] : '–'; });
       /* tabloda satırı olmayan ölçüler: IC / s / r ISO koddan (ör. 15 04 08 → IC 12,7 · s 4,76 · r 0,8) */
       var pc = String(r.olcu).split(/\s+/); if (pc.length === 3) { if (V.IC === '–' && ICK[N.f.charAt(0)] && ICK[N.f.charAt(0)][pc[0]]) V.IC = ICK[N.f.charAt(0)][pc[0]]; if (V.s === '–' && SK[pc[1]]) V.s = SK[pc[1]]; if (V.r === '–' && /^\d\d$/.test(pc[2]) && +pc[2] > 0) V.r = String(+pc[2] / 10).replace('.', ','); }
-      var ek = (EK.v || {})[String(r.olcu).replace(/\s.*$/, '')]; (EK.h || []).forEach(function (k, j) { V[k] = ek && ek[j] ? ek[j] : '–'; });
+      var ek = (EK.v || {})[String(r.olcu).replace(/\s.*$/, '')]; (EK.h || []).forEach(function (k, j) { var jd = Dh.indexOf(k); V[k] = ek && ek[j] ? ek[j] : (r.d && jd >= 0 && r.d[jd] ? r.d[jd] : '–'); });
       r.V = V; r.v = kol.map(function (k) { return V[k]; }); r.grp = r.isl;
     });
+    /* yuvarlak uç (RCMT/RCMX): köşe radyüsü kolonu yok */
+    if (N.f.charAt(0) === 'R') { kol = kol.filter(function (k) { return k !== 'r'; }); rows.forEach(function (r) { r.v = kol.map(function (k) { return r.V[k]; }); }); }
     var IO = []; if (olc) { var io2 = Dh.indexOf('İşlem'); [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { if (!i || io2 < 0) return; var t2 = tr.children[io2] ? tr.children[io2].textContent.trim() : ''; if (t2 && IO.indexOf(t2) < 0) IO.push(t2); }); }
     function islSira(t) { t = String(t).toLocaleLowerCase('tr-TR'); return /ağır|kaba/.test(t) ? 0 : /genel|orta|yarı/.test(t) ? 1 : /finiş|ince/.test(t) ? 2 : 3; }
     ISL.sort(function (a, b) { return (islSira(a) - islSira(b)) || (IO.indexOf(a) - IO.indexOf(b)); });
@@ -110,7 +112,7 @@
     var form = String(genR['Form'] || ''); var formAc = form.replace(/^[A-Z]{4}\s*[–-]\s*/, '').trim();
     var KOSE = { C: '80°', D: '55°', W: '80°', T: '60°', S: '90°', V: '35°', K: '55°' }, BOS = { N: '0°', A: '3°', B: '5°', C: '7°', P: '11°', D: '15°', E: '20°' };
     var ka = (formAc.match(/^(\d+(?:[,.]\d+)?°)/) || [])[1] || KOSE[N.f.charAt(0)] || '', ba = BOS[N.f.charAt(1)] || '';
-    if (ka || ba) { var kal2 = formAc.replace(/^\d+(?:[,.]\d+)?°\s*/, '').replace(/^(negatif|pozitif)\s*,?\s*/i, '').trim(); formAc = [ka ? ka + ' köşe açısı' : '', ba ? ba + ' boşluk açısı' : ''].filter(Boolean).join(' · ') + (kal2 ? ', ' + kal2 : ''); }
+    if ((ka || ba) && N.f.charAt(0) !== 'R') { var kal2 = formAc.replace(/^\d+(?:[,.]\d+)?°\s*/, '').replace(/^(negatif|pozitif)\s*,?\s*/i, '').trim(); formAc = [ka ? ka + ' köşe açısı' : '', ba ? ba + ' boşluk açısı' : ''].filter(Boolean).join(' · ') + (kal2 ? ', ' + kal2 : ''); }
     var islAd = ISL.map(function (x) { return x.toLocaleLowerCase('tr-TR'); });
     var islMetin = islAd.length > 1 ? islAd.slice(0, -1).join(', ') + ' ve ' + islAd[islAd.length - 1] : (islAd[0] || '');
     var ac = (formAc ? formAc.charAt(0).toLocaleUpperCase('tr-TR') + formAc.slice(1) + ' ' : '') + N.f + ' ' + N.tip.toLocaleLowerCase('tr-TR') + '.' + (kalKisa ? ' ' + kalKisa + (islMetin ? '; ' + islMetin + ' tornalama için.' : '.') : '');
@@ -133,7 +135,8 @@
     var EXT = String(me[4] || '').split(',').map(Number); if (EXT.length < 5) EXT = [0, 0, 1200, 1200, 1200];
     var yazi = {}; String(me[5] || '').split(';').forEach(function (s) { var a2 = s.split(':'); if (a2.length < 2) return; var b2 = a2[1].split(',').map(Number); yazi[a2[0]] = { x: b2[0], y: b2[1], v: b2[2] === 1, w: b2[3] || 14, h: b2[4] || 20 }; });
     var LJ = { IC: 'Yazılı daire çapı', s: 'Uç kalınlığı', r: 'Köşe radyüsü', L: 'Kesme kenarı boyu', 'Ød': 'Delik çapı', ap: 'Talaş derinliği (mm)', fn: 'İlerleme (mm/dev)' };
-    var KISA = { IC: 'Yazılı daire', s: 'Kalınlık', r: 'Köşe radyüsü', L: 'Kesme kenarı', 'Ød': 'Delik' };
+    if (N.f.charAt(0) === 'R') LJ.IC = 'Uç çapı';
+    var KISA = { IC: N.f.charAt(0) === 'R' ? 'Uç çapı' : 'Yazılı daire', s: 'Kalınlık', r: 'Köşe radyüsü', L: 'Kesme kenarı', 'Ød': 'Delik' };
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [k, LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat * KUT; });
     var S = { f: 'all', rows: rows, sel: -1 };
