@@ -417,19 +417,19 @@
 ;
 /* v4.4 yapışkan fiyat şeridi: fiyat kutusu ekrandan çıkınca altta seçili ürün + fiyat + sepete ekle (takım ve uç sayfaları) */
 (function () {
-  var CSS = '#kpd-bar{position:fixed;bottom:0;z-index:900;background:#fff;border:1px solid #E3E7EE;border-bottom:0;border-radius:12px 12px 0 0;box-shadow:0 -6px 24px rgba(14,26,43,.12);padding:10px 16px;display:none;align-items:center;gap:14px;font-family:Inter,system-ui,sans-serif;box-sizing:border-box}' +
-    '#kpd-bar.on{display:flex}#kpd-bar .bi{flex:1 1 auto;min-width:0}#kpd-bar .bl{font-size:11px;font-weight:600;letter-spacing:.05em;color:#7A8594;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-    '#kpd-bar .bp{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}#kpd-bar .bp b{font-size:20px;font-weight:700;color:#14284B}#kpd-bar .bp span{font-size:13.5px;font-weight:600;color:#14284B}#kpd-bar .bp i{font-style:normal;font-weight:500;font-size:12px;color:#7A8594}' +
-    '#kpd-bar button{flex:0 0 auto;border:0;border-radius:8px;font:600 13.5px Inter,system-ui,sans-serif;padding:10px 14px;cursor:pointer}#kpd-bar .bs{background:#14284B;color:#fff}#kpd-bar .bo{background:#EEF2F8;color:#14284B}' +
-    '@media(max-width:700px){#kpd-bar{padding:8px 76px 8px 12px;gap:8px;border-radius:0}#kpd-bar .bp b{font-size:17px}#kpd-bar .bp span{font-size:12px}#kpd-bar .bo{display:none}#kpd-bar button{padding:9px 11px;font-size:13px}}';
+  var CSS = '#kpd-fbar{position:fixed;bottom:0;z-index:900;background:#fff;border:1px solid #E3E7EE;border-bottom:0;border-radius:12px 12px 0 0;box-shadow:0 -6px 24px rgba(14,26,43,.12);padding:10px 16px;display:none;align-items:center;gap:14px;font-family:Inter,system-ui,sans-serif;box-sizing:border-box}' +
+    '#kpd-fbar.on{display:flex}#kpd-fbar .bi{flex:1 1 auto;min-width:0}#kpd-fbar .bl{font-size:11px;font-weight:600;letter-spacing:.05em;color:#7A8594;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '#kpd-fbar .bp{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}#kpd-fbar .bp b{font-size:20px;font-weight:700;color:#14284B}#kpd-fbar .bp span{font-size:13.5px;font-weight:600;color:#14284B}#kpd-fbar .bp i{font-style:normal;font-weight:500;font-size:12px;color:#7A8594}' +
+    '#kpd-fbar button{flex:0 0 auto;border:0;border-radius:8px;font:600 13.5px Inter,system-ui,sans-serif;padding:10px 14px;cursor:pointer}#kpd-fbar .bs{background:#14284B;color:#fff}#kpd-fbar .bo{background:#EEF2F8;color:#14284B}' +
+    '@media(max-width:700px){#kpd-fbar{padding:8px 76px 8px 12px;gap:8px;border-radius:0}#kpd-fbar .bp b{font-size:17px}#kpd-fbar .bp span{font-size:12px}#kpd-fbar .bo{display:none}#kpd-fbar button{padding:9px 11px;font-size:13px}}';
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function kutu(k) { return k.querySelector('.sp .pzw') || k.querySelector('#kpd-sel .pz'); }
   function satir(k) { return k.querySelector('.rw[data-r].sec') || k.querySelector('.rw[data-r]'); }
   function sepetBtn(w) { return w ? [].filter.call(w.querySelectorAll('button'), function (b) { return /sepete/i.test(b.textContent); })[0] : null; }
   function kur(k) {
-    if (document.getElementById('kpd-bar')) return;
+    if (document.getElementById('kpd-fbar')) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
+    var bar = document.createElement('div'); bar.id = 'kpd-fbar'; document.body.appendChild(bar);
     var son = '';
     function doldur() {
       var bx = kutu(k); if (!bx) return '';
@@ -445,6 +445,7 @@
       var gorunur = B.height > 0 && B.top > -B.height * 0.4 && B.top < H - 60;
       var on = !gorunur && L.top < H - 120;
       if (on) { doldur(); var K = k.getBoundingClientRect(); if (window.innerWidth > 700) { bar.style.left = Math.round(K.left) + 'px'; bar.style.width = Math.round(K.width) + 'px'; } else { bar.style.left = '0px'; bar.style.width = '100%'; } }
+      var cb = document.getElementById('kpd-bar'); bar.style.bottom = (cb && getComputedStyle(cb).display !== 'none' ? cb.offsetHeight : 0) + 'px';
       bar.classList.toggle('on', on);
     }
     bar.addEventListener('click', function (e) {
