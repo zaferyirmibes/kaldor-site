@@ -62,13 +62,6 @@ var M=[
  {t:'Canlı Takımlar',h:'bmt-canli-takimlar',c:[C('BMT Canlı Takımlar',[['Eksenel (0°)','bmt-0-derece-eksenel-canli-takimlar'],['Radyal (90°)','bmt-90-derece-radyal-canli-takimlar'],['Çift çıkışlı','bmt-cift-cikisli-canli-takimlar']],'bmt-canli-takimlar'),C('VDI Canlı Takımlar',[['Eksenel (0°)',Y],['Radyal (90°)',Y],['Açılı',Y]])]},
  {t:'Statik Taret Blokları',h:'bmt-statik-takimlar',c:[C('BMT Statik Bloklar',[['Dış çap blokları','bmt-dis-cap-tutucular'],['İç çap blokları','bmt-ic-cap-bara-tutucular'],['Alın işleme blokları','bmt-alin-tutucular'],['Çok yönlü bloklar','bmt-cok-yonlu-tutucular']],'bmt-statik-takimlar'),C('VDI Statik Bloklar',[['Dış çap blokları',Y],['İç çap blokları',Y],['Çiftli bloklar',Y]])]},
  {t:'Kater Yedek Parçaları',c:[C('Yedek Parçalar',[['Kater vidaları',Y],['Baskı pabuçları',Y],['Altlıklar / şimler',Y],['Torx anahtarlar',Y]])]}]},
-{id:'pf',t:'Parmak Frezeler',h:'parmak-frezeler',r:[
- {t:'Düz Uçlu Frezeler',h:'parmak-frezeler',c:[C('Düz Uçlu',[['Çelik için','parmak-frezeler?filtre=td-5|11'],['Paslanmaz için','parmak-frezeler?filtre=td-5|12'],['Sert çelik için','parmak-frezeler?filtre=td-5|13'],['Alüminyum için','parmak-frezeler?filtre=td-5|14']],'parmak-frezeler')]},
- {t:'Küre Uçlu Frezeler',c:[C('Küre Uçlu',[['Kısa seri',Y],['Uzun seri',Y]])]},
- {t:'Köşe Radyüslü Frezeler',c:[C('Köşe Radyüslü',[['Genel amaçlı',Y],['Sert malzeme',Y]])]},
- {t:'Kaba Talaş Frezeleri',c:[C('Kaba Talaş',[['Talaş kırıcılı',Y]])]},
- {t:'Mikro Frezeler',c:[C('Mikro',[['Ø0,2 – Ø3',Y]])]},
- {t:'Özel Frezeler',c:[C('Özel',[['Pah frezeleri',Y],['T kanal frezeleri',Y],['Diş frezeleri',Y]])]}]},
 {id:'ft',t:'Freze Takımları',r:[
  {t:'Alın Freze Takımları',c:[C('Alın Freze',[['Kovanlı',Y]])]},
  {t:'90° Omuz Freze Takımları',c:[C('90° Omuz',[['Saplı',Y],['Kovanlı',Y]])]},
@@ -76,6 +69,20 @@ var M=[
  {t:'Kanal Freze Takımları',c:[C('Kanal',[['Disk frezeler',Y],['Testere frezeler',Y]])]},
  {t:'Profil Freze Takımları',c:[C('Profil',[['Yuvarlak uçlu (kopya)',Y]])]},
  {t:'Modüler Freze Takımları',c:[C('Modüler',[['Vidalı başlıklar',Y],['Gövdeler',Y],['Uzatma ve adaptörler',Y]])]}]},
+{id:'tut',t:'Takım Tutucular',h:'tutucu',r:[
+ {t:'BT Tutucular',h:'bt',c:[kon('BT30','bt-30'),kon('BT40','bt-40'),kon('BT50','bt-50')]},
+ {t:'BBT Tutucular',h:'bbt',c:[kon('BBT40','bbt40'),kon('BBT50','bbt50')]},
+ {t:'SK Tutucular',h:'sk',c:[kon('SK40','sk-40'),kon('SK50','sk-50')]},
+ {t:'HSK-A Tutucular',h:'hsk',c:[kon('HSK-A63','hsk-a-63'),kon('HSK-A100','hsk-a-100')]},
+ {t:'Özel Tutucular',c:[C('Mandren',[['Mandren tutucular',Y]])]},
+ {t:'Tutucu Aksesuarları',h:'tutucu-aksesuarlari',c:[C('Pensler',[['ER pensler','pens'],['Sızdırmaz pensler','pens?t=ersa'],['Hidrolik pensler','pens?t=hid'],['Kılavuz pensleri (ER-G)','pens?t=erg']],'pens'),C('Somun, Anahtar ve Sıkma',[['Pens somunları','pens-somunu'],['Pens anahtarları','pens-anahtari'],['Takım sıkma aparatları',Y]],'tutucu-aksesuarlari?g=somun'),C('Çekme Cıvataları',[['BT30 cıvataları','cekme-civatasi?t=bt30'],['BT40 cıvataları','cekme-civatasi?t=bt40'],['BT50 cıvataları','cekme-civatasi?t=bt50']],'cekme-civatasi'),C('Soğutma ve Uzatma',[['HSK soğutma boruları','hsk-sogutma-borusu'],['Shrink-fit uzatma','shrink-fit-uzatma']])]}]},
+{id:'pf',t:'Parmak Frezeler',h:'parmak-frezeler',r:[
+ {t:'Düz Uçlu Frezeler',h:'parmak-frezeler',c:[C('Düz Uçlu',[['Çelik için','parmak-frezeler?filtre=td-5|11'],['Paslanmaz için','parmak-frezeler?filtre=td-5|12'],['Sert çelik için','parmak-frezeler?filtre=td-5|13'],['Alüminyum için','parmak-frezeler?filtre=td-5|14']],'parmak-frezeler')]},
+ {t:'Küre Uçlu Frezeler',c:[C('Küre Uçlu',[['Kısa seri',Y],['Uzun seri',Y]])]},
+ {t:'Köşe Radyüslü Frezeler',c:[C('Köşe Radyüslü',[['Genel amaçlı',Y],['Sert malzeme',Y]])]},
+ {t:'Kaba Talaş Frezeleri',c:[C('Kaba Talaş',[['Talaş kırıcılı',Y]])]},
+ {t:'Mikro Frezeler',c:[C('Mikro',[['Ø0,2 – Ø3',Y]])]},
+ {t:'Özel Frezeler',c:[C('Özel',[['Pah frezeleri',Y],['T kanal frezeleri',Y],['Diş frezeleri',Y]])]}]},
 {id:'dt',t:'Delik İşleme',r:[
  {t:'Karbür Matkaplar',c:[C('Karbür Matkaplar',[['Soğutmalı',Y],['Soğutmasız',Y]])]},
  {t:'Uçlu Matkaplar',c:[C('Uçlu Matkaplar',[['2xD',Y],['3xD',Y],['4xD',Y]])]},
@@ -84,13 +91,6 @@ var M=[
  {t:'Raybalar',c:[C('Raybalar',[['Karbür',Y],['Makine',Y],['Ayarlı',Y]])]},
  {t:'Baralama Sistemleri',c:[C('Baralama',[['Kaba baralama',Y],['Hassas baralama',Y],['Adaptörler',Y]])]},
  {t:'Küçük Çap Delik Tornalama',h:'sbt-kucuk-cap-delik-takimlari',c:[C('SBT sistemi',[['KSB-T','ksb-t-sogutmasiz-kucuk-cap-delik-tornalama-takimi'],['KSB-P','ksb-p-talas-kiricili-kucuk-cap-delik-tornalama-takimi'],['KSB-Q','ksb-q-sivri-uclu-kucuk-cap-delik-tornalama-takimi'],['KSB-H tutucu','ksb-h-sbt-takim-tutucu-kucuk-cap-delik-takimlari-icin']],'sbt-kucuk-cap-delik-takimlari')]}]},
-{id:'tut',t:'Takım Tutucular',h:'tutucu',r:[
- {t:'BT Tutucular',h:'bt',c:[kon('BT30','bt-30'),kon('BT40','bt-40'),kon('BT50','bt-50')]},
- {t:'BBT Tutucular',h:'bbt',c:[kon('BBT40','bbt40'),kon('BBT50','bbt50')]},
- {t:'SK Tutucular',h:'sk',c:[kon('SK40','sk-40'),kon('SK50','sk-50')]},
- {t:'HSK-A Tutucular',h:'hsk',c:[kon('HSK-A63','hsk-a-63'),kon('HSK-A100','hsk-a-100')]},
- {t:'Özel Tutucular',c:[C('Mandren',[['Mandren tutucular',Y]])]},
- {t:'Tutucu Aksesuarları',h:'tutucu-aksesuarlari',c:[C('Pensler',[['ER pensler','pens'],['Sızdırmaz pensler','pens?t=ersa'],['Hidrolik pensler','pens?t=hid'],['Kılavuz pensleri (ER-G)','pens?t=erg']],'pens'),C('Somun, Anahtar ve Sıkma',[['Pens somunları','pens-somunu'],['Pens anahtarları','pens-anahtari'],['Takım sıkma aparatları',Y]],'tutucu-aksesuarlari?g=somun'),C('Çekme Cıvataları',[['BT30 cıvataları','cekme-civatasi?t=bt30'],['BT40 cıvataları','cekme-civatasi?t=bt40'],['BT50 cıvataları','cekme-civatasi?t=bt50']],'cekme-civatasi'),C('Soğutma ve Uzatma',[['HSK soğutma boruları','hsk-sogutma-borusu'],['Shrink-fit uzatma','shrink-fit-uzatma']])]}]},
 {id:'mt',t:'Mill-Turn Takımları',h:'capto',r:[
  {t:'Capto C6',h:'capto-c6-tornalama',c:[C('Tornalama',[['Dış çap tornalama','capto-c6-dis-cap-tornalama'],['İç çap tornalama','capto-c6-ic-cap-tornalama'],['Kare saplı adaptör','capto-c6-kare-sapli-kater-adaptoru']],'capto-c6-tornalama'),kon('Tutucular','capto-c6'),C('Anti-vibrasyon',[['Tornalama baraları','antivibrasyon-tornalama-capto-c6'],['Frezeleme malafaları','antivibrasyon-frezeleme-capto-c6'],['Değiştirilebilir başlıklar','antivibrasyon-degistirilebilir-basliklar']])]},
  {t:'Capto C8',h:'capto-c8-tornalama',c:[C('Tornalama',[['Dış çap tornalama','capto-c8-dis-cap-tornalama'],['Kare saplı adaptör','capto-c8-kare-sapli-kater-adaptoru']],'capto-c8-tornalama'),kon('Tutucular','capto-c8'),C('Anti-vibrasyon',[['Tornalama baraları','antivibrasyon-tornalama-capto-c8'],['Frezeleme malafaları','antivibrasyon-frezeleme-capto-c8']])]},
