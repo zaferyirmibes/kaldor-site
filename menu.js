@@ -103,7 +103,7 @@ var M=[
  {t:'KALDOR',h:'kaldor',c:[C('KALDOR Ürünleri',[['Kesici uçlar','kesici-uclar'],['Torna takımları','takimlar'],['Takım tutucular','tutucu'],['Mill-Turn takımları','capto']],'kaldor'),C('Markalar',[['Tüm markalar','kaldor'],['A–Z marka listesi',Y]])]}]}];
 var IMG='https://static.ticimax.cloud/cdn-cgi/image/width=400,quality=85,format=webp/75802/Uploads/UrunResimleri/buyuk/';
 var BN={ft:['kaldor-pro-kati-karbur-parmak-freze-pa--4d4f-','KALDOR parmak frezeler','CORE ve PRO katı karbür parmak frezeler: çelik, paslanmaz, sert çelik ve alüminyum için.','Frezeleri incele','parmak-frezeler'],
-ku:['cnmg-paslanmaz-finis-torna-ucu-8f6f9c','KALDOR kesici uçlar','Çelik, paslanmaz ve dökümde ISO torna uçları.','KALDOR Ürünlerini Keşfet','kaldor'],
+ku:['cnmg-paslanmaz-finis-torna-ucu-8f6f9c','KALDOR Kesici Uçlar','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 tt:['mazak-bmt68-90-radyal-canli-takim-d1d2d4','Canlı ve statik takımlar','BMT taretler için tahrikli ve statik takımlar.','Takımları incele','takimlar'],
 tut:['hsk63-shrink-sogutma-kanalli-tutucu-4e0d9a','Takım tutucular','Pens, hidrolik ve shrink; BT, SK ve HSK.','Tutucuları incele','tutucu'],
 mt:['capto-c6-45-kare-sapli-kater-adaptoru--36-e60','Capto sistemleri','Capto C6 ve C8 kesme üniteleri ve tutucular.','Capto\'yu incele','capto'],
@@ -122,12 +122,12 @@ var css='#kmx,#kmx *,#kmd,#kmd *{box-sizing:border-box}#kmx{flex:1 0 100%;width:
 var st=D.createElement('style');st.id='kmx-css';st.textContent=css;D.head.appendChild(st);
 var sp=[].slice.call(D.querySelectorAll('#masthead a')).filter(function(a){return /Sipariş Takip/.test(a.textContent)})[0];
 if(sp){var kk=D.createElement('a');kk.id='khk';kk.href='/kampanyali-urunler';kk.innerHTML='<b>%</b>Kampanyalar';var ho=sp.closest('li')||sp,pa=ho.parentNode,wa=[].slice.call(pa.children).filter(function(c){return /WhatsApp/.test(c.textContent)})[0]||ho;pa.insertBefore(kk,wa)}
-/* KU MENU v2 (05.12.2026) */function kuV2(w){var b=w.querySelector('.kx-body[data-c="ku"]');if(!b)return;
+/* KU MENU v2.1 (05.12.2026) */function kuV2(w){var b=w.querySelector('.kx-body[data-c="ku"]');if(!b)return;
 function a(l){return l[1]?'<a href="/'+l[1]+'">'+l[0]+'</a>':'<span class="kx-s">'+l[0]+'</span>'}
 function card(t,h,l,sn,cls){return '<div class="kx-card'+(sn?' sn':'')+(cls?' '+cls:'')+'"><h5><span>'+(h?'<a href="/'+h+'">'+t+'</a>':t)+'</span>'+(sn?'<u>Yakında</u>':'')+'</h5><div class="p-ls">'+l.map(a).join('')+'</div></div>'}
-var C={P:['#1F6FD1','Çelik',1],M:['#E0A800','Paslanmaz',2],K:['#D9342B','Döküm',3],N:['#2E9E4F','Alüminyum',4],S:['#E07B1A','Süper Alaşım',5],H:['#67707B','Sertleştirilmiş Çelik',0]};
-function mat(base,on,filt){return '<div class="p-lab">Malzemeye göre seçim</div><div class="p-mt">'+['P','M','K','N','S','H'].map(function(k){var c=C[k],ok=on.indexOf(k)>=0;return (ok?'<a href="/'+base+(filt&&c[2]?'?filtre=td-3|'+c[2]:'')+'">':'<span class="sn">')+'<q style="background:'+c[0]+'">'+k+'</q><b>'+c[1]+'</b>'+(ok?'<i>›</i></a>':'</span>')}).join('')+'</div>'}
-function hz(l){return '<div class="p-lab">Hızlı erişim</div><div class="p-hz">'+l.map(function(h){return '<a href="/'+h[1]+'">'+h[0]+'</a>'}).join('')+'</div>'}
+var C={P:['#1F6FD1','Çelik',1],M:['#E0A800','Paslanmaz',2],K:['#D9342B','Döküm',3],N:['#2E9E4F','Alüminyum',4],S:['#E07B1A','Süper Alaşım',5],H:['#67707B','Sert Çelik',0]};
+function mat(base,on,filt){return '<div class="p-lab">Malzemeye göre seçim</div><div class="p-mt">'+['P','M','K','N','S','H'].map(function(k){var c=C[k],ok=on.indexOf(k)>=0;return (ok?'<a href="/'+base+(filt&&c[2]?'?filtre=td-3|'+c[2]:'')+'">':'<span class="sn">')+'<q style="background:'+c[0]+'">'+k+'</q><b>'+c[1]+'</b>'+(ok?'</a>':'</span>')}).join('')+'</div>'}
+function hz(l){return '<div class="p-lab">En Çok Tercih Edilenler</div><div class="p-hz">'+l.map(function(h){return '<a href="/'+h[1]+'">'+h[0]+'</a>'}).join('')+'</div>'}
 function ft(h,t){return '<div class="kx-ft"><a href="/'+h+'">'+t+' →</a></div>'}
 // Torna
 b.querySelector('.kx-main[data-i="0"]').innerHTML='<div class="p-g2">'+
@@ -152,10 +152,10 @@ b.querySelector('.kx-main[data-i="3"]').innerHTML='<div class="p-g2">'+card('Dı
  ft('dis-uclari','Tüm diş uçlarını incele');
 var css='#kmx .kx-body[data-c="ku"] .kx-main{padding:22px 26px 16px!important}'+
 '#kmx .p-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}'+
-'#kmx .p-g2 .kx-card{padding:12px 16px 10px}#kmx .p-g2 .kx-card h5{margin-bottom:4px}'+
-'#kmx .p-g2 .kx-card h5,#kmx .p-g2 .kx-card h5 a{font-size:15px!important;font-weight:600!important}#kmx .p-g2 .kx-card.sn h5{color:#7B8592}#kmx .p-g2 .kx-card h5 u{margin-left:6px}'+
+'#kmx .p-g2 .kx-card{padding:12px 16px 10px}#kmx .p-g2 .kx-card h5{margin-bottom:6px}'+
+'#kmx .p-g2 .kx-card h5,#kmx .p-g2 .kx-card h5 a{font-size:16px!important;font-weight:700!important;color:#0F1723!important}#kmx .p-g2 .kx-card.sn h5,#kmx .p-g2 .kx-card.sn h5 span{color:#8A94A3!important}#kmx .p-g2 .kx-card h5 u{margin-left:6px}'+
 '#kmx .p-ls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px}#kmx .p-g2 .d2 .p-ls{grid-template-columns:repeat(2,minmax(0,1fr))}'+
-'#kmx .p-ls>a,#kmx .p-ls>.kx-s{display:block;padding:2px 0;font:400 14px/1.45 Inter,sans-serif;color:#3A4656;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#kmx .p-ls>.kx-s{color:#9AA3AE}#kmx .p-ls>a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}'+
+'#kmx .p-ls>a,#kmx .p-ls>.kx-s{display:block;padding:2px 0;font:400 14px/1.45 Inter,sans-serif;color:#4A5563;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#kmx .p-ls>.kx-s{color:#9AA3AE}#kmx .p-ls>a:hover{color:#000;text-decoration:underline;text-underline-offset:3px}'+
 '#kmx .p-lab{margin:0 0 7px;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8A94A3}'+
 '#kmx .p-mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}'+
 '#kmx .p-mt>a,#kmx .p-mt>span{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 7px;background:#F5F6F8;border-radius:8px;text-decoration:none;color:#1B2533;min-width:0}#kmx .p-mt>a:hover{background:#EDEFF3}'+
@@ -163,7 +163,7 @@ var css='#kmx .kx-body[data-c="ku"] .kx-main{padding:22px 26px 16px!important}'+
 '#kmx .p-mt b{font:500 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#kmx .p-mt i{margin-left:auto;font-style:normal;color:#A3ABB6;font-size:16px}#kmx .p-mt>span.sn{opacity:.55}'+
 '#kmx .p-hz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#kmx .p-hz a{height:30px;display:inline-flex;align-items:center;padding:0 11px;border:1px solid #E3E7ED;border-radius:8px;font:500 13px Inter,sans-serif;color:#1B2533;text-decoration:none;background:#fff}#kmx .p-hz a:hover{border-color:#1B2533}'+
 '#kmx .kx-body[data-c="ku"] .kx-ft{padding-top:12px!important}#kmx .kx-body[data-c="ku"] .kx-ft a{font-weight:600!important}'+
-'#kmx .kx-body[data-c="ku"] .kx-bn>b{font-size:15px!important}#kmx .kx-body[data-c="ku"] .kx-bn .kx-btn{font-size:12.5px!important;padding:0 6px!important;letter-spacing:-.01em}';
+'#kmx .kx-body[data-c="ku"] .kx-bn>b{font-size:15px!important}#kmx .kx-body[data-c="ku"] .kx-bn .kx-btn{margin-top:14px!important;font-size:13.5px!important}#kmx .kx-body[data-c="ku"] .kx-bn p{margin-bottom:6px!important}#kmx .kx-body[data-c="ku"]{min-height:416px}#kmx u,#kmd u{color:#AEB5C0!important;border-color:#E8EBF0!important;background:transparent!important}';
 var s2=D.createElement('style');s2.id='kmx-ku2';s2.textContent=css;D.head.appendChild(s2)}
 var DL=200;
 var wn=D.getElementById('wide-nav');
