@@ -242,8 +242,8 @@
       if (nr.length) {
         nr.sort(function (a, b) { return a.ix - b.ix; });
         kol = keep.map(function (j) { return KK[j]; });
-        var gi = 0, nvv = Math.max.apply(0, nr.map(function (r) { return r.vv.length; })); for (var q = 0; q < nvv; q++) { var dq = []; nr.forEach(function (r) { var g = String(r.vv[q] || '').trim(); if (g && dq.indexOf(g) < 0) dq.push(g); }); if (dq.length >= 2 && dq.length <= 8) { gi = q; break; } }
-        var gv = []; nr.forEach(function (r) { var g = String(r.vv[gi] || '').trim(); r.grp = g; if (g && gv.indexOf(g) < 0) gv.push(g); });
+        var gi = -1; for (var q = 0; q < keep.length && q < 3; q++) { var dq = []; nr.forEach(function (r) { var g = String(r.v[q] || '').trim(); if (g && g !== '–' && dq.indexOf(g) < 0) dq.push(g); }); if (dq.length >= 2 && dq.length <= 8) { gi = q; break; } }
+        var gv = []; nr.forEach(function (r) { var g = gi >= 0 ? String(r.v[gi] || '').trim() : ''; r.grp = g; if (g && gv.indexOf(g) < 0) gv.push(g); });
         if (gv.length < 2 || gv.length > 8) nr.forEach(function (r) { r.grp = ''; });
         rows.length = 0; nr.forEach(function (r) { rows.push(r); });
         gruplar = gv.length >= 2 && gv.length <= 8 ? gv : [];
