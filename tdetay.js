@@ -237,7 +237,9 @@
       if (N.ht) { /* v5.9: hassas taşlanmış uç — malzeme × ölçü × işlem × kesim; seçili sütunlar, kısa adlar */
         var HS = [[/Malzeme/i, 'Malzeme'], [/Ölçü/i, 'Ölçü'], [/^İşlem$/i, 'İşlem'], [/Kesim/i, 'Kesim tipi'], [/^IC\b/, 'IC'], [/^s\b/, 's'], [/^r\b/, 'r'], [/\bap\b/, 'ap'], [/\bfn\b/, 'fn'], [/^Kalite/i, 'Kalite']], ix = [kIx], nh = ['Stok Kodu'];
         HS.forEach(function (h) { var j = -1; KH0.forEach(function (x, q) { if (j < 0 && q !== kIx && h[0].test(x)) j = q; }); if (j >= 0) { ix.push(j); nh.push(h[1]); } });
-        KR = KR.map(function (r) { return ix.map(function (j, q) { var v = r[j] || ''; return nh[q] === 'Kalite' ? v.split(/\s+[–-]\s+/)[0] : v; }); }); KH0 = nh; kIx = 0;
+        KR = KR.map(function (r) { return ix.map(function (j, q) { var v = r[j] || ''; return nh[q] === 'Kalite' ? v.split(/\s+[–-]\s+|\s*\(/)[0] : v; }); }); KH0 = nh; kIx = 0;
+        var MO = []; (m.productVariantData || []).forEach(function (v) { if (/Malzeme/i.test(v.ekSecenekTipiTanim) && MO.indexOf(String(v.tanim).trim()) < 0) MO.push(String(v.tanim).trim()); }); var oi = function (a) { var i = MO.indexOf(a); return i < 0 ? 99 : i; };
+        KR.sort(function (a, b) { return (oi(a[1]) - oi(b[1])) || String(a[2]).localeCompare(String(b[2]), 'tr', { numeric: true }) || String(a[3]).localeCompare(String(b[3]), 'tr') || String(a[4]).localeCompare(String(b[4]), 'tr'); });
         KOLJ.IC = 'Yazılı daire çapı'; KOLJ.s = 'Kalınlık'; KOLJ.r = 'Köşe radyüsü'; KOLJ.ap = 'Talaş derinliği'; KOLJ.fn = 'İlerleme (mm/dev)';
       }
       var KK = KH0.map(hk), keep = [], sabit = [];
@@ -315,7 +317,7 @@
     if (N.t === 'wel') { LJ.D = 'Gövde çapı'; LJ.d2 = 'Gövde çapı'; LJ.d3 = 'Flanş tarafı gövde çapı'; }
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [ad(k), LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
-    var S = { f: 'all', rows: rows };
+    var S = { f: (N.t === 'ko' && N.ht && gruplar.length > 1) ? gruplar[0] : 'all', rows: rows };
     var FL = [['all', 'Tümü']].concat(gruplar.length <= 14 ? gruplar.map(function (g) { return [g, g]; }) : []);
     function ok(r) { return S.f === 'all' || r.grp === S.f; }
 
