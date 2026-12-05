@@ -117,7 +117,7 @@ var IMG='https://static.ticimax.cloud/cdn-cgi/image/width=400,quality=85,format=
 var BN={pf:['kaldor-pro-kati-karbur-parmak-freze-pa--4d4f-','KALDOR Parmak Frezeler','CORE ve PRO serisi karbür frezeler.','KALDOR\'u Keşfet →','kaldor'],
 ku:['cnmg-paslanmaz-finis-torna-ucu-8f6f9c','KALDOR Kesici Uçlar','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 tt:['mazak-bmt68-90-radyal-canli-takim-d1d2d4','KALDOR Torna Takımları','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
-tut:['hsk63-shrink-sogutma-kanalli-tutucu-4e0d9a','Takım tutucular','Pens, hidrolik ve shrink; BT, SK ve HSK.','Tutucuları incele','tutucu'],
+tut:['bt40-er-pens-tutucu-pro-d0-991','KALDOR Takım Tutucular','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 mt:['capto-c6-45-kare-sapli-kater-adaptoru--36-e60','Capto sistemleri','Capto C6 ve C8 kesme üniteleri ve tutucular.','Capto\'yu incele','capto'],
 ak:['er-sizdirmaz-pens-aa-sinifi--a4a1-','ER pensler','Standart ve sızdırmaz ER pensler.','Pensleri incele','pens'],
 ko:['sdjcr-93-sag-dis-cap-torna-kateri-kaya-b-4f34','Kayar otomat','Swiss tipi tezgâhlar için kater, kanal-kesme ve küçük çap takımları.','Takımları incele','kayar-otomat'],
@@ -289,6 +289,25 @@ var H='sbt-kucuk-cap-delik-takimlari';
 m(6,'<div class="p-g1">'+card('Küçük Çap Delik Tornalama',H,sb('Delik Tornalama Takımları',0,lnk([['KSB-T','ksb-t-sogutmasiz-kucuk-cap-delik-tornalama-takimi'],['KSB-P','ksb-p-talas-kiricili-kucuk-cap-delik-tornalama-takimi'],['KSB-Q','ksb-q-sivri-uclu-kucuk-cap-delik-tornalama-takimi']]))+sb('Takım Tutucu',0,lnk([['KSB-H','ksb-h-sbt-takim-tutucu-kucuk-cap-delik-takimlari-icin']])),0,'Kayar otomat')+'</div>'+ft(H,'Tüm küçük çap delik takımlarını incele'));
 var css='#kmx .kx-body[data-c="dt"] .kx-main{padding:22px 26px 16px!important}#kmx .kx-body[data-c="dt"]{min-height:430px}#kmx .kx-body[data-c="dt"] .kx-ft{padding-top:12px!important}#kmx .kx-body[data-c="dt"] .kx-ft a{font-weight:600!important}#kmx .kx-body[data-c="dt"] .p-mt{margin-bottom:10px}#kmx .kx-body[data-c="dt"] .p-mt>span.sn u{margin-left:auto}';
 var s2=D.createElement('style');s2.id='kmx-dt2';s2.textContent=css;D.head.appendChild(s2)}
+/* TUT MENU v1 (05.12.2026) — Takım Tutucular */function tutV2(w){var b=w.querySelector('.kx-body[data-c="tut"]');if(!b)return;
+function sb(t,cd){return '<div class="p-sb"><div class="p-sh">'+t+'</div>'+cd+'</div>'}
+function card(t,h,inner,sn){return '<div class="kx-card p-c4'+(sn?' sn':'')+'"><h5><span>'+(h&&!sn?'<a href="/'+h+'">'+t+'</a>':t)+'</span>'+(sn?'<u>Yakında</u>':'')+'</h5>'+inner+'</div>'}
+function lnk(l){return '<div class="p-cd">'+l.map(function(x){return x[1]?'<a href="/'+x[1]+'">'+x[0]+'</a>':'<span class="sn">'+x[0]+' <u>Yakında</u></span>'}).join('<i>·</i>')+'</div>'}
+function pl(l){return '<div class="p-cd">'+l.map(function(x){return '<span>'+x+'</span>'}).join('<i>·</i>')+'</div>'}
+function m(i,html){var e=b.querySelector('.kx-main[data-i="'+i+'"]');if(e)e.innerHTML=html}
+function ft(h,t){return '<div class="kx-ft p-ft2"><span></span><a href="/'+h+'">'+t+' →</a></div>'}
+function hz(lab,l){return '<div class="p-lab">'+lab+'</div><div class="p-hz">'+l.map(function(x){return '<a href="/'+x[1]+'">'+x[0]+'</a>'}).join('')+'</div>'}
+function kc(t,k){var mp={};MX[k].split(' ').forEach(function(x){var p=x.split('=');mp[p[0]]=p[1]||k+'-'+p[0]});
+ return card(t,k,lnk(SK.filter(function(s){return mp[s[1]]}).map(function(s){return [s[0]==='Alın kamalı malafa'?'Alın Kamalı Malafa':s[0],EMP.indexOf(mp[s[1]])<0?mp[s[1]]:0]})))}
+var EMP=['bt-50-vidali-tutucular','bbt40-vidali','bbt50-vidali'];
+var PA=[['ER Pensler','pens'],['Pens Somunları','pens-somunu'],['Pens Anahtarları','pens-anahtari']];
+var CC=[['Çekme Cıvataları','cekme-civatasi']];
+var R=[[0,'bt','BT',[['BT30','bt-30'],['BT40','bt-40'],['BT50','bt-50']],CC.concat(PA)],[1,'bbt','BBT',[['BBT40','bbt40'],['BBT50','bbt50']],CC.concat(PA)],[2,'sk','SK',[['SK40','sk-40'],['SK50','sk-50']],PA],[3,'hsk','HSK-A',[['HSK-A63','hsk-a-63'],['HSK-A100','hsk-a-100']],[['HSK Soğutma Boruları','hsk-sogutma-borusu']].concat(PA)]];
+R.forEach(function(r){m(r[0],'<div class="p-g2">'+r[3].map(function(x){return kc(x[0],x[1])}).join('')+'</div>'+hz('Bağlama aksesuarları',r[4])+ft(r[1],'Tüm '+r[2]+' tutucuları incele'))});
+m(4,'<div class="p-g1">'+card('Özel Tutucular',0,sb('Matkap ve Kılavuz',pl(['Matkap mandrenleri','Kılavuz tutucuları']))+sb('Açılı ve Özel',pl(['Açılı kafalar','Özel tasarım tutucular'])),1)+'</div><div class="p-yk2">Bu grup yakında sitede. Talep ve ön bilgi için <a href="https://wa.me/905013335887" target="_blank" rel="noopener">WhatsApp\'tan yazın →</a></div>');
+m(5,'<div class="p-g2">'+card('Pensler','pens',lnk([['ER','pens'],['Sızdırmaz','pens?t=ersa'],['Hidrolik','pens?t=hid'],['Kılavuz (ER-G)','pens?t=erg']]))+card('Somun ve Anahtar','tutucu-aksesuarlari?g=somun',lnk([['Pens somunları','pens-somunu'],['Pens anahtarları','pens-anahtari'],['Takım sıkma aparatları']]))+card('Çekme Cıvataları','cekme-civatasi',lnk([['BT30','cekme-civatasi?t=bt30'],['BT40','cekme-civatasi?t=bt40'],['BT50','cekme-civatasi?t=bt50']]))+card('Soğutma ve Uzatma',0,lnk([['HSK soğutma boruları','hsk-sogutma-borusu'],['Shrink-fit uzatma','shrink-fit-uzatma']]))+'</div>'+ft('tutucu-aksesuarlari','Tüm tutucu aksesuarlarını incele'));
+var css='#kmx .kx-body[data-c="tut"] .kx-main{padding:22px 26px 16px!important}#kmx .kx-body[data-c="tut"]{min-height:430px}#kmx .kx-body[data-c="tut"] .kx-ft{padding-top:12px!important}#kmx .kx-body[data-c="tut"] .kx-ft a{font-weight:600!important}#kmx .kx-body[data-c="tut"] .p-c4>.p-cd{margin-top:6px;line-height:1.9}#kmx .kx-body[data-c="tut"] .p-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}#kmx .kx-body[data-c="tut"] .p-cd .sn{color:#A3ABB6}#kmx .kx-body[data-c="tut"] .p-cd .sn u{font-size:9.5px;text-decoration:none;opacity:.8}#kmx .kx-body[data-c="tut"] .kx-bn>b{font-size:15px!important}#kmx .kx-body[data-c="tut"] .kx-bn .kx-btn{margin-top:14px!important;font-size:13.5px!important}#kmx .kx-body[data-c="tut"] .kx-bn p{margin-bottom:6px!important}';
+var s2=D.createElement('style');s2.id='kmx-tut2';s2.textContent=css;D.head.appendChild(s2)}
 var DL=200;
 var wn=D.getElementById('wide-nav');
 if(wn){
@@ -304,6 +323,7 @@ try{kuV2(w)}catch(e){}
 try{ttV2(w)}catch(e){}
 try{pfV2(w)}catch(e){}
 try{dtV2(w)}catch(e){}
+try{tutV2(w)}catch(e){}
 var tmr,dim=w.querySelector('.kx-dim'),pn=w.querySelector('.kx-panel'),bar=w.querySelector('.kx-bar');
 function fit(){var t=bar.querySelectorAll('.kx-top'),wr=w.getBoundingClientRect(),a=t[0].getBoundingClientRect(),b=t[t.length-1].getBoundingClientRect(),L=a.left-wr.left,W=b.right-a.left,min=Math.min(1120,innerWidth-32);if(W<min){L-=(min-W)/2;W=min}L=Math.max(16-wr.left,Math.min(L,innerWidth-16-wr.left-W));pn.style.left=L+'px';pn.style.width=W+'px'}
 function sel(b,i){b.querySelectorAll('.kx-ri,.kx-main').forEach(function(e){e.classList.toggle('on',e.dataset.i==i)})}
