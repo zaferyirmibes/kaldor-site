@@ -167,7 +167,7 @@
       rows.forEach(function (r) { var u = iu >= 0 ? r.v[iu] : ''; if (iu >= 0) r.grp = u; r.v = [kisa].concat(iu >= 0 ? [u] : []).concat(r.v.filter(function (x, j) { return j !== iu; })).concat(ekv); });
       kol = yk;
     }
-    if (N.t === 'bmt') { var dv0 = String(genR['Maks. devir'] || '').split('·')[0].trim(), tk0 = String(genR['Çıkış torku'] || '').trim(); var tip0 = N.ad.replace(/^(Takisawa|Tsugami|Mazak)\s+/i, ''); ac = N.c + ' taretli CNC torna tezgâhları için ' + tip0.charAt(0).toLocaleLowerCase('tr-TR') + tip0.slice(1) + '.' + ((dv0 || tk0) ? ' ' + [dv0 ? 'Maks. ' + dv0 : '', tk0 ? tk0 + ' tork' : ''].filter(Boolean).join(' · ') + '.' : ''); var mk0 = (N.ad.match(/^(Takisawa|Tsugami|Mazak)\b/i) || [])[1]; if (mk0) ac = mk0 + ' ' + ac; }
+    if (N.t === 'bmt') { var dv0 = String(genR['Maks. devir'] || '').split('·')[0].trim(), tk0 = String(genR['Çıkış torku'] || '').trim(); var tip0 = N.ad.replace(/^(Takisawa|Tsugami|Mazak)\s+/i, ''); ac = N.c + ' taretli CNC torna tezgâhları için ' + tip0.toLocaleLowerCase('tr-TR') + '.' + ((dv0 || tk0) ? ' ' + [dv0 ? 'Maks. ' + dv0 : '', tk0 ? tk0 + ' tork' : ''].filter(Boolean).join(' · ') + '.' : ''); if (/-dis-sikma/.test(location.pathname)) bagAlt += (bagAlt ? ' · ' : '') + 'dış sıkma'; else if (/-ic-sikma/.test(location.pathname)) bagAlt += (bagAlt ? ' · ' : '') + 'iç sıkma'; var mk0 = (N.ad.match(/^(Takisawa|Tsugami|Mazak)\b/i) || [])[1]; if (mk0) ac = mk0 + ' ' + ac; }
     if (N.t === 'adp') ac = 'Kare saplı torna katerlerini bağlamak için ' + N.tKucuk + '.';
     /* başka seçenekler */
     var L2 = P.map(function (p) { var n = coz(p[2]); return { id: p[0], u: '/' + p[1], c: n.c, s: n.s, t: n.t, tAd: n.tAd }; });
