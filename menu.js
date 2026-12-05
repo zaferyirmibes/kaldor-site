@@ -77,10 +77,13 @@ var M=[
  {t:'Profil Freze Takımları',c:[C('Profil',[['Yuvarlak uçlu (kopya)',Y]])]},
  {t:'Modüler Freze Takımları',c:[C('Modüler',[['Vidalı başlıklar',Y],['Gövdeler',Y],['Uzatma ve adaptörler',Y]])]}]},
 {id:'dt',t:'Delik İşleme',r:[
- {t:'Matkaplar',c:[C('Karbür Matkaplar',[['Soğutmalı',Y],['Soğutmasız',Y]]),C('U-Drill',[['2xD',Y],['3xD',Y],['4xD',Y]]),C('Başlıklı Matkaplar',[['Değiştirilebilir başlık',Y]]),C('HSS / Punta',[['HSS-Co',Y],['Punta',Y]])]},
- {t:'Kılavuzlar',c:[C('Spiral Kanallı',[['Kör delik',Y]]),C('Spiral Uçlu',[['Boydan delik',Y]]),C('Form Kılavuz',[['Talaşsız',Y]])]},
- {t:'Raybalar',c:[C('Karbür Raybalar',[['H7',Y]]),C('Makine Raybaları',[['HSS',Y]]),C('Ayarlı Raybalar',[['Ayarlı',Y]])]},
- {t:'Baralama Sistemleri',c:[C('Kaba Baralama',[['İki ağızlı',Y]]),C('Hassas Baralama',[['Mikro ayarlı',Y]]),C('Adaptörler',[['Modüler',Y]])]}]},
+ {t:'Karbür Matkaplar',c:[C('Karbür Matkaplar',[['Soğutmalı',Y],['Soğutmasız',Y]])]},
+ {t:'Uçlu Matkaplar',c:[C('Uçlu Matkaplar',[['2xD',Y],['3xD',Y],['4xD',Y]])]},
+ {t:'Başlıklı Matkaplar',c:[C('Başlıklı Matkaplar',[['Gövdeler',Y],['Değiştirilebilir başlıklar',Y]])]},
+ {t:'Kılavuzlar',c:[C('Kılavuzlar',[['Kör delik',Y],['Boydan delik',Y],['Form (talaşsız)',Y]])]},
+ {t:'Raybalar',c:[C('Raybalar',[['Karbür',Y],['Makine',Y],['Ayarlı',Y]])]},
+ {t:'Baralama Sistemleri',c:[C('Baralama',[['Kaba baralama',Y],['Hassas baralama',Y],['Adaptörler',Y]])]},
+ {t:'Küçük Çap Delik Tornalama',h:'sbt-kucuk-cap-delik-takimlari',c:[C('SBT sistemi',[['KSB-T','ksb-t-sogutmasiz-kucuk-cap-delik-tornalama-takimi'],['KSB-P','ksb-p-talas-kiricili-kucuk-cap-delik-tornalama-takimi'],['KSB-Q','ksb-q-sivri-uclu-kucuk-cap-delik-tornalama-takimi'],['KSB-H tutucu','ksb-h-sbt-takim-tutucu-kucuk-cap-delik-takimlari-icin']],'sbt-kucuk-cap-delik-takimlari')]}]},
 {id:'tut',t:'Takım Tutucular',h:'tutucu',r:[
  {t:'BT Tutucular',h:'bt',c:[kon('BT30','bt-30'),kon('BT40','bt-40'),kon('BT50','bt-50')]},
  {t:'BBT Tutucular',h:'bbt',c:[kon('BBT40','bbt40'),kon('BBT50','bbt50')]},
@@ -261,6 +264,31 @@ var css='#kmx .kx-body[data-c="pf"] .kx-main,#kmx .kx-body[data-c="ft"] .kx-main
 '#kmx .p-c4 h5 .p-tg{font:500 12px Inter,sans-serif;color:#8A94A3;margin-left:2px}#kmx .kx-body[data-c="pf"] .p-mt{margin-bottom:10px}#kmx .kx-body[data-c="pf"] .p-mt>span.sn u{margin-left:auto}'+
 '#kmx .p-ttl{font:700 16px Manrope,Inter,sans-serif;color:#0F1723;margin:0 0 16px}#kmx .p-ttl small{display:block;margin-top:4px;font:500 13.5px Inter,sans-serif;color:#8A94A3}#kmx .p-hz>span.sn{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 11px;border:1px dashed #E3E7ED;border-radius:8px;font:500 13px Inter,sans-serif;color:#A3ABB6}#kmx .p-yk2{font:400 13.5px Inter,sans-serif;color:#8A94A3;margin-bottom:12px;line-height:30px}#kmx .p-yk2 a{color:#1F5FC4;text-decoration:none;font-weight:500}';
 var s2=D.createElement('style');s2.id='kmx-pf2';s2.textContent=css;D.head.appendChild(s2)}
+/* DT MENU v1 (05.12.2026) — Delik İşleme */function dtV2(w){var b=w.querySelector('.kx-body[data-c="dt"]');if(!b)return;
+function sb(t,h,cd,sn){return '<div class="p-sb"><div class="p-sh">'+(h&&!sn?'<a href="/'+h+'">'+t+'</a>':t)+'</div>'+(cd||'')+'</div>'}
+function card(t,h,inner,sn,tag){return '<div class="kx-card p-c4'+(sn?' sn':'')+'"><h5><span>'+(h&&!sn?'<a href="/'+h+'">'+t+'</a>':t)+'</span>'+(tag?'<small class="p-tg">'+tag+'</small>':'')+(sn?'<u>Yakında</u>':'')+'</h5>'+inner+'</div>'}
+function plain(l){return '<div class="p-cd">'+l.map(function(x){return '<span>'+x+'</span>'}).join('<i>·</i>')+'</div>'}
+function lnk(l){return '<div class="p-cd">'+l.map(function(x){return '<a href="/'+x[1]+'">'+x[0]+'</a>'}).join('<i>·</i>')+'</div>'}
+var C=[['P','#1F6FD1','Çelik'],['M','#E0A800','Paslanmaz'],['K','#D9342B','Döküm'],['N','#2E9E4F','Alüminyum'],['S','#E07B1A','Süper Alaşım'],['H','#67707B','Sert Çelik']];
+function mat(){return '<div class="p-lab">Malzemeye göre seçim</div><div class="p-mt">'+C.map(function(c){return '<span class="sn"><q style="background:'+c[1]+'">'+c[0]+'</q><b>'+c[2]+'</b><u>Yakında</u></span>'}).join('')+'</div>'}
+var YK='<div class="p-yk2">Bu grup yakında sitede. Talep ve ön bilgi için <a href="https://wa.me/905013335887" target="_blank" rel="noopener">WhatsApp\'tan yazın →</a></div>';
+function ttl(t,sub){return '<div class="p-ttl">'+t+(sub?'<small>'+sub+'</small>':'')+'</div>'}
+function ft(h,t){return '<div class="kx-ft p-ft2"><span></span><a href="/'+h+'">'+t+' →</a></div>'}
+function m(i,html){var e=b.querySelector('.kx-main[data-i="'+i+'"]');if(e)e.innerHTML=html}
+// kesiciler: başlık + malzeme karoları (yakında)
+m(0,ttl('Karbür Matkaplar','Soğutmalı · Soğutmasız')+mat()+YK);
+m(3,ttl('Kılavuzlar','Kör delik · Boydan delik · Form (talaşsız)')+mat()+YK);
+m(4,ttl('Raybalar','Karbür · Makine · Ayarlı')+mat()+YK);
+// takımlar: kutu → alt başlık → kod (yakında)
+function tk(i,t,subs,uc){m(i,'<div class="p-g1">'+card(t,0,subs.map(function(s){return sb(s[0],0,s[1]?plain(s[1]):'',1)}).join('')+(uc?sb('Uyumlu Uçlar',0,plain(uc),1):''),1)+'</div>'+YK+(uc?ft('kesici-uclar','Tüm kesici uçları incele'):''))}
+tk(1,'Uçlu Matkaplar (U-Drill)',[['Delme Boyu',['2xD','3xD','4xD']]],['WCMX','SPMG']);
+tk(2,'Başlıklı Matkaplar',[['Gövdeler'],['Değiştirilebilir Başlıklar']],0);
+tk(5,'Baralama Sistemleri',[['Kaba Baralama'],['Hassas Baralama'],['Adaptörler']],['CCMT','TPMT']);
+// aktif: küçük çap delik tornalama (SBT)
+var H='sbt-kucuk-cap-delik-takimlari';
+m(6,'<div class="p-g1">'+card('Küçük Çap Delik Tornalama',H,sb('Delik Tornalama Takımları',0,lnk([['KSB-T','ksb-t-sogutmasiz-kucuk-cap-delik-tornalama-takimi'],['KSB-P','ksb-p-talas-kiricili-kucuk-cap-delik-tornalama-takimi'],['KSB-Q','ksb-q-sivri-uclu-kucuk-cap-delik-tornalama-takimi']]))+sb('Takım Tutucu',0,lnk([['KSB-H','ksb-h-sbt-takim-tutucu-kucuk-cap-delik-takimlari-icin']])),0,'Kayar otomat')+'</div>'+ft(H,'Tüm küçük çap delik takımlarını incele'));
+var css='#kmx .kx-body[data-c="dt"] .kx-main{padding:22px 26px 16px!important}#kmx .kx-body[data-c="dt"]{min-height:430px}#kmx .kx-body[data-c="dt"] .kx-ft{padding-top:12px!important}#kmx .kx-body[data-c="dt"] .kx-ft a{font-weight:600!important}#kmx .kx-body[data-c="dt"] .p-mt{margin-bottom:10px}#kmx .kx-body[data-c="dt"] .p-mt>span.sn u{margin-left:auto}';
+var s2=D.createElement('style');s2.id='kmx-dt2';s2.textContent=css;D.head.appendChild(s2)}
 var DL=200;
 var wn=D.getElementById('wide-nav');
 if(wn){
@@ -275,6 +303,7 @@ wn.appendChild(w);
 try{kuV2(w)}catch(e){}
 try{ttV2(w)}catch(e){}
 try{pfV2(w)}catch(e){}
+try{dtV2(w)}catch(e){}
 var tmr,dim=w.querySelector('.kx-dim'),pn=w.querySelector('.kx-panel'),bar=w.querySelector('.kx-bar');
 function fit(){var t=bar.querySelectorAll('.kx-top'),wr=w.getBoundingClientRect(),a=t[0].getBoundingClientRect(),b=t[t.length-1].getBoundingClientRect(),L=a.left-wr.left,W=b.right-a.left,min=Math.min(1120,innerWidth-32);if(W<min){L-=(min-W)/2;W=min}L=Math.max(16-wr.left,Math.min(L,innerWidth-16-wr.left-W));pn.style.left=L+'px';pn.style.width=W+'px'}
 function sel(b,i){b.querySelectorAll('.kx-ri,.kx-main').forEach(function(e){e.classList.toggle('on',e.dataset.i==i)})}
