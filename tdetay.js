@@ -114,7 +114,7 @@
     });
     if (!rows.length) return;
     var ilkH = hasD ? 'd' : tipKisa(ilkTip || '');
-    function ilkDeger(r) { var v = r.vv[0] || ''; if (ilkH === 'd') { var n = String(v).replace(/\s*mm$/i, '').trim(); return /^[Øø]/.test(n) ? n : (/^\d/.test(n) ? 'Ø' + n : n); } return v.replace(/\s*mm$/i, '').replace(/^ER\s+/, 'ER '); }
+    function ilkDeger(r) { var v = r.vv[0] || ''; if (ilkH === 'd' || /Çapı$/.test(ilkH)) { var n = String(v).replace(/\s*mm$/i, '').trim(); return /^[Øø]/.test(n) ? n : (/^\d/.test(n) ? 'Ø' + n : n); } return v.replace(/\s*mm$/i, '').replace(/^ER\s+/, 'ER '); }
     var useD = rows.some(function (r) { return r.d; });
     if (useD) { kol = [ilkH]; Dh.slice(1).forEach(function (h) { if (h !== 'd' && h !== ilkH) kol.push(h); }); if (kol.indexOf('L') < 0 && rows[0].vv.length > 1 && N.t !== 'bmt') kol.splice(1, 0, 'L'); }
     var SK = {}, Sh = []; if (stk) [].forEach.call(stk.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) Sh = v.map(hdAd); else SK[v[0]] = v; });
@@ -144,6 +144,7 @@
     var pre0 = String(gruplar[0] || '').replace(/[\d.,\s]+$/, '');
     var aralik = nums.length ? pre0 + fmt(mn) + (mx > mn ? ' – ' + pre0 + fmt(mx) : '') : '';
     var SUF = { d: /Göbek/i.test(ilkTip) ? 'mm göbek' : 'mm sıkma', Pens: 'pens', Vida: 'vida' };
+    if (/Çapı$/.test(ilkH)) SUF[ilkH] = 'mm ' + ilkH.replace(/\s*Çapı$/, '').toLocaleLowerCase('tr-TR');
     var bagAlt = aralik ? aralik + ' ' + (SUF[ilkH] || '') : '';
     if (ilkH === 'Uç' || N.kat) { var uq = []; rows.forEach(function (r) { var u = String(r.v[0] || '').trim(); if (u && u !== '–' && uq.indexOf(u) < 0) uq.push(u); }); bagAlt = N.t === 'kat' && uq.length && ilkH === 'Uç' ? 'Uç: ' + uq.slice(0, 2).join(' / ') + (uq.length > 2 ? ' …' : '') : ''; }
     var r2 = nums.length ? (pre0 || (ilkH === 'd' ? 'Ø' : '')) + fmt(mn) + (mx > mn ? '–' + fmt(mx) : '') : '';
@@ -195,7 +196,7 @@
       var bsz = []; BL.forEach(function (x) { if (x.ad === N.ad && x.c !== N.c && !bsz.some(function (y) { return y[0] === x.c; }) && (!ic0 && !dis0 || (ic0 ? /-ic-sikma/.test(x.u) : /-dis-sikma/.test(x.u)) || !/-(ic|dis)-sikma/.test(x.u))) bsz.push([x.c, x.u]); }); bsz.sort(function (a, b) { return sayi(a[0]) - sayi(b[0]); });
       var btp = []; BL.forEach(function (x) { var lb = x.ad.replace(/\s*(Canlı Takım|Kater|Tutucu)$/i, '').replace(/^Statik\s+/i, ''); if (x.c === N.c && x.ad !== N.ad && x.statik === N.statik && !btp.some(function (y) { return y[0] === lb; })) btp.push([lb, x.u]); });
       var sat0 = []; if (ikz) sat0.push(['Sıkma tipi:', [[ic0 ? 'Dış sıkma' : 'İç sıkma', ikz.u]]]); if (bsz.length) sat0.push(['Farklı BMT ölçüsü:', bsz]); if (btp.length) sat0.push([N.statik ? 'Diğer statik takımlar:' : 'Diğer canlı takımlar:', btp.slice(0, 6)]); }
-    if (N.t === 'av') { var AL = L3.filter(function (x) { return x.t === 'av' && x.id !== m.productId; }); var sa1 = [];
+    if (N.t === 'av') { bc = []; bt = []; tw = null; el = null; var AL = L3.filter(function (x) { return x.t === 'av' && x.id !== m.productId; }); var sa1 = [];
       var ikz1 = AL.filter(function (x) { return x.c === N.c && N.yon && x.yon && x.yon !== N.yon && x.ad.replace(/(Sağ|Sol)/, '') === N.ad.replace(/(Sağ|Sol)/, ''); })[0] || AL.filter(function (x) { return N.bas && x.bas && N.yon && x.yon && x.yon !== N.yon && x.ad.replace(/^[A-Z]{4,5}(-F)?/, '').replace(/(Sağ|Sol)/g, '') === N.ad.replace(/^[A-Z]{4,5}(-F)?/, '').replace(/(Sağ|Sol)/g, '') && (x.ad.match(/^[A-Z]{3}/) || [''])[0] === (N.ad.match(/^[A-Z]{3}/) || [''])[0]; })[0];
       if (ikz1) sa1.push([ikz1.yon === 'Sağ' ? 'Sağ el için:' : 'Sol el için:', [[ikz1.yon, ikz1.u]]]);
       if (!N.bas) { var cc1 = AL.filter(function (x) { return !x.bas && x.c !== N.c && x.ad === N.ad; })[0]; if (cc1) sa1.push(['Farklı bağlantı için:', [[cc1.c, cc1.u]]]);
