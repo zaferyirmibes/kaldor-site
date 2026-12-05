@@ -1,4 +1,4 @@
-/* KALDOR tutucu detay v5.5 (d1 sıkma sütunu tekil; iki çizimli Weldon resmi) v5.3 (teknik resimler kendi SVG çizimimiz: tabloda olmayan ölçü grupları gizlenir; teknik resim: alan çizim oranında, tabloda olmayan harfler silinir; panel başlık şeridi altında, kutu başlığı yok; 03.12.2026: uç standardı — fiyat kutusu € + ≈ TL + KDV, 'den başlayan fiyatlar, tek satır lejant, ek yalnız tutucu sayfalarında; bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi; fiyat yalnız € — uç standardı) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+/* KALDOR tutucu detay v5.6 (BMT canlı/statik takım desteği) v5.5 (d1 sıkma sütunu tekil; iki çizimli Weldon resmi) v5.3 (teknik resimler kendi SVG çizimimiz: tabloda olmayan ölçü grupları gizlenir; teknik resim: alan çizim oranında, tabloda olmayan harfler silinir; panel başlık şeridi altında, kutu başlığı yok; 03.12.2026: uç standardı — fiyat kutusu € + ≈ TL + KDV, 'den başlayan fiyatlar, tek satır lejant, ek yalnız tutucu sayfalarında; bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi; fiyat yalnız € — uç standardı) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
    Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -12,6 +12,7 @@
     var c = (nm.match(/^(BBT40|BBT50|BT30|BT40|BT50|SK40|SK50|HSK63|HSK100|HSK-T63|HSK-T100|Capto C6|Capto C8)(?=\s)/) || [])[1] || '';
     var s = /\bPRO\s*$/.test(nm) ? 'PRO' : (/\bCORE\s*$/.test(nm) ? 'CORE' : '');
     var ad = nm.replace(c, '').replace(/\b(PRO|CORE)\s*$/, '').trim();
+    var bmm = nm.match(/\b(BMT\d\d)\b/); if (bmm) { var st0 = /Statik/i.test(nm); return { c: bmm[1], s: '', t: 'bmt', tAd: st0 ? 'Statik takım' : 'Canlı takım', tKucuk: st0 ? 'statik takım' : 'canlı takım', ad: nm.replace(bmm[1], '').replace(/\s+/g, ' ').trim(), bmt: true, statik: st0 }; }
     if (/Kater Adaptörü/i.test(nm)) return { c: c, s: s, t: 'adp', tAd: 'Kater adaptörü', tKucuk: ad.replace(/^[A-ZÇÜ]/, function (x) { return x.toLocaleLowerCase('tr-TR'); }).toLocaleLowerCase('tr-TR'), ad: ad, kat: true };
     if (/Kater/i.test(nm)) {
       var kod = (ad.match(/^([A-Z]{4,6})\b/) || [])[1] || '';
@@ -81,6 +82,16 @@
       [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) { Dh = v.map(hdAd); return; } if (v[0]) { Dr[nk(v[0])] = v; Dk.push(nk(v[0])); } });
       Dh.forEach(function (h, j) { if (j && Dh.indexOf('d') < 0 && /^d1\b/i.test(h) && /sıkma|göbek/i.test(h)) { Dh[j] = 'd'; AD.d = 'd1'; } }); /* v5.5: "d1 sıkma çapı" sütunu = d (tekrar eden d sütunu olmasın) */
     }
+    /* v5.6: BMT — genel tablo "Taret bağlantısı", ölçüler "kod | C 60 · D 96,5 …" (paketli), ortak ölçüler ayrı satır */
+    var PK = [], SAB = {};
+    if (N.t === 'bmt') {
+      gen = null; olc = null; Dh = []; Dr = {}; Dk = [];
+      [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) { var r0 = t.querySelector('tr'); if (!r0 || r0.children.length < 2) return; var h0 = r0.children[0].textContent.trim(), c1 = r0.children[1].textContent.trim();
+        if (/^Taret bağlantısı/i.test(h0)) { gen = t; return; }
+        if (r0.children.length === 2 && /^(Ø?[A-Z]\d?)\s+\d/.test(c1) && /^BMT/i.test(h0)) [].forEach.call(t.querySelectorAll('tr'), function (tr) { var c = tr.children; if (c.length < 2) return; var k0 = c[0].textContent.trim(), tx = c[1].textContent, o = {}, ord = []; tx.replace(/(Ø?[A-Z]\d?)\s+(\d+(?:,\d+)?)/g, function (_, a, b) { if (!(a in o)) { o[a] = b; ord.push(a); } }); var kg = (tx.match(/(\d+(?:,\d+)?)\s*kg/) || [])[1]; if (kg) { o.kg = kg; ord.push('kg'); } if (/^Ortak/i.test(k0)) SAB = o; else PK.push({ k: k0, o: o, ord: ord }); }); });
+      if (PK.length) { var LT = []; PK.forEach(function (p) { p.ord.forEach(function (l) { if (LT.indexOf(l) < 0) LT.push(l); }); }); if (LT.indexOf('kg') >= 0) { LT.splice(LT.indexOf('kg'), 1); LT.push('kg'); } Dh = ['Kod'].concat(LT);
+        PK.forEach(function (p) { var ps = p.k.split('-'), pn = (p.k.match(/ER\s?(\d+)/i) || [])[1] || '', hy = ps.length >= 4 && /^\d+$/.test(ps[2]) ? ps[2] : ''; var key = nk((pn ? 'ER ' + pn : '') + hy); var row = [p.k].concat(LT.map(function (l) { return p.o[l] || '–'; })); if (!Dr[key]) { Dr[key] = row; Dk.push(key); } }); }
+    }
     function ad(k) { return AD[k] || k; }
     /* varyasyonlar */
     var VD = {}; (m.productVariantData || []).forEach(function (v) { (VD[v.urunID] = VD[v.urunID] || []).push(v); });
@@ -94,6 +105,7 @@
       var vv = vs.map(function (x) { return String(x.tanim).trim(); });
       var key = nk(vv.join('')), d = Dr[key], pre = false;
       if (!d) { var best = ''; Dk.forEach(function (k) { if (k && key.indexOf(k) === 0 && k.length > best.length) best = k; }); if (best) { d = Dr[best]; pre = true; } }
+      if (!d && N.t === 'bmt' && Dk.length === 1) d = Dr[Dk[0]];
       if (!d && hasD && vv.length === 1) { var jd = Dh.indexOf('d'), dv = sayi(vv[0]), cd = Dk.filter(function (k) { return dv > 0 && sayi(Dr[k][jd]) === dv; }); if (cd.length === 1) d = Dr[cd[0]]; } /* v5.4: tek varyasyon (d) + ölçü satırı "Ø3 · 120 mm" ise d sütunundan eşle */
       var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
       return { id: p.id, kod: p.stokKodu, vv: vv, vt: vs.map(function (x) { return x.ekSecenekTipiTanim; }), d: d, pre: pre, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : '', fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
@@ -102,7 +114,7 @@
     var ilkH = hasD ? 'd' : tipKisa(ilkTip || '');
     function ilkDeger(r) { var v = r.vv[0] || ''; if (ilkH === 'd') { var n = String(v).replace(/\s*mm$/i, '').trim(); return /^[Øø]/.test(n) ? n : (/^\d/.test(n) ? 'Ø' + n : n); } return v.replace(/\s*mm$/i, '').replace(/^ER\s+/, 'ER '); }
     var useD = rows.some(function (r) { return r.d; });
-    if (useD) { kol = [ilkH]; Dh.slice(1).forEach(function (h) { if (h !== 'd' && h !== ilkH) kol.push(h); }); if (kol.indexOf('L') < 0 && rows[0].vv.length > 1) kol.splice(1, 0, 'L'); }
+    if (useD) { kol = [ilkH]; Dh.slice(1).forEach(function (h) { if (h !== 'd' && h !== ilkH) kol.push(h); }); if (kol.indexOf('L') < 0 && rows[0].vv.length > 1 && N.t !== 'bmt') kol.splice(1, 0, 'L'); }
     var SK = {}, Sh = []; if (stk) [].forEach.call(stk.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) Sh = v.map(hdAd); else SK[v[0]] = v; });
     var useS = !useD && Sh.length >= 4 && rows.some(function (r) { return SK[r.kod]; });
     if (useS) kol = Sh.slice(1);
@@ -123,7 +135,7 @@
     var gruplar = []; rows.forEach(function (r) { if (r.grp && gruplar.indexOf(r.grp) < 0) gruplar.push(r.grp); });
     /* metinler */
     var genR = {}; if (gen) [].forEach.call(gen.querySelectorAll('tr'), function (tr) { var c2 = tr.children; if (c2.length >= 2) genR[c2[0].textContent.trim()] = c2[1].textContent.trim(); });
-    var bag = genR['Bağlantı'] || genR['Konik bağlantı'] || BAGM[N.c] || N.c;
+    var bag = genR['Taret bağlantısı'] || genR['Bağlantı'] || genR['Konik bağlantı'] || BAGM[N.c] || N.c;
     var nums = gruplar.map(sayi).filter(function (x) { return x > 0; });
     var mn = nums.length ? Math.min.apply(0, nums) : 0, mx = nums.length ? Math.max.apply(0, nums) : 0;
     function fmt(x) { return String(x).replace('.', ','); }
@@ -155,6 +167,7 @@
       rows.forEach(function (r) { var u = iu >= 0 ? r.v[iu] : ''; if (iu >= 0) r.grp = u; r.v = [kisa].concat(iu >= 0 ? [u] : []).concat(r.v.filter(function (x, j) { return j !== iu; })).concat(ekv); });
       kol = yk;
     }
+    if (N.t === 'bmt') { var dv0 = String(genR['Maks. devir'] || '').split('·')[0].trim(), tk0 = String(genR['Çıkış torku'] || '').trim(); var tip0 = N.ad.replace(/^(Takisawa|Tsugami|Mazak)\s+/i, ''); ac = N.c + ' taretli CNC torna tezgâhları için ' + tip0.charAt(0).toLocaleLowerCase('tr-TR') + tip0.slice(1) + '.' + ((dv0 || tk0) ? ' ' + [dv0 ? 'Maks. ' + dv0 : '', tk0 ? tk0 + ' tork' : ''].filter(Boolean).join(' · ') + '.' : ''); var mk0 = (N.ad.match(/^(Takisawa|Tsugami|Mazak)\b/i) || [])[1]; if (mk0) ac = mk0 + ' ' + ac; }
     if (N.t === 'adp') ac = 'Kare saplı torna katerlerini bağlamak için ' + N.tKucuk + '.';
     /* başka seçenekler */
     var L2 = P.map(function (p) { var n = coz(p[2]); return { id: p[0], u: '/' + p[1], c: n.c, s: n.s, t: n.t, tAd: n.tAd }; });
@@ -170,7 +183,13 @@
       var sk = (N.s || 'CORE'); tw = L3.filter(function (x) { return x.c === N.c && x.t === N.t && x.kod === N.kod && govde(x) === govde(N) && (x.s || 'CORE') !== sk; })[0] || null;
       if (tw && !tw.s) tw = { s: 'CORE', u: tw.u };
     }
-    var satir = []; if (bc.length) satir.push(['Farklı bağlantı için:', bc]); if (el) satir.push([el.yon === 'Sağ' ? 'Sağ el için:' : 'Sol el için:', [[el.kod, el.u]]]); if (bt.length) satir.push([N.kat ? 'Diğer katerler:' : 'Farklı tutucu tipi:', bt]);
+    if (N.t === 'bmt') { bc = []; bt = []; tw = null; el = null;
+      var ic0 = /-ic-sikma/.test(location.pathname), dis0 = /-dis-sikma/.test(location.pathname); var BL = L3.filter(function (x) { return x.t === 'bmt' && x.id !== m.productId; });
+      var ikz = BL.filter(function (x) { return x.c === N.c && x.ad === N.ad && (ic0 ? /-dis-sikma/.test(x.u) : dis0 ? /-ic-sikma/.test(x.u) : false); })[0];
+      var bsz = []; BL.forEach(function (x) { if (x.ad === N.ad && x.c !== N.c && !bsz.some(function (y) { return y[0] === x.c; }) && (!ic0 && !dis0 || (ic0 ? /-ic-sikma/.test(x.u) : /-dis-sikma/.test(x.u)) || !/-(ic|dis)-sikma/.test(x.u))) bsz.push([x.c, x.u]); }); bsz.sort(function (a, b) { return sayi(a[0]) - sayi(b[0]); });
+      var btp = []; BL.forEach(function (x) { if (x.c === N.c && x.ad !== N.ad && x.statik === N.statik && !btp.some(function (y) { return y[0] === x.ad; })) btp.push([x.ad, x.u]); });
+      var sat0 = []; if (ikz) sat0.push(['Sıkma tipi:', [[ic0 ? 'Dış sıkma' : 'İç sıkma', ikz.u]]]); if (bsz.length) sat0.push(['Farklı BMT ölçüsü:', bsz]); if (btp.length) sat0.push([N.statik ? 'Diğer statik takımlar:' : 'Diğer canlı takımlar:', btp.slice(0, 6)]); }
+    var satir = []; if (N.t === 'bmt') satir = sat0; else if (bc.length) satir.push(['Farklı bağlantı için:', bc]); if (el) satir.push([el.yon === 'Sağ' ? 'Sağ el için:' : 'Sol el için:', [[el.kod, el.u]]]); if (bt.length) satir.push([N.kat ? 'Diğer katerler:' : 'Farklı tutucu tipi:', bt]);
     if (tw) satir.push(tw.s === 'PRO' ? ['Daha yüksek performans:', [['Aynı ürünün PRO serisi', tw.u]]] : ['Daha ekonomik:', [['Aynı ürünün CORE serisi', tw.u]]]);
     /* resimler */
     var resimler = (m.productImages || []).map(function (i) { var s = ''; for (var k in i) if (typeof i[k] === 'string' && /\.(jpg|png|webp)$/i.test(i[k])) { s = i[k]; break; } return s.split('/').pop(); }).filter(Boolean);
@@ -179,6 +198,7 @@
     var yazi = {}; String(me[5] || '').split(';').forEach(function (s) { var a2 = s.split(':'); if (a2.length < 2) return; var b2 = a2[1].split(',').map(Number); yazi[a2[0]] = { x: b2[0], y: b2[1], v: b2[2] === 1, w: b2[3] || 14, h: b2[4] || 20 }; });
     var LJ = { L: 'Tutucu boyu', d: N.t === 'mal' ? 'Göbek çapı' : 'Sıkma çapı', D: (N.t === 'er' || N.t === 'mini') ? 'Gövde çapı' : 'Burun çapı', D1: (N.t === 'er' || N.t === 'mini') ? 'Somun çapı' : 'Gövde çapı', D2: 'Gövde çapı', G: 'Boy ayar vidası dişi', M: N.t === 'mal' ? 'Malafa vidası' : 'Boy ayar vidası dişi', Sıkma: 'Pens sıkma aralığı', f1: 'Fonksiyonel genişlik', l1: 'Fonksiyonel boy', Dm: 'Bağlantı çapı', Dmin: N.grp === 'ic' ? 'Min. delik çapı' : 'Min. işleme çapı', l3: 'Bara boyu' };
     if (N.kat) LJ.D1 = 'Gövde çapı';
+    if (N.t === 'bmt') { LJ = { C: 'Merkez yüksekliği', kg: 'Ağırlık' }; if (N.statik) { LJ.G = 'Tutucu yüksekliği'; LJ.H = LJ.H1 = LJ.H2 = 'Bara merkez yüksekliği'; } }
     if (N.t === 'wel') { LJ.D = 'Gövde çapı'; LJ.d2 = 'Gövde çapı'; LJ.d3 = 'Flanş tarafı gövde çapı'; }
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [ad(k), LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
@@ -192,7 +212,7 @@
     root.style.setProperty('--kc', kol.map(function (k, j) { if (N.t === 'kat') return !j ? 'minmax(70px,1fr)' : k === 'Uyumlu uç' ? 'minmax(84px,1.1fr)' : k.length <= 3 ? 'minmax(36px,.6fr)' : k.length <= 5 ? 'minmax(44px,.7fr)' : 'minmax(64px,.9fr)'; return j ? (k.length <= 2 ? 'minmax(50px,.8fr)' : k.length <= 5 ? 'minmax(64px,1fr)' : 'minmax(92px,1.2fr)') : 'minmax(72px,1fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
     var kh = KH; if (me[4] && EXT.length >= 5) kh = Math.max(30, Math.min(105, Math.round((EXT[3] - EXT[1] + 28) / (EXT[2] - EXT[0] + 28) * 100))); /* alan yüksekliği çizim oranına göre */
     var MK = []; String(me[6] || '').split(';').forEach(function (s) { var b3 = s.split(',').map(Number); if (b3.length >= 4) MK.push({ x: b3[0], y: b3[1], w: b3[2], h: b3[3], dx: b3[4] || 0, dy: b3[5] || 0 }); }); /* elle silinecek harfler */
-    var etiket = 'KALDOR' + (N.s ? ' ' + N.s : ''), baslik = N.c + ' ' + N.ad;
+    var etiket = 'KALDOR' + (N.s ? ' ' + N.s : ''), baslik = N.t === 'bmt' ? String(m.productName) : N.c + ' ' + N.ad;
     var bagY = (function (b) { var m = String(b || '').match(/^(.*?)\s*\((.+)\)\s*$/); var pre = m ? m[1] : String(b || ''), inn = m ? m[2] : ''; pre = pre.replace(N.c, '').replace(/^[A-Z]+-?[A-Z]?\d+\b/, '').trim(); return [inn, pre].filter(Boolean).join(' · '); })(bag);
 
     function hero() {
