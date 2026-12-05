@@ -225,7 +225,7 @@
       [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) { if (t === KT) return; var tr0 = t.querySelector('tr'); if (!tr0 || tr0.children.length < 3 || !(/^Seri$/i.test(tr0.children[0].textContent.trim()) || N.ak)) return;
         var sh = [].map.call(tr0.children, function (x) { return x.textContent.trim(); }), SR = {}; [].forEach.call(t.querySelectorAll('tr'), function (tr, i) { if (!i) return; var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); SR[nk(v[0])] = v; });
         var SL = []; [].forEach.call(t.querySelectorAll('tr'), function (tr, i) { if (i) SL.push([].map.call(tr.children, function (x) { return x.textContent.trim(); })); });
-        var es = function (a, b) { a = nk(a); b = nk(b); return a && b && (a === b || (b.length >= 2 && a.indexOf(b) === 0 && !/\d/.test(a.charAt(b.length)))); };
+        var es = function (a, b) { var ta = String(a).trim().split(/[\s(]+/), tb = String(b).trim().split(/[\s(]+/); if (/\(/.test(a) && /\(/.test(b) && /^[A-Za-zÇĞİÖŞÜçğıöşü]+$/.test(ta[0]) && ta[0].toLowerCase() === tb[0].toLowerCase()) return true; a = nk(a); b = nk(b); var pf = function (x, y) { return y.length >= 2 && x.indexOf(y) === 0 && !/\d/.test(x.charAt(y.length)); }; return a && b && (a === b || pf(a, b) || pf(b, a)); };
         var bul = function (r) { var best = null, bs = 0, tek = true; SL.forEach(function (s) { var sc = 0; if (r.some(function (c, j) { return j !== kIx && es(c, s[0]); })) sc += 2; if (s.length > 2 && r.some(function (c, j) { return j !== kIx && es(c, s[1]); })) sc += 1; if (sc > bs) { bs = sc; best = s; tek = true; } else if (sc && sc === bs) tek = false; }); return bs >= 2 && tek ? best : null; };
         var es0 = KR.map(bul); if (!es0.some(Boolean)) return;
         var var0 = KH0.map(function (h) { return nk(h.replace(/\s*\(.*\)\s*$/, '')); });
@@ -267,8 +267,8 @@
       var q1 = KL.filter(function (x) { return kal(me0) && kal(x.nm) && kal(x.nm) !== kal(me0) && x.nm.replace(/\s*–\s*[^–]+$/, '') === me0.replace(/\s*–\s*[^–]+$/, ''); })[0];
       if (q1) sat.push(['Kalite:', [[kal(q1.nm), q1.u]]]);
       if (N.ak) {
-        var tw1 = KL.filter(function (x) { return x.ak && x.nm !== me0 && x.nm.replace(/\bAA? Sınıfı\b/, '') === me0.replace(/\bAA? Sınıfı\b/, ''); })[0];
-        if (tw1) sat.push(['Hassasiyet:', [[(tw1.nm.match(/\bAA? Sınıfı\b/) || [''])[0].replace('Sınıfı', 'sınıfı'), tw1.u]]]);
+        var tw1 = KL.filter(function (x) { return x.ak && x.nm !== me0 && x.nm.replace(/\bAA? Sınıfı/, '') === me0.replace(/\bAA? Sınıfı/, ''); })[0];
+        if (tw1) sat.push(['Hassasiyet:', [[(tw1.nm.match(/\bAA? Sınıfı/) || [''])[0].replace('Sınıfı', 'sınıfı'), tw1.u]]]);
         var sz1 = KL.filter(function (x) { return x.ak && x.nm !== me0 && x.nm.replace(/Sızdırmaz /, '') === me0.replace(/Sızdırmaz /, ''); })[0];
         if (sz1) sat.push(['Pens tipi:', [[/Sızdırmaz/.test(sz1.nm) ? 'Sızdırmaz (iç soğutmalı)' : 'Standart', sz1.u]]]);
         var ak2 = []; KL.forEach(function (x) { if (x.ak && x !== tw1 && x !== sz1 && ak2.length < 8) ak2.push([x.nm.replace(/\s*\(.*\)\s*$/, ''), x.u]); }); if (ak2.length) sat.push(['Diğer aksesuarlar:', ak2]);
@@ -294,6 +294,7 @@
     var czAd = me[3]; var SVG = me[7] && window.KTD_SVG ? window.KTD_SVG + me[7] : ''; var CZ = SVG ? 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' : czAd ? IMG + czAd : (resimler.length >= 3 ? IMG + resimler[resimler.length - 1] : ''); if (SVG) czAd = czAd || 'svg'; /* teknik resim: kendi çizimimiz (SVG), yoksa tedarikçi resmi */
     var EXT = String(me[4] || '').split(',').map(Number); if (EXT.length < 5) EXT = [0, 0, 1200, 1200, 1200];
     var yazi = {}; String(me[5] || '').split(';').forEach(function (s) { var a2 = s.split(':'); if (a2.length < 2) return; var b2 = a2[1].split(',').map(Number); yazi[a2[0]] = { x: b2[0], y: b2[1], v: b2[2] === 1, w: b2[3] || 14, h: b2[4] || 20 }; });
+    if (N.t === 'ko') Object.keys(yazi).forEach(function (k) { if (kol.indexOf(k.replace(/~\d+$/, '').split('#')[0]) < 0) delete yazi[k]; }); /* ko: tabloda olmayan harfler silinmez */
     var LJ = { L: 'Tutucu boyu', d: N.t === 'mal' ? 'Göbek çapı' : 'Sıkma çapı', D: (N.t === 'er' || N.t === 'mini') ? 'Gövde çapı' : 'Burun çapı', D1: (N.t === 'er' || N.t === 'mini') ? 'Somun çapı' : 'Gövde çapı', D2: 'Gövde çapı', G: 'Boy ayar vidası dişi', M: N.t === 'mal' ? 'Malafa vidası' : 'Boy ayar vidası dişi', Sıkma: 'Pens sıkma aralığı', f1: 'Fonksiyonel genişlik', l1: 'Fonksiyonel boy', Dm: 'Bağlantı çapı', Dmin: N.grp === 'ic' ? 'Min. delik çapı' : 'Min. işleme çapı', l3: 'Bara boyu' };
     if (N.kat) LJ.D1 = 'Gövde çapı';
     if (N.t === 'av') { LJ = { kg: 'Ağırlık' }; var ph = ''; [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani p'), function (p) { var t = p.textContent.replace(/\s+/g, ' ').trim(); if (/^Ölçü harfleri/i.test(t)) ph = t.replace(/^Ölçü harfleri[^:]*:\s*/i, '').split(/\.\s/)[0]; }); ph.split(/\s+·\s+/).forEach(function (x) { var mm = x.match(/^(Ø?[A-Z][A-Za-z]?\d?(?:min|max)?)\s+(.+)$/); if (mm) LJ[mm[1]] = mm[2].replace(/\s*\(.*\)\s*$/, '').trim(); }); }
