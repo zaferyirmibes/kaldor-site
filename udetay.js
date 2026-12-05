@@ -148,7 +148,10 @@
       var bz = (N.f.match(/(\d\d)/) || [])[1] || '', ei = DK ? (/^SE/.test(N.f) ? 'E' : 'I') : (N.f.match(/^\d\d([EI])/) || [])[1] || '';
       if (DK) { var UU = KL1.filter(function (u) { return /Diş Ucu/i.test(u[0]) && u[0].indexOf(bz + ei + 'R') === 0; }).map(function (u) { return [kisaAd(u), '/' + u[1]]; }); if (UU.length) satir.push(['Uyumlu diş uçları:', UU]); }
       else { var KK = KL1.filter(function (u) { return /Diş Kater/i.test(u[0]) && bz && u[0].indexOf((ei === 'E' ? 'SER ' : 'SNR ') + bz) === 0; }).map(function (u) { return [kisaAd(u), '/' + u[1]]; }); if (KK.length) satir.push(['Uygun kater:', KK]);
-        var DL0 = KL1.filter(function (u) { return u[2] !== m.productId && /Diş Ucu/i.test(u[0]) && (/TX$/.test(u[0]) === /TX$/.test(me[2])); }).map(function (u) { return [kisaAd(u), '/' + u[1]]; }); if (DL0.length) satir.push(['Diğer diş uçları:', DL0]); } }
+        var prf = function (nm) { return String(nm).replace(/^\d\d[EI][RL]\s*/, '').replace(/\s*(Dış|İç)\s+Diş Ucu.*$/i, '').replace(/^A(\d\d)\b/, '$1°').trim(); }, kod = function (nm) { return (String(nm).match(/^(\d\d[EI][RL])\b/) || [])[1] || ''; };
+        var tx0 = /TX$/.test(me[2]), myP = prf(me[2]), myK = kod(me[2]), DU = KL1.filter(function (u) { return u[2] !== m.productId && /Diş Ucu/i.test(u[0]) && /TX$/.test(u[0]) === tx0 && kod(u[0]); });
+        var AP = DU.filter(function (u) { return prf(u[0]) === myP; }).map(function (u) { return [kod(u[0]) + (/İç/.test(u[0]) ? ' iç' : ' dış'), '/' + u[1]]; }); if (AP.length) satir.push(['Aynı profil:', AP]);
+        var DP = DU.filter(function (u) { return kod(u[0]) === myK && prf(u[0]) !== myP; }).map(function (u) { return [prf(u[0]), '/' + u[1]]; }); if (DP.length) satir.push(['Diğer profiller:', DP]); } }
     if (KNL) { satir = []; var KL0 = (window.KUD_L || []).filter(function (u) { return u[2] !== m.productId && /Kanal Ucu/i.test(u[0]); }).map(function (u) { return [u[0].replace(/\s*Kanal Ucu\s*/i, ' ').replace(/\s+/g, ' ').trim(), '/' + u[1]]; }); if (KL0.length) satir.push(['Diğer kanal uçları:', KL0]); }
     /* resimler */
     var resimler = (m.productImages || []).map(function (i) { var s = ''; for (var k in i) if (typeof i[k] === 'string' && /\.(jpg|png|webp)$/i.test(i[k])) { s = i[k]; break; } return s.split('/').pop(); }).filter(Boolean);
