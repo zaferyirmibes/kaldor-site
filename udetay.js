@@ -90,6 +90,7 @@
       var kd = p.urunAdediKademeDeger > 0 ? p.urunAdediKademeDeger : 1, mn = p.urunAdediMinimumDeger > 0 ? p.urunAdediMinimumDeger : kd;
       return { id: p.id, kod: p.stokKodu, isl: isl, olcu: olcu, d: d, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : '', fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, kd: kd, mn: mn, kdv: p.kdvOrani > 0 ? p.kdvOrani : 20, kutu: 1, sepette: false, teklif: false };
     });
+    if (!rows.length && DIS && m.mainVariantId && Object.keys(Dr).length) rows = [{ id: m.mainVariantId, kod: '', isl: '', olcu: '', d: Dr[Object.keys(Dr)[0]], gun: '', fiyat: 0, tlf: 0, kd: 1, mn: 1, kdv: 20, kutu: 1, sepette: false, teklif: false }];
     if (!rows.length) return;
     var KUT = rows[0].kd > 1 ? rows[0].kd : 1;
     /* kolonlar */
@@ -105,11 +106,11 @@
       /* tabloda satırı olmayan ölçüler: IC / s / r ISO koddan (ör. 15 04 08 → IC 12,7 · s 4,76 · r 0,8) */
       var pc = String(r.olcu).split(/\s+/); if (pc.length === 3) { if (V.IC === '–' && ICK[N.f.charAt(0)] && ICK[N.f.charAt(0)][pc[0]]) V.IC = ICK[N.f.charAt(0)][pc[0]]; if (V.s === '–' && SK[pc[1]]) V.s = SK[pc[1]]; if (V.r === '–' && /^\d\d$/.test(pc[2]) && +pc[2] > 0) V.r = String(+pc[2] / 10).replace('.', ','); }
       var ek = (EK.v || {})[String(r.olcu).replace(/\s.*$/, '')]; (EK.h || []).forEach(function (k, j) { var jd = Dh.indexOf(k); V[k] = ek && ek[j] ? ek[j] : (r.d && jd >= 0 && r.d[jd] ? r.d[jd] : '–'); });
-      if (DIS) { Dh.forEach(function (k, j) { if (V[k] == null || V[k] === '–') V[k] = r.d && r.d[j] ? r.d[j] : '–'; }); if (V.P === '–' || V.P == null) V.P = (String(r.olcu).match(/([\d,]+)\s*mm/) || [])[1] || '–'; var ps = PAS[nk(V.P)] || {}; V.h = ps.h || '–'; V.n = ps.n || '–'; }
+      if (DIS) { Dh.forEach(function (k, j) { if (V[k] == null || V[k] === '–') V[k] = r.d && r.d[j] ? r.d[j] : '–'; }); if (V.P === '–' || V.P == null) V.P = (String(r.olcu).match(/([\d,]+)\s*mm/) || [])[1] || '–'; var ps = PAS[nk(V.P)] || {}; if (Dh.indexOf('h') < 0) V.h = ps.h || '–'; if (Dh.indexOf('n') < 0) V.n = ps.n || '–'; }
       if (KNL) Dh.forEach(function (k, j) { if (k !== 'İşlem' && k !== 'Ölçü' && (V[k] == null || V[k] === '–')) V[k] = r.d && r.d[j] ? r.d[j] : '–'; });
       r.V = V; r.v = kol.map(function (k) { return V[k]; }); r.grp = r.isl;
     });
-    if (DIS) { kol = kol.filter(function (k) { return rows.some(function (r) { return r.V[k] != null && r.V[k] !== '–'; }); }); rows.forEach(function (r) { r.v = kol.map(function (k) { return r.V[k]; }); }); }
+    if (DIS) { kol = kol.filter(function (k) { return rows.some(function (r) { return r.V[k] != null && r.V[k] !== '–'; }) && !((k === 'Boru ölçüsü' || k === 'Adım aralığı') && rows.every(function (r) { return String(r.V['Ölçü'] || '').indexOf(r.V[k]) >= 0; })); }); rows.forEach(function (r) { r.v = kol.map(function (k) { return r.V[k]; }); }); }
     /* yuvarlak uç (RCMT/RCMX): köşe radyüsü kolonu yok */
     if (N.f.charAt(0) === 'R') { kol = kol.filter(function (k) { return k !== 'r'; }); rows.forEach(function (r) { r.v = kol.map(function (k) { return r.V[k]; }); }); }
     var IO = []; if (olc) { var io2 = Dh.indexOf('İşlem'); [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { if (!i || io2 < 0) return; var t2 = tr.children[io2] ? tr.children[io2].textContent.trim() : ''; if (t2 && IO.indexOf(t2) < 0) IO.push(t2); }); }
