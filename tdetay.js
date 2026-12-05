@@ -325,7 +325,7 @@
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [ad(k), LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
     var S = { f: (N.t === 'ko' && N.ht && gruplar.length > 1) ? gruplar[0] : 'all', rows: rows };
-    var FL = [['all', 'Tümü']].concat(gruplar.length <= 14 ? gruplar.map(function (g) { return [g, (N.flab && N.flab[g]) || g]; }) : []);
+    var FL = [['all', 'Tümü']].concat(gruplar.length <= 14 ? gruplar.map(function (g) { return [g, g]; }) : []);
     function ok(r) { return S.f === 'all' || r.grp === S.f; }
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
