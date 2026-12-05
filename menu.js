@@ -122,11 +122,11 @@ var css='#kmx,#kmx *,#kmd,#kmd *{box-sizing:border-box}#kmx{flex:1 0 100%;width:
 var st=D.createElement('style');st.id='kmx-css';st.textContent=css;D.head.appendChild(st);
 var sp=[].slice.call(D.querySelectorAll('#masthead a')).filter(function(a){return /Sipariş Takip/.test(a.textContent)})[0];
 if(sp){var kk=D.createElement('a');kk.id='khk';kk.href='/kampanyali-urunler';kk.innerHTML='<b>%</b>Kampanyalar';var ho=sp.closest('li')||sp,pa=ho.parentNode,wa=[].slice.call(pa.children).filter(function(c){return /WhatsApp/.test(c.textContent)})[0]||ho;pa.insertBefore(kk,wa)}
-/* KU MENU v2.1 (05.12.2026) */function kuV2(w){var b=w.querySelector('.kx-body[data-c="ku"]');if(!b)return;
+/* KU MENU v2.2 (05.12.2026) */function kuV2(w){var b=w.querySelector('.kx-body[data-c="ku"]');if(!b)return;
 function a(l){return l[1]?'<a href="/'+l[1]+'">'+l[0]+'</a>':'<span class="kx-s">'+l[0]+'</span>'}
 function card(t,h,l,sn,cls){return '<div class="kx-card'+(sn?' sn':'')+(cls?' '+cls:'')+'"><h5><span>'+(h?'<a href="/'+h+'">'+t+'</a>':t)+'</span>'+(sn?'<u>Yakında</u>':'')+'</h5><div class="p-ls">'+l.map(a).join('')+'</div></div>'}
 var C={P:['#1F6FD1','Çelik',1],M:['#E0A800','Paslanmaz',2],K:['#D9342B','Döküm',3],N:['#2E9E4F','Alüminyum',4],S:['#E07B1A','Süper Alaşım',5],H:['#67707B','Sert Çelik',0]};
-function mat(base,on,filt){return '<div class="p-lab">Malzemeye göre seçim</div><div class="p-mt">'+['P','M','K','N','S','H'].map(function(k){var c=C[k],ok=on.indexOf(k)>=0;return (ok?'<a href="/'+base+(filt&&c[2]?'?filtre=td-3|'+c[2]:'')+'">':'<span class="sn">')+'<q style="background:'+c[0]+'">'+k+'</q><b>'+c[1]+'</b>'+(ok?'</a>':'</span>')}).join('')+'</div>'}
+function mat(base,on,filt,show){return '<div class="p-lab">Malzemeye göre seçim</div><div class="p-mt">'+(show||['P','M','K','N','S','H']).map(function(k){var c=C[k],ok=on.indexOf(k)>=0;return (ok?'<a href="/'+base+(filt&&c[2]?'?filtre=td-3|'+c[2]:'')+'">':'<span class="sn">')+'<q style="background:'+c[0]+'">'+k+'</q><b>'+c[1]+'</b>'+(ok?'</a>':'<u>Yakında</u></span>')}).join('')+'</div>'}
 function hz(l){return '<div class="p-lab">En Çok Tercih Edilenler</div><div class="p-hz">'+l.map(function(h){return '<a href="/'+h[1]+'">'+h[0]+'</a>'}).join('')+'</div>'}
 function ft(h,t){return '<div class="kx-ft"><a href="/'+h+'">'+t+' →</a></div>'}
 // Torna
@@ -150,6 +150,10 @@ b.querySelector('.kx-main[data-i="3"]').innerHTML='<div class="p-g2">'+card('Dı
  mat('dis-uclari',['P','M','K','S'],0)+
  hz([['16ER Metrik','16er-metrik-dis-dis-ucu-celik-paslanmaz'],['16IR Metrik','16ir-metrik-ic-dis-ucu-celik-paslanmaz'],['11IR Metrik','11ir-metrik-ic-dis-ucu-celik-paslanmaz'],['16ER 60° Kısmi Profil','dis-dis-ucu-60-kismi-profil-celik-paslanmaz']])+
  ft('dis-uclari','Tüm diş uçlarını incele');
+function yk(i,c1,l1,c2,l2,show){var d=i>3?'d2':'';b.querySelector('.kx-main[data-i="'+i+'"]').innerHTML='<div class="p-g2">'+card(c1,0,l1.map(function(x){return [x,0]}),1,d)+card(c2,0,l2.map(function(x){return [x,0]}),1,d)+'</div>'+mat('',[],0,show)+'<div class="p-lab">En Çok Tercih Edilenler</div><div class="p-yk2">Bu grup yakında sitede. Talep ve ön bilgi için <a href="https://wa.me/905013335887" target="_blank" rel="noopener">WhatsApp\'tan yazın →</a></div>'+ft('kesici-uclar','Tüm kesici uçları incele')}
+yk(1,'Omuz ve Tarama Uçları',['APMT','APKT','SEMT','SEKT','ONMU'],'Yüksek İlerleme ve Kopya',['LNMU','WNMU','RPMT','RDMT'],0);
+yk(4,'U-Drill Uçları',['WCMX','SPMG'],'Matkap Başlıkları ve Baralama',['Matkap başlıkları','CCMT / TPMT'],['P','M','K','N','S']);
+yk(5,'Süper Sert Uçlar',['CBN','PCD'],'Seramik ve Karbür',['Seramik','Kaplamasız Karbür'],['K','N','S','H']);
 var css='#kmx .kx-body[data-c="ku"] .kx-main{padding:22px 26px 16px!important}'+
 '#kmx .p-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}'+
 '#kmx .p-g2 .kx-card{padding:12px 16px 10px}#kmx .p-g2 .kx-card h5{margin-bottom:6px}'+
@@ -163,7 +167,7 @@ var css='#kmx .kx-body[data-c="ku"] .kx-main{padding:22px 26px 16px!important}'+
 '#kmx .p-mt b{font:500 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#kmx .p-mt i{margin-left:auto;font-style:normal;color:#A3ABB6;font-size:16px}#kmx .p-mt>span.sn{opacity:.55}'+
 '#kmx .p-hz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#kmx .p-hz a{height:30px;display:inline-flex;align-items:center;padding:0 11px;border:1px solid #E3E7ED;border-radius:8px;font:500 13px Inter,sans-serif;color:#1B2533;text-decoration:none;background:#fff}#kmx .p-hz a:hover{border-color:#1B2533}'+
 '#kmx .kx-body[data-c="ku"] .kx-ft{padding-top:12px!important}#kmx .kx-body[data-c="ku"] .kx-ft a{font-weight:600!important}'+
-'#kmx .kx-body[data-c="ku"] .kx-bn>b{font-size:15px!important}#kmx .kx-body[data-c="ku"] .kx-bn .kx-btn{margin-top:14px!important;font-size:13.5px!important}#kmx .kx-body[data-c="ku"] .kx-bn p{margin-bottom:6px!important}#kmx .kx-body[data-c="ku"]{min-height:416px}#kmx u,#kmd u{color:#AEB5C0!important;border-color:#E8EBF0!important;background:transparent!important}';
+'#kmx .kx-body[data-c="ku"] .kx-bn>b{font-size:15px!important}#kmx .kx-body[data-c="ku"] .kx-bn .kx-btn{margin-top:14px!important;font-size:13.5px!important}#kmx .kx-body[data-c="ku"] .kx-bn p{margin-bottom:6px!important}#kmx .kx-body[data-c="ku"]{min-height:416px}#kmx .p-mt>span.sn u{margin-left:auto}#kmx .p-yk2{font:400 13.5px Inter,sans-serif;color:#8A94A3;margin-bottom:12px;line-height:30px}#kmx .p-yk2 a{color:#1F5FC4;text-decoration:none;font-weight:500}#kmx .p-yk2 a:hover{text-decoration:underline}#kmx u,#kmd u{color:#AEB5C0!important;border-color:#E8EBF0!important;background:transparent!important}';
 var s2=D.createElement('style');s2.id='kmx-ku2';s2.textContent=css;D.head.appendChild(s2)}
 var DL=200;
 var wn=D.getElementById('wide-nav');
