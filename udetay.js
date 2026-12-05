@@ -108,7 +108,10 @@
     rows.sort(function (a, b) { return (ISL.indexOf(a.isl) - ISL.indexOf(b.isl)) || String(a.olcu).localeCompare(String(b.olcu), 'tr', { numeric: true }); });
     /* metinler */
     var kal = String(genR['Kalite'] || ''); var kalKod = (kal.match(/^([A-Z0-9]+)/) || [])[1] || '';
-    var kalKisa = kal.split(';')[0].replace(/\s*\([^)]*\)/g, '').replace(/\s+[–-]\s+/, ' ').trim();
+    /* ölçüye göre farklı kalite: "16 06: KC25 – ...\n20 06: KC30 – ..." */
+    var kalCok = kal.split(/\n/).map(function (x) { return x.trim(); }).filter(function (x) { return /^\d\d\s?[0-9T]\d?\s*:/.test(x); });
+    if (kalCok.length > 1) kalKod = kalCok.map(function (x) { return (x.replace(/^[^:]*:\s*/, '').match(/^([A-Z0-9]+)/) || [])[1] || ''; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join(' / ');
+    var kalKisa = kalCok.length > 1 ? kalCok.map(function (x) { return x.split(';')[0].replace(/\s*\([^)]*\)/g, '').replace(/\s+[–-]\s+/, ' ').trim(); }).join('; ') : kal.split(';')[0].replace(/\s*\([^)]*\)/g, '').replace(/\s+[–-]\s+/, ' ').trim();
     var form = String(genR['Form'] || ''); var formAc = form.replace(/^[A-Z]{4}\s*[–-]\s*/, '').trim();
     var KOSE = { C: '80°', D: '55°', W: '80°', T: '60°', S: '90°', V: '35°', K: '55°' }, BOS = { N: '0°', A: '3°', B: '5°', C: '7°', P: '11°', D: '15°', E: '20°' };
     var ka = (formAc.match(/^(\d+(?:[,.]\d+)?°)/) || [])[1] || KOSE[N.f.charAt(0)] || '', ba = BOS[N.f.charAt(1)] || '';
@@ -116,7 +119,7 @@
     var islAd = ISL.map(function (x) { return x.toLocaleLowerCase('tr-TR'); });
     var islMetin = islAd.length > 1 ? islAd.slice(0, -1).join(', ') + ' ve ' + islAd[islAd.length - 1] : (islAd[0] || '');
     var ac = (formAc ? formAc.charAt(0).toLocaleUpperCase('tr-TR') + formAc.slice(1) + ' ' : '') + N.f + ' ' + N.tip.toLocaleLowerCase('tr-TR') + '.' + (kalKisa ? ' ' + kalKisa + (islMetin ? '; ' + islMetin + ' tornalama için.' : '.') : '');
-    if (ac.length > 165) ac = ac.replace(/;[^;]*$/, '.');
+    if (ac.length > 165 && kalCok.length < 2) ac = ac.replace(/;[^;]*$/, '.');
     var tkKod = ISL.map(function (x) { return TK[nk(x)] || ''; }).filter(Boolean);
     var bagAlt = tkKod.length ? tkKod.join(' / ') + ' talaş kırıcı' : '';
     var malz = genR['Malzeme'] || (N.mat + (N.iso ? ' (ISO ' + N.iso + ')' : ''));
@@ -124,7 +127,7 @@
     var L2 = (window.KUD_L || []).map(function (u) { var n = coz(u[0]); n.id = u[2]; n.u = '/' + u[1]; n.ad = u[0]; return n; }).filter(function (x) { return x.torna && x.id !== m.productId; });
     var MS = ['Çelik', 'Paslanmaz', 'Döküm', 'Süper Alaşım', 'Sertleştirilmiş Çelik'];
     var bm = MS.map(function (mt) { if (mt === N.mat) return null; var f = L2.filter(function (x) { return x.f === N.f && x.mat === mt && !x.agir; })[0]; return f ? [mt === 'Sertleştirilmiş Çelik' ? 'Sertleştirilmiş' : mt, f.u] : null; }).filter(Boolean);
-    var bf = FSIRA.map(function (fm) { if (fm === N.f) return null; var f = L2.filter(function (x) { return x.f === fm && x.mat === N.mat && !x.agir; })[0]; return f ? [fm, f.u] : null; }).filter(Boolean).slice(0, 7);
+    var bf = (N.f.charAt(0) === 'R' ? FSIRA.filter(function (x) { return x.charAt(0) === 'R'; }).concat(FSIRA.filter(function (x) { return x.charAt(0) !== 'R'; })) : FSIRA).map(function (fm) { if (fm === N.f) return null; var f = L2.filter(function (x) { return x.f === fm && x.mat === N.mat && !x.agir; })[0]; return f ? [fm, f.u] : null; }).filter(Boolean).slice(0, 7);
     var ag = L2.filter(function (x) { return x.agir && x.mat === N.mat && x.f.charAt(0) === N.f.charAt(0) && !N.agir; })[0];
     var ISOL = [['P', 'Çelik'], ['M', 'Paslanmaz'], ['K', 'Döküm'], ['S', 'Süper Alaşım'], ['H', 'Sertleştirilmiş Çelik']].map(function (z) { var cur = z[1] === N.mat; var f = cur ? null : L2.filter(function (x) { return x.f === N.f && x.mat === z[1] && !x.agir; })[0]; return { iso: z[0], ad: z[1] === 'Sertleştirilmiş Çelik' ? 'Sertleştirilmiş' : z[1], cur: cur, u: f ? f.u : '' }; });
     ISOL = ISOL.filter(function (z) { return !z.cur; }); var isoVar = ISOL.some(function (z) { return z.u; });
