@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><rect width="1200" height="1200" fill="#fff"/>
+<defs><pattern id="h" patternUnits="userSpaceOnUse" width="13" height="13" patternTransform="rotate(45)"><path d="M0,0 V13" stroke="#1f2329" stroke-width="1.15"/></pattern>
+<marker id="a" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="12" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.6 L12,4 L0,7.4 z" fill="#1f2329"/></marker></defs>
+<path d="M870.55,459.25 L918,448.4 L1103.4,582.3 L1107.4,588 L1107.4,594.2 L856,594.2 L836,590 L826,583.7 L827.45,502.35 Z" fill="#fff" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M860.5,594.2 L1107.4,594.2 L1107.4,694.2 L860.5,694.2 Z" fill="#fff" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M862,612.6 H1106" fill="none" stroke="#1f2329" stroke-width="1.3"/>
+<path d="M898.4,694.2 L1069.5,694.2 L1066.8,802 L1061.5,807.4 L909,807.4 L903.7,802 Z" fill="#fff" stroke="#1f2329" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M899,702 H1069 M904,802 H1066.5" fill="none" stroke="#1f2329" stroke-width="1.2"/>
+<path d="M961.6,694.2 V700.5 H1006.3 V694.2" fill="none" stroke="#1f2329" stroke-width="1.2"/>
+<path d="M878.6,639 H939.2 A11.8,11.8 0 0 1 939.2,662.6 H878.6 A11.8,11.8 0 0 1 878.6,639 Z" fill="#fff" stroke="#1f2329" stroke-width="1.6"/>
+<path d="M1031.3,639 H1089.2 A11.8,11.8 0 0 1 1089.2,662.6 H1031.3 A11.8,11.8 0 0 1 1031.3,639 Z" fill="#fff" stroke="#1f2329" stroke-width="1.6"/>
+<path d="M807.6,439.4 L870.55,459.25 L890.39,522.19 L827.45,502.35 Z" fill="#fff" stroke="#1f2329" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="848.996" cy="480.796" r="9" fill="#fff" stroke="#1f2329" stroke-width="1.5"/>
+<path d="M839,480.8 L839.03,479.92 L839.15,479.06 L839.34,478.21 L839.6,477.38 L839.93,476.57 L840.34,475.8 L840.8,475.06 L841.34,474.37 L841.92,473.72 L842.57,473.14 L843.26,472.6 L844,472.14 L844.77,471.73 L845.58,471.4 L846.41,471.14 L847.26,470.95 L848.12,470.83 L849,470.8 L849.87,470.83 L850.73,470.95 L851.58,471.14 L852.42,471.4 L853.22,471.73 L854,472.14 L910,501.74 L911.61,502.77 L913.14,503.94 L914.55,505.24 L915.85,506.65 L917.02,508.18 L918.05,509.8 L918.93,511.5 L919.67,513.27 L920.25,515.1 L920.66,516.98 L920.91,518.88 L921,520.8 L920.91,522.71 L920.66,524.62 L920.25,526.49 L919.67,528.32 L918.93,530.09 L918.05,531.8 L917.02,533.41 L915.85,534.94 L914.55,536.35 L913.14,537.65 L911.61,538.82 L910,539.85 L908.29,540.73 L906.52,541.47 L904.69,542.05 L902.82,542.46 L900.91,542.71 L899,542.8 L897.08,542.71 L895.18,542.46 L893.3,542.05 L891.47,541.47 L889.7,540.73 L888,539.85 L886.38,538.82 L884.85,537.65 L883.44,536.35 L882.14,534.94 L841.34,487.22 L840.8,486.53 L840.34,485.8 L839.93,485.02 L839.6,484.22 L839.34,483.38 L839.15,482.53 L839.03,481.67 Z" fill="#fff" stroke="#1f2329" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="848.996" cy="480.796" r="4.5" fill="none" stroke="#1f2329" stroke-width="1.3"/>
+<circle cx="898.996" cy="520.796" r="14" fill="#fff" stroke="#1f2329" stroke-width="1.6"/><circle cx="898.996" cy="520.796" r="6.5" fill="none" stroke="#1f2329" stroke-width="1.3"/>
+<path d="M864.158,577.095 L969.158,529.095 A10,10 0 0 0 960.842,510.905 L855.842,558.905 A10,10 0 0 0 864.158,577.095 Z" fill="#fff" stroke="#1f2329" stroke-width="1.7"/>
+<path d="M984,330 V830" fill="none" stroke="#1f2329" stroke-width="1.1" stroke-dasharray="20 5 3 5"/>
+<g data-dim="f1" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M807.6,436.4 V349.4 "/><path d="M808.6,359.4 H983" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="l1" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M690,439.4 H804.6 M690,694.2 H804.6"/><path d="M700,440.4 V693.2" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g data-dim="l1" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M690,694.2 H858"/></g>
+<g data-dim="Dm" fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M860.5,697 V872 M1107.4,697 V872"/><path d="M861.5,862.6 H1106.4" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M732.6,439.4 H804.6"/></g>
+<g fill="none" stroke="#1f2329" stroke-width="1.1"><path d="M757.6,439.4 A50,50 0 0 0 822.635,487.086" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<text x="777.6" y="509.4" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1f2329" text-anchor="end">107,5°</text>
+</svg>
