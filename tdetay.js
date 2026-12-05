@@ -414,3 +414,49 @@
   }
   var n = 0, t = setInterval(function () { var k = document.getElementById('kpd'); if (k && k.getAttribute('data-ktd') && k.querySelector('.lw .sp')) { clearInterval(t); bagla(k); } else if (++n > 60) clearInterval(t); }, 250);
 })();
+;
+/* v4.4 yapışkan fiyat şeridi: fiyat kutusu ekrandan çıkınca altta seçili ürün + fiyat + sepete ekle (takım ve uç sayfaları) */
+(function () {
+  var CSS = '#kpd-bar{position:fixed;bottom:0;z-index:900;background:#fff;border:1px solid #E3E7EE;border-bottom:0;border-radius:12px 12px 0 0;box-shadow:0 -6px 24px rgba(14,26,43,.12);padding:10px 16px;display:none;align-items:center;gap:14px;font-family:Inter,system-ui,sans-serif;box-sizing:border-box}' +
+    '#kpd-bar.on{display:flex}#kpd-bar .bi{flex:1 1 auto;min-width:0}#kpd-bar .bl{font-size:11px;font-weight:600;letter-spacing:.05em;color:#7A8594;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '#kpd-bar .bp{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}#kpd-bar .bp b{font-size:20px;font-weight:700;color:#14284B}#kpd-bar .bp span{font-size:13.5px;font-weight:600;color:#14284B}#kpd-bar .bp i{font-style:normal;font-weight:500;font-size:12px;color:#7A8594}' +
+    '#kpd-bar button{flex:0 0 auto;border:0;border-radius:8px;font:600 13.5px Inter,system-ui,sans-serif;padding:10px 14px;cursor:pointer}#kpd-bar .bs{background:#14284B;color:#fff}#kpd-bar .bo{background:#EEF2F8;color:#14284B}' +
+    '@media(max-width:700px){#kpd-bar{padding:8px 76px 8px 12px;gap:8px;border-radius:0}#kpd-bar .bp b{font-size:17px}#kpd-bar .bp span{font-size:12px}#kpd-bar .bo{display:none}#kpd-bar button{padding:9px 11px;font-size:13px}}';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function kutu(k) { return k.querySelector('.sp .pzw') || k.querySelector('#kpd-sel .pz'); }
+  function satir(k) { return k.querySelector('.rw[data-r].sec') || k.querySelector('.rw[data-r]'); }
+  function sepetBtn(w) { return w ? [].filter.call(w.querySelectorAll('button'), function (b) { return /sepete/i.test(b.textContent); })[0] : null; }
+  function kur(k) {
+    if (document.getElementById('kpd-bar')) return;
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
+    var son = '';
+    function doldur() {
+      var bx = kutu(k); if (!bx) return '';
+      var pl = bx.querySelector('.pl'), pm = bx.querySelector('.pm b'), pt = bx.querySelector('.pt'), pb = bx.querySelector('.pb');
+      var tl = pt ? pt.textContent.replace(/\+\s*KDV/i, '').trim() : '';
+      var h = '<div class="bi">' + (pl ? '<div class="bl">' + esc(pl.textContent.trim()) + '</div>' : '') + '<div class="bp">' + (pm ? '<b>' + esc(pm.textContent.trim()) + '</b>' + (tl ? '<span>' + esc(tl) + ' <i>+ KDV</i></span>' : '') : '<b>' + esc(pb ? pb.textContent.trim() : '') + '</b>') + '</div></div>' +
+        '<button type="button" class="bo" data-b="git">Ölçü tablosu</button>' + (pm && sepetBtn(satir(k)) ? '<button type="button" class="bs" data-b="sep">Sepete ekle</button>' : '');
+      if (h !== son) { bar.innerHTML = h; son = h; }
+    }
+    function bak() {
+      var bx = kutu(k), lw = k.querySelector('.lw'); if (!bx || !lw) { bar.classList.remove('on'); return; }
+      var B = bx.getBoundingClientRect(), L = lw.getBoundingClientRect(), H = window.innerHeight;
+      var gorunur = B.height > 0 && B.top > -B.height * 0.4 && B.top < H - 60;
+      var on = !gorunur && L.top < H - 120;
+      if (on) { doldur(); var K = k.getBoundingClientRect(); if (window.innerWidth > 700) { bar.style.left = Math.round(K.left) + 'px'; bar.style.width = Math.round(K.width) + 'px'; } else { bar.style.left = '0px'; bar.style.width = '100%'; } }
+      bar.classList.toggle('on', on);
+    }
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var w = satir(k);
+      if (b.dataset.b === 'git') { var t = (w || k.querySelector('.lw')).getBoundingClientRect().top + window.scrollY - 140; window.scrollTo({ top: Math.max(0, t), behavior: 'smooth' }); }
+      else if (b.dataset.b === 'sep') { var s = sepetBtn(w); if (s) s.click(); }
+    });
+    var rq = 0; function plan() { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; bak(); }); }
+    window.addEventListener('scroll', plan, { passive: true }); window.addEventListener('resize', plan);
+    new MutationObserver(function () { if (bar.classList.contains('on')) doldur(); }).observe(k, { childList: true, subtree: true, characterData: true });
+    bak();
+  }
+  var n = 0, t = setInterval(function () { var k = document.getElementById('kpd'); if (k && k.querySelector('.lw') && kutu(k)) { clearInterval(t); kur(k); } else if (++n > 80) clearInterval(t); }, 300);
+})();
