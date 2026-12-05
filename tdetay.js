@@ -95,7 +95,7 @@
     function ad(k) { return AD[k] || k; }
     /* varyasyonlar */
     var VD = {}; (m.productVariantData || []).forEach(function (v) { (VD[v.urunID] = VD[v.urunID] || []).push(v); });
-    function tipKisa(t) { return /Sıkma Çapı|Göbek Çapı/i.test(t) ? 'd' : /Boy/i.test(t) ? 'L' : /Pens/i.test(t) ? 'Pens' : /Vida/i.test(t) ? 'Vida' : /Uç/i.test(t) ? 'Uç' : t; }
+    function tipKisa(t) { if (N.t === 'bmt') { if (/Merkez Yüksekliği/i.test(t)) return N.statik ? 'H' : 'C'; if (/Tutucu Boyu/i.test(t)) return 'G'; } return /Sıkma Çapı|Göbek Çapı/i.test(t) ? 'd' : /Boy/i.test(t) ? 'L' : /Pens/i.test(t) ? 'Pens' : /Vida/i.test(t) ? 'Vida' : /Uç/i.test(t) ? 'Uç' : t; }
     var ilkTip = '';
     var hasD = Dh.indexOf('d') > 0;
     var kol = [];
@@ -187,7 +187,7 @@
       var ic0 = /-ic-sikma/.test(location.pathname), dis0 = /-dis-sikma/.test(location.pathname); var BL = L3.filter(function (x) { return x.t === 'bmt' && x.id !== m.productId; });
       var ikz = BL.filter(function (x) { return x.c === N.c && x.ad === N.ad && (ic0 ? /-dis-sikma/.test(x.u) : dis0 ? /-ic-sikma/.test(x.u) : false); })[0];
       var bsz = []; BL.forEach(function (x) { if (x.ad === N.ad && x.c !== N.c && !bsz.some(function (y) { return y[0] === x.c; }) && (!ic0 && !dis0 || (ic0 ? /-ic-sikma/.test(x.u) : /-dis-sikma/.test(x.u)) || !/-(ic|dis)-sikma/.test(x.u))) bsz.push([x.c, x.u]); }); bsz.sort(function (a, b) { return sayi(a[0]) - sayi(b[0]); });
-      var btp = []; BL.forEach(function (x) { if (x.c === N.c && x.ad !== N.ad && x.statik === N.statik && !btp.some(function (y) { return y[0] === x.ad; })) btp.push([x.ad, x.u]); });
+      var btp = []; BL.forEach(function (x) { var lb = x.ad.replace(/\s*(Canlı Takım|Kater|Tutucu)$/i, '').replace(/^Statik\s+/i, ''); if (x.c === N.c && x.ad !== N.ad && x.statik === N.statik && !btp.some(function (y) { return y[0] === lb; })) btp.push([lb, x.u]); });
       var sat0 = []; if (ikz) sat0.push(['Sıkma tipi:', [[ic0 ? 'Dış sıkma' : 'İç sıkma', ikz.u]]]); if (bsz.length) sat0.push(['Farklı BMT ölçüsü:', bsz]); if (btp.length) sat0.push([N.statik ? 'Diğer statik takımlar:' : 'Diğer canlı takımlar:', btp.slice(0, 6)]); }
     var satir = []; if (N.t === 'bmt') satir = sat0; else if (bc.length) satir.push(['Farklı bağlantı için:', bc]); if (el) satir.push([el.yon === 'Sağ' ? 'Sağ el için:' : 'Sol el için:', [[el.kod, el.u]]]); if (bt.length) satir.push([N.kat ? 'Diğer katerler:' : 'Farklı tutucu tipi:', bt]);
     if (tw) satir.push(tw.s === 'PRO' ? ['Daha yüksek performans:', [['Aynı ürünün PRO serisi', tw.u]]] : ['Daha ekonomik:', [['Aynı ürünün CORE serisi', tw.u]]]);
@@ -198,7 +198,7 @@
     var yazi = {}; String(me[5] || '').split(';').forEach(function (s) { var a2 = s.split(':'); if (a2.length < 2) return; var b2 = a2[1].split(',').map(Number); yazi[a2[0]] = { x: b2[0], y: b2[1], v: b2[2] === 1, w: b2[3] || 14, h: b2[4] || 20 }; });
     var LJ = { L: 'Tutucu boyu', d: N.t === 'mal' ? 'Göbek çapı' : 'Sıkma çapı', D: (N.t === 'er' || N.t === 'mini') ? 'Gövde çapı' : 'Burun çapı', D1: (N.t === 'er' || N.t === 'mini') ? 'Somun çapı' : 'Gövde çapı', D2: 'Gövde çapı', G: 'Boy ayar vidası dişi', M: N.t === 'mal' ? 'Malafa vidası' : 'Boy ayar vidası dişi', Sıkma: 'Pens sıkma aralığı', f1: 'Fonksiyonel genişlik', l1: 'Fonksiyonel boy', Dm: 'Bağlantı çapı', Dmin: N.grp === 'ic' ? 'Min. delik çapı' : 'Min. işleme çapı', l3: 'Bara boyu' };
     if (N.kat) LJ.D1 = 'Gövde çapı';
-    if (N.t === 'bmt') { LJ = { C: 'Merkez yüksekliği', kg: 'Ağırlık' }; if (N.statik) { LJ.G = 'Tutucu yüksekliği'; LJ.H = LJ.H1 = LJ.H2 = 'Bara merkez yüksekliği'; } }
+    if (N.t === 'bmt') { LJ = { C: 'Merkez yüksekliği', kg: 'Ağırlık' }; if (N.statik) { LJ.G = 'Tutucu boyu'; LJ.H = LJ.H1 = LJ.H2 = 'Bara merkez yüksekliği'; } }
     if (N.t === 'wel') { LJ.D = 'Gövde çapı'; LJ.d2 = 'Gövde çapı'; LJ.d3 = 'Flanş tarafı gövde çapı'; }
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [ad(k), LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
