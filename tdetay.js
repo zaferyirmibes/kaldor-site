@@ -218,7 +218,7 @@
       var KH0 = [], KR = [];
       [].forEach.call(KT.querySelectorAll('tr'), function (tr, i) { var v = [].map.call(tr.children, function (x) { return x.textContent.trim(); }); if (!i) KH0 = v; else if (v.length === KH0.length) KR.push(v); });
       KOLJ = {}; AD = { Dmin: 'Ø min', Dmax: 'Ø maks.' };
-      var hk = function (h) { var u = h.replace(/\s*\((mm|mm\/dev|m\/dk)[^)]*\)\s*$/i, '').trim(); if (/^Min\. delik Ø$/i.test(u)) { KOLJ.Dmin = 'Min. delik çapı'; return 'Dmin'; } if (/^Dmax$/i.test(u)) { KOLJ.Dmax = 'Maks. kesme çapı'; return 'Dmax'; }
+      var hk = function (h) { var u = h.replace(/\s*\((mm|mm\/dev|m\/dk)[^)]*\)\s*$/i, '').trim(); if (/^Min\. delik Ø$/i.test(u)) { KOLJ.Dmin = 'Min. delik çapı'; return 'Dmin'; } if (/^Dmax$/i.test(u)) { KOLJ.Dmax = 'Maks. kesme çapı'; return 'Dmax'; } if (/×/.test(u)) return u;
         var mm = u.match(/^(.*?)\s*Ø?\s*\b([A-Z][A-Za-z]?\d?|d\d)$/); if (mm && mm[2] && !/^(Uç|Açı|Köşe)$/.test(mm[2])) { var k = mm[2]; var ds = mm[1].replace(/\s*Ø\s*$/, '').trim(); if (ds && !KOLJ[k]) KOLJ[k] = ds; return k; }
         if (/^R maks\.?$/i.test(u)) return 'R maks.'; return u; };
       var KK = KH0.map(hk), keep = [], sabit = [];
@@ -236,7 +236,9 @@
         kol.forEach(function (k, j) { var h0 = KH0[keep[j]]; if (k !== h0 && !KOLJ[k]) KOLJ[k] = h0.replace(/\s*\([^)]*\)\s*$/, ''); });
         if (sabit.length && gen) { var gc = gen.cloneNode(true), tb0 = gc.querySelector('tbody') || gc; sabit.forEach(function (s) { var tr = document.createElement('tr'); tr.innerHTML = '<td></td><td></td>'; tr.children[0].textContent = s[0]; tr.children[1].textContent = s[1]; tb0.appendChild(tr); }); gen = gc; }
       }
-      var sd = String(m.productShortDescription || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      var oy = document.querySelector('.productOnYazi') || document.querySelector('#divOnyazi'), sd = [];
+      if (oy) { var ps = oy.querySelectorAll('p'); sd = (ps.length ? [].map.call(ps, function (p) { return p.textContent; }) : oy.innerText.split(/\n+/)).map(function (x) { return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean); }
+      if (!sd.length) sd = String(m.productShortDescription || '').replace(/<[^>]+>/g, '\n').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
       bag = ''; bagAlt = sd.length > 1 ? sd[0] : ''; ac = sd.length > 1 ? sd.slice(1).join(' ') : (sd[0] || '');
       /* başka seçenekler */
       var KL = P.map(function (p) { var n = coz(p[2]); n.id = p[0]; n.u = '/' + p[1]; n.nm = p[2]; return n; }).filter(function (x) { return x.t === 'ko' && x.id !== m.productId; });
@@ -286,7 +288,7 @@
     function ok(r) { return S.f === 'all' || r.grp === S.f; }
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    var root = document.createElement('div'); root.id = 'kpd'; root.setAttribute('data-ktd', '1');
+    var root = document.createElement('div'); root.id = 'kpd'; root.setAttribute('data-ktd', '1'); if (N.t === 'ko') root.setAttribute('data-ko', '1');
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
     root.style.setProperty('--kc', kol.map(function (k, j) { if (N.t === 'kat') return !j ? 'minmax(70px,1fr)' : k === 'Uyumlu uç' ? 'minmax(84px,1.1fr)' : k.length <= 3 ? 'minmax(36px,.6fr)' : k.length <= 5 ? 'minmax(44px,.7fr)' : 'minmax(64px,.9fr)'; return j ? (k.length <= 2 ? 'minmax(50px,.8fr)' : k.length <= 5 ? 'minmax(64px,1fr)' : 'minmax(92px,1.2fr)') : 'minmax(72px,1fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
     var kh = KH; if (me[4] && EXT.length >= 5) kh = Math.max(30, Math.min(105, Math.round((EXT[3] - EXT[1] + 28) / (EXT[2] - EXT[0] + 28) * 100))); /* alan yüksekliği çizim oranına göre */
@@ -423,6 +425,7 @@
     if (h[1] === 'Uyumlu uç' && v1) pr.push(v1);
     if (iL > 0 && c[iL] && /\d/.test(c[iL].textContent)) pr.push('L ' + c[iL].textContent.trim());
     else if (h[1] && h[1].length <= 3 && /\d/.test(v1)) pr.push(h[1] + ' ' + v1);
+    var sk0 = w.querySelector('.sk'); if (k.getAttribute('data-ko') && sk0 && sk0.textContent.trim()) pr = [sk0.textContent.trim()];
     var ad = 'SEÇİLİ ÜRÜN · ' + pr.join(' / ');
     var fc = iF >= 0 ? c[iF] : null, eur = '', tl = '';
     if (fc) { var b = fc.querySelector('b'), sm = fc.querySelector('small'); eur = b ? b.textContent.trim() : ''; tl = sm ? sm.textContent.trim() : ''; }
