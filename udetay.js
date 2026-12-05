@@ -204,7 +204,7 @@
     function liste() {
       var h = '<div class="lw" id="kpd-liste"><div class="ls"><div class="sh"><div class="lh"><h2>Ölçü seç (mm)</h2><div class="fl">' +
         (FL.length > 2 ? FL.map(function (f) { return '<button type="button" data-f="' + esc(f[0]) + '" class="' + (S.f === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>'; }).join('') : '') + '</div></div>' +
-        '<div class="rw hd">' + kol.map(function (k) { var HD = { P: 'Adım P', h: 'Diş derinliği', n: 'Paso' }; return '<span>' + esc(HD[k] || k) + '</span>'; }).join('') + '<span>Teslim</span><span>' + (KUT > 1 ? 'Kutu fiyatı' : 'Fiyat') + '</span><span>Kutu · sepet</span></div></div><div class="tw"><div class="tb">';
+        '<div class="rw hd">' + kol.map(function (k) { var HD = DK ? {} : { P: 'Adım P', h: 'Diş derinliği', n: 'Paso' }; return '<span>' + esc(HD[k] || k) + '</span>'; }).join('') + '<span>Teslim</span><span>' + (KUT > 1 ? 'Kutu fiyatı' : 'Fiyat') + '</span><span>Kutu · sepet</span></div></div><div class="tw"><div class="tb">';
       var sonG = null;
       S.rows.forEach(function (r, i) {
         if (!ok(r)) return;
