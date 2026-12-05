@@ -99,9 +99,11 @@ var M=[
  {t:'Tezgâha Göre Bul',c:[C('Mazak',[['Integrex',Y]]),C('DMG MORI',[['NT / NTX',Y]]),C('Diğer',[['Multi-tasking sistemler',Y]])]}]},
 {id:'ko',t:'Kayar Otomat',h:'kayar-otomat',r:[
  {t:'Kesici Uçlar',h:'hassas-taslanmis-uclar',c:[C('Hassas taşlanmış uçlar',[['CCGT · DCGT · VCGT · TNGG','hassas-taslanmis-uclar']],'hassas-taslanmis-uclar')]},
- {t:'Torna Takımları',h:'iso-takim-tutucular',c:[C('ISO takım tutucular',[['Dış çap ve Y ekseni katerleri','iso-takim-tutucular']],'iso-takim-tutucular'),C('Hızlı değiştirme',[['Modüler hızlı değiştirme başlıkları','moduler-hizli-degistirme-takimlari']],'moduler-hizli-degistirme-takimlari')]},
- {t:'Kanal ve Kesme',h:'kayar-otomat',c:[C('Kanal ve kesme sistemleri',[['Altı ağızlı sistem','alti-agizli-kanal-ve-kesme-sistemi'],['Çift ağızlı sistem','cift-agizli-kanal-acma-ve-kesme-sistemi'],['Küçük parça sistemi','kucuk-parca-kanal-ve-kesme-sistemi']])]},
- {t:'Küçük Çap Delik',h:'sbt-kucuk-cap-delik-takimlari',c:[C('SBT sistemi',[['Küçük çap delik takımları','sbt-kucuk-cap-delik-takimlari']],'sbt-kucuk-cap-delik-takimlari')]}]},
+ {t:'Dış Çap Takımları',h:'iso-takim-tutucular',c:[C('Katerler',[['Dış çap katerleri','iso-takim-tutucular']],'iso-takim-tutucular'),C('Hızlı değiştirme',[['Hızlı değiştirme başlıkları','moduler-hizli-degistirme-takimlari']],'moduler-hizli-degistirme-takimlari')]},
+ {t:'İç Çap Takımları',h:'sbt-kucuk-cap-delik-takimlari',c:[C('SBT sistemi',[['İç kanal (KSB-G)','ksb-g-ic-kanal-acma-takimi-kucuk-cap']],'sbt-kucuk-cap-delik-takimlari')]},
+ {t:'Delik Takımları',h:'sbt-kucuk-cap-delik-takimlari',c:[C('SBT sistemi',[['KSB-T','ksb-t-sogutmasiz-kucuk-cap-delik-tornalama-takimi'],['KSB-P','ksb-p-talas-kiricili-kucuk-cap-delik-tornalama-takimi'],['KSB-Q','ksb-q-sivri-uclu-kucuk-cap-delik-tornalama-takimi']],'sbt-kucuk-cap-delik-takimlari')]},
+ {t:'Diş Açma Takımları',c:[C('Diş açma',[['İç diş (KSB-I)','ksb-i-ic-dis-tornalama-takimi-kucuk-cap-60'],['Dış diş uçları','ks6-tr-dis-acma-ucu-kayar-otomat']])]},
+ {t:'Kanal ve Kesme',h:'kayar-otomat',c:[C('Kanal ve kesme sistemleri',[['Altı ağızlı sistem','alti-agizli-kanal-ve-kesme-sistemi'],['Çift ağızlı sistem','cift-agizli-kanal-acma-ve-kesme-sistemi'],['Küçük parça sistemi','kucuk-parca-kanal-ve-kesme-sistemi'],['Alın kanal (KSB-F)','ksb-f-sag-alin-kanal-acma-takimi-kucuk-cap']])]}]},
 {id:'ak',t:'Aksesuarlar',r:[
  {t:'Soğutma',c:[C('Soğutma Ekipmanları',[['Soğutma nozülleri',Y],['Soğutma hortumları',Y],['Bağlantı parçaları',Y]])]},
  {t:'Atölye ve Bakım',c:[C('Bakım',[['Takım bakım ürünleri',Y],['Temizlik ürünleri',Y]]),C('Atölye',[['Tork anahtarları',Y],['Takım arabaları ve dolapları',Y]])]}]},
@@ -120,7 +122,7 @@ tt:['mazak-bmt68-90-radyal-canli-takim-d1d2d4','KALDOR Torna Takımları','Profe
 tut:['bt40-er-pens-tutucu-pro-d0-991','KALDOR Takım Tutucular','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 mt:['capto-c6-dclnr-95-sag-dis-cap-torna-ka-466ad1','KALDOR Mill-Turn Takımları','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 ak:['er-sizdirmaz-pens-aa-sinifi--a4a1-','ER pensler','Standart ve sızdırmaz ER pensler.','Pensleri incele','pens'],
-ko:['sdjcr-93-sag-dis-cap-torna-kateri-kaya-b-4f34','Kayar otomat','Swiss tipi tezgâhlar için kater, kanal-kesme ve küçük çap takımları.','Takımları incele','kayar-otomat'],
+ko:['sdjcr-93-sag-dis-cap-torna-kater-kayar-88c-9b','KALDOR Kayar Otomat','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 mk:['bt30-pens-er-tutucu-b-f848','KALDOR','CNC kesici takım ve tutucuda KALDOR kalitesi.','Markayı incele','kaldor']};
 function banner(t){var b=BN[t.id];if(!b)return '<div class="kx-bn sn"><b>'+t.t+' yakında</b><p>Ürün talebiniz ve ön bilgi için bize yazın.</p><a class="kx-btn" href="https://wa.me/905013335887" target="_blank" rel="noopener">WhatsApp ile sor</a></div>';return '<div class="kx-bn"><a class="kx-bi" href="/'+b[4]+'"><img loading="lazy" src="'+IMG+b[0]+'.jpg" alt=""></a><b>'+b[1]+'</b><p>'+b[2]+'</p><a class="kx-btn" href="/'+b[4]+'">'+b[3]+'</a></div>'}
 function soon(l){return l[1]===Y}
@@ -326,6 +328,20 @@ m(3,'<div class="p-g1">'+card('B-Ekseni Takımları',0,lnk([['Tornalama'],['Frez
 m(4,'<div class="p-g1">'+card('Tezgâha Göre Bul',0,lnk([['Mazak Integrex'],['DMG MORI NT / NTX'],['Diğer Multi-tasking']]),1)+'</div>'+YK);
 var css='#kmx .kx-body[data-c="mt"] .kx-main{padding:22px 26px 16px!important}#kmx .kx-body[data-c="mt"]{min-height:430px}#kmx .kx-body[data-c="mt"] .kx-ft{padding-top:12px!important}#kmx .kx-body[data-c="mt"] .kx-ft a{font-weight:600!important}#kmx .kx-body[data-c="mt"] .p-c4>.p-cd{margin-top:6px;line-height:1.9}#kmx .kx-body[data-c="mt"] .p-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}#kmx .kx-body[data-c="mt"] .kx-bn>b{font-size:15px!important}#kmx .kx-body[data-c="mt"] .kx-bn .kx-btn{margin-top:14px!important;font-size:13.5px!important}#kmx .kx-body[data-c="mt"] .kx-bn p{margin-bottom:6px!important}';
 var s2=D.createElement('style');s2.id='kmx-mt2';s2.textContent=css;D.head.appendChild(s2)}
+/* KO MENU v1 (05.12.2026) — Kayar Otomat */function koV2(w){var b=w.querySelector('.kx-body[data-c="ko"]');if(!b)return;
+function card(t,h,inner){return '<div class="kx-card p-c4"><h5><span>'+(h?'<a href="/'+h+'">'+t+'</a>':t)+'</span></h5>'+inner+'</div>'}
+function lnk(l){return '<div class="p-cd">'+l.map(function(x){return x[1]?'<a href="/'+x[1]+'">'+x[0]+'</a>':'<span>'+x[0]+'</span>'}).join('<i>·</i>')+'</div>'}
+function m(i,html){var e=b.querySelector('.kx-main[data-i="'+i+'"]');if(e)e.innerHTML=html}
+function ft(h,t){return '<div class="kx-ft p-ft2"><span></span><a href="/'+h+'">'+t+' →</a></div>'}
+var U='-hassas-taslanmis-torna-ucu-',S='sbt-kucuk-cap-delik-takimlari',KH=['KSB-H','ksb-h-sbt-takim-tutucu-kucuk-cap-delik-takimlari-icin'],KHI=['KSB-H İç Soğutmalı','ksb-h-ic-icten-sogutmali-sbt-takim-tutucu'],DA='-dis-acma-ucu-kayar-otomat';
+m(0,'<div class="p-g1">'+card('Hassas Taşlanmış Uçlar','hassas-taslanmis-uclar',lnk([['CCGT-PF','ccgt-pf'+U+'taslanmis-kenar'],['DCGT-CF','dcgt-cf'+U+'taslanmis-kenar'],['DXGU-TF','dxgu-tf'+U+'sag-taslanmis-kenar'],['TNGG-AF','tngg-af'+U+'taslanmis-kenar'],['VBGT-SF','vbgt-sf'+U+'taslanmis-kenar'],['VCGT-RF','vcgt-rf'+U+'sag-taslanmis-kenar'],['VCGT-SF','vcgt-sf'+U+'taslanmis-kenar'],['VPGT-RF','vpgt-rf'+U+'sag-taslanmis-kenar'],['VPGT-SF','vpgt-sf'+U+'taslanmis-kenar']]))+'</div>'+ft('hassas-taslanmis-uclar','Tüm hassas taşlanmış uçları incele'));
+m(1,'<div class="p-g2">'+card('Katerler','iso-takim-tutucular',lnk([['Dış Çap'],['Y Ekseni (Merkezli)'],['Güçlendirilmiş'],['Boşluklu Saplı'],['Karşı Mil']]))+card('Hızlı Değiştirme Sistemi','moduler-hizli-degistirme-takimlari',lnk([['Gövdeler'],['Kesme Başlıkları']]))+'</div>'+ft('iso-takim-tutucular','Tüm dış çap takımlarını incele'));
+m(2,'<div class="p-g2">'+card('İç Kanal',0,lnk([['KSB-G','ksb-g-ic-kanal-acma-takimi-kucuk-cap']]))+card('Takım Tutucu',0,lnk([KH,KHI]))+'</div>'+ft(S,'Tüm küçük çap takımlarını incele'));
+m(3,'<div class="p-g2">'+card('Delik Tornalama',0,lnk([['KSB-T','ksb-t-sogutmasiz-kucuk-cap-delik-tornalama-takimi'],['KSB-P','ksb-p-talas-kiricili-kucuk-cap-delik-tornalama-takimi'],['KSB-Q','ksb-q-sivri-uclu-kucuk-cap-delik-tornalama-takimi']]))+card('Takım Tutucu',0,lnk([KH,KHI]))+'</div>'+ft(S,'Tüm küçük çap takımlarını incele'));
+m(4,'<div class="p-g2">'+card('İç Diş',0,lnk([['KSB-I 60°','ksb-i-ic-dis-tornalama-takimi-kucuk-cap-60']]))+card('Dış Diş Uçları',0,lnk([['KS6-TR','ks6-tr'+DA],['KS62-TR','ks62-tr'+DA],['KP16-T','kp16-t'+DA],['KP26-T','kp26-t'+DA],['KM12-T','km12-t'+DA],['KM16-T','km16-t'+DA]]))+'</div>'+ft('kayar-otomat','Tüm kayar otomat takımlarını incele'));
+m(5,'<div class="p-g2">'+card('Altı Ağızlı Sistem','alti-agizli-kanal-ve-kesme-sistemi',lnk([['KS6'],['KS62']]))+card('Çift Ağızlı Sistem','cift-agizli-kanal-acma-ve-kesme-sistemi',lnk([['KSG']]))+card('Küçük Parça Sistemi','kucuk-parca-kanal-ve-kesme-sistemi',lnk([['KP16'],['KP26'],['KM12'],['KM16']]))+card('Alın Kanal (SBT)',0,lnk([['KSB-F Sağ','ksb-f-sag-alin-kanal-acma-takimi-kucuk-cap'],['KSB-F Sol','ksb-f-sol-alin-kanal-acma-takimi-kucuk-cap']]))+'</div>'+ft('kayar-otomat','Tüm kayar otomat takımlarını incele'));
+var css='#kmx .kx-body[data-c="ko"] .kx-main{padding:22px 26px 16px!important}#kmx .kx-body[data-c="ko"]{min-height:430px}#kmx .kx-body[data-c="ko"] .kx-ft{padding-top:12px!important}#kmx .kx-body[data-c="ko"] .kx-ft a{font-weight:600!important}#kmx .kx-body[data-c="ko"] .p-c4>.p-cd{margin-top:6px;line-height:1.9}#kmx .kx-body[data-c="ko"] .p-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}#kmx .kx-body[data-c="ko"] .kx-bn>b{font-size:15px!important}#kmx .kx-body[data-c="ko"] .kx-bn .kx-btn{margin-top:14px!important;font-size:13.5px!important}#kmx .kx-body[data-c="ko"] .kx-bn p{margin-bottom:6px!important}';
+var s2=D.createElement('style');s2.id='kmx-ko2';s2.textContent=css;D.head.appendChild(s2)}
 var DL=200;
 var wn=D.getElementById('wide-nav');
 if(wn){
@@ -343,6 +359,7 @@ try{pfV2(w)}catch(e){}
 try{dtV2(w)}catch(e){}
 try{tutV2(w)}catch(e){}
 try{mtV2(w)}catch(e){}
+try{koV2(w)}catch(e){}
 var tmr,dim=w.querySelector('.kx-dim'),pn=w.querySelector('.kx-panel'),bar=w.querySelector('.kx-bar');
 function fit(){var t=bar.querySelectorAll('.kx-top'),wr=w.getBoundingClientRect(),a=t[0].getBoundingClientRect(),b=t[t.length-1].getBoundingClientRect(),L=a.left-wr.left,W=b.right-a.left,min=Math.min(1120,innerWidth-32);if(W<min){L-=(min-W)/2;W=min}L=Math.max(16-wr.left,Math.min(L,innerWidth-16-wr.left-W));pn.style.left=L+'px';pn.style.width=W+'px'}
 function sel(b,i){b.querySelectorAll('.kx-ri,.kx-main').forEach(function(e){e.classList.toggle('on',e.dataset.i==i)})}
