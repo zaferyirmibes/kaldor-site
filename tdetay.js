@@ -324,7 +324,7 @@
     if (N.t === 'wel') { LJ.D = 'Gövde çapı'; LJ.d2 = 'Gövde çapı'; LJ.d3 = 'Flanş tarafı gövde çapı'; }
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [ad(k), LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
-    var S = { f: (N.t === 'ko' && N.ht && gruplar.length > 1) ? gruplar[0] : 'all', rows: rows };
+    var S = { f: 'all', rows: rows };
     var FL = [['all', 'Tümü']].concat(gruplar.length <= 14 ? gruplar.map(function (g) { return [g, g]; }) : []);
     function ok(r) { return S.f === 'all' || r.grp === S.f; }
 
@@ -352,8 +352,10 @@
       var h = '<div class="lw" id="kpd-liste"><div class="ls"><div class="sh"><div class="lh"><h2>Ölçü seç (mm)</h2><div class="fl">' +
         (FL.length > 2 ? FL.map(function (f) { return '<button type="button" data-f="' + esc(f[0]) + '" class="' + (S.f === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>'; }).join('') : '') + '</div></div>' +
         '<div class="rw hd">' + kol.map(function (k) { return '<span>' + esc(ad(k)) + '</span>'; }).join('') + '<span>Stok kodu</span><span>Teslim</span><span>Fiyat</span><span>Adet · sepet</span></div></div><div class="tw"><div class="tb">';
+      var sonG = null;
       S.rows.forEach(function (r, i) {
         if (!ok(r)) return;
+        if (N.ht && S.f === 'all' && r.grp && r.grp !== sonG) { sonG = r.grp; h += '<div class="grh">' + esc(r.grp) + '</div>'; }
         var q = '<div class="qt"><button type="button" data-q="-1" data-i="' + i + '" aria-label="Adedi azalt">−</button><span>' + r.adet + '</span><button type="button" data-q="1" data-i="' + i + '" aria-label="Adedi artır">+</button></div>';
         var act = r.fiyat > 0 ? (r.sepette ? '<span class="ok">Sepette ✓</span>' : '<button type="button" class="b1" data-add="' + i + '">Sepete ekle</button>')
           : '<button type="button" class="b2' + (r.teklif ? ' on' : '') + '" data-tk="' + i + '">' + (r.teklif ? 'Listede ✓' : 'Teklif iste') + '</button>';
@@ -456,7 +458,7 @@
     '#kpd .pzw .pl{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;color:#7A8594;margin:0 0 6px;line-height:1.35}#kpd .pzw .pm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}#kpd .pzw .pm b{font-size:26px;font-weight:700;color:#14284B;letter-spacing:-.01em}' +
     '#kpd .pzw .pt{font-size:16px;font-weight:700;color:#14284B;margin-top:2px}#kpd .pzw .pt i{font-style:normal;font-weight:500;font-size:13px;color:#7A8594}#kpd .pzw .pb{font-size:20px;font-weight:700;color:#14284B}' +
     '#kpd .rw[data-r]{cursor:pointer}#kpd .rw[data-r].sec,#kpd .rw[data-r].sec:nth-child(even){background:#E8F0FB;box-shadow:inset 3px 0 0 #1F4E8C}#kpd .lw .sp{position:sticky;align-self:flex-start}#kpd .lw{flex-wrap:wrap}' +
-    '#kpd.cmp2 .ac{gap:4px}#kpd.cmp2 .rw .b1{padding:0 9px;font-size:12px}#kpd.cmp2 .qt button{width:24px}#kpd.cmp2 .rw .tl{font-size:12px}#kpd.cmp3 .rw{gap:5px;font-size:12px;padding-left:10px;padding-right:10px}#kpd.cmp3 .rw.hd{font-size:11.5px}#kpd .tb small.tr{display:none}#kpd .sp .lg1{font-size:12px;color:#7A8594;line-height:1.6;margin-top:10px}#kpd .sp .lg1 b{color:#36414F;font-weight:600}#kpd.cmp2 .lw{gap:16px;column-gap:16px}#kpd.cmp2 .sp{padding:14px}#kpd.cmp2 .sp .pzw{padding:14px}#kpd.cmp2 .pzw .pm b{font-size:23px}';
+    '#kpd.cmp2 .ac{gap:4px}#kpd.cmp2 .rw .b1{padding:0 9px;font-size:12px}#kpd.cmp2 .qt button{width:24px}#kpd.cmp2 .rw .tl{font-size:12px}#kpd .grh{padding:9px 16px 7px;background:#F1F4F8;border-top:1px solid #E3E7EE;font-size:13px;font-weight:700;color:#14284B;letter-spacing:.01em}#kpd.cmp3 .rw{gap:5px;font-size:12px;padding-left:10px;padding-right:10px}#kpd.cmp3 .rw.hd{font-size:11.5px}#kpd .tb small.tr{display:none}#kpd .sp .lg1{font-size:12px;color:#7A8594;line-height:1.6;margin-top:10px}#kpd .sp .lg1 b{color:#36414F;font-weight:600}#kpd.cmp2 .lw{gap:16px;column-gap:16px}#kpd.cmp2 .sp{padding:14px}#kpd.cmp2 .sp .pzw{padding:14px}#kpd.cmp2 .pzw .pm b{font-size:23px}';
   var sel = -1, M0 = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function kol(k) { return [].map.call(k.querySelectorAll('.rw.hd > *'), function (x) { return x.textContent.trim(); }); }
