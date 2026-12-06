@@ -2,11 +2,11 @@
    Sekme ürünleri kategori sayfasından okunur; yalnız açılan sekmenin kategorisi yüklenir. Ürün değiştirmek için TABS dizisini düzenle. */
 (function(){
   var TABS=[
-    ['Kesici Uçlar','kesici-uclar',[['cnmg-torna-uclari','cnmg-celik-genel'],['cnmg-torna-uclari','cnmg-sertlestirilmis-celik-genel'],['cnmg-torna-uclari','cnmg-paslanmaz-genel'],['cnmg-torna-uclari','cnmg-dokme-demir-genel']]],
+    ['Kesici Uçlar','kesici-uclar',[['cnmg-torna-uclari','cnmg-celik-genel'],['dnmg-torna-uclari','dnmg-celik-genel'],['wnmg-torna-uclari','wnmg-celik-genel'],['kanal-uclari','mgmn-kanal-ucu-celik']]],
     ['Parmak Freze','parmak-frezeler',[['parmak-frezeler','kaldor-core-kati-karbur-parmak-freze-celik'],['parmak-frezeler','kaldor-pro-kati-karbur-parmak-freze-celik'],['parmak-frezeler','kaldor-core-kati-karbur-parmak-freze-paslanmaz'],['parmak-frezeler','kaldor-core-kati-karbur-parmak-freze-aluminyum']]],
     ['Takım Tutucular','tutucu',[['bt-40','pens-er-tutucu-core'],['bt-40','hidrolik-tutucu-core'],['bt-40','shrink-tutucu-core'],['bt-40','weldon-tutucu-core']]],
-    ['Canlı Takımlar','bmt-canli-takimlar',[['bmt-canli-takimlar','tsugami-bmt65-90'],['bmt-canli-takimlar','tsugami-bmt65-0'],['bmt-canli-takimlar','mazak-bmt68-90'],['bmt-canli-takimlar','mazak-bmt68-0']]],
-    ['Diş Tornalama','tx-dis-uclari',[['tx-dis-uclari','16er-60-kismi'],['tx-dis-uclari','16ir-60-kismi'],['tx-dis-uclari','ser-16'],['tx-dis-uclari','snr-16']]]
+    ['Canlı Takımlar','bmt-canli-takimlar',[['bmt-canli-takimlar','bmt55-90-derece-radyal-canli-takim-dis'],['bmt-canli-takimlar','bmt55-0-derece-eksenel-canli-takim-dis'],['bmt-canli-takimlar','bmt65-90-derece-radyal-canli-takim-dis'],['bmt-canli-takimlar','bmt65-0-derece-eksenel-canli-takim-dis']]],
+    ['Diş Tornalama','dis-uclari',[['dis-uclari','16er-metrik-dis-dis-ucu-celik'],['dis-uclari','16ir-metrik-ic-dis-ucu-celik'],['dis-uclari','dis-dis-ucu-60-kismi-profil'],['dis-uclari','11ir-metrik-ic-dis-ucu-celik']]]
   ];
   var ONER=['cnmg-celik-genel-isleme-yari-finis-torna-ucu','wnmg-celik-genel-isleme-yari-finis-torna-ucu','cnmg-paslanmaz-genel-isleme-yari-finis-torna-ucu','cnmg-dokme-demir-genel-isleme-torna-ucu-zk','snmm-celik-agir-kaba-torna-ucu','dnmg-paslanmaz-yari-finis-torna-ucu','cnmg-super-alasim-genel-isleme-yari-finis-torna-ucu','cnmg-sertlestirilmis-celik-genel-isleme-yari-finis-torna-ucu'];
   var IMGB='https://static.ticimax.cloud/cdn-cgi/image/width=358,quality=85/75802/uploads/urunresimleri/buyuk/';
