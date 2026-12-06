@@ -523,7 +523,7 @@
     window.addEventListener('resize', function () { hiza(k); }); window.addEventListener('load', function () { hiza(k); });
     kur(k); setTimeout(function () { hiza(k); }, 400); setTimeout(function () { hiza(k); }, 1500);
   }
-  var n = 0, t = setInterval(function () { var k = document.getElementById('kpd'); if (k && k.getAttribute('data-ktd') && k.querySelector('.lw .sp')) { clearInterval(t); bagla(k); } else if (++n > 60) clearInterval(t); }, 250);
+  var n = 0, t = setInterval(function () { var k = document.getElementById('kpd'); if (k && (k.getAttribute('data-ktd') || (window.productDetailModel && !(window.KUD_P || []).some(function (p) { return p[0] === window.productDetailModel.productId; }))) && k.querySelector('.lw .sp') && k.querySelector('.rw[data-r]')) { clearInterval(t); bagla(k); } else if (++n > 60) clearInterval(t); }, 250);
 })();
 ;
 /* v4.4 yapışkan fiyat şeridi: fiyat kutusu ekrandan çıkınca altta seçili ürün + fiyat + sepete ekle (takım ve uç sayfaları) */
