@@ -329,7 +329,7 @@
     function ok(r) { return S.f === 'all' || r.grp === S.f; }
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    var root = document.createElement('div'); root.id = 'kpd'; root.setAttribute('data-ktd', '1'); if (N.t === 'ko') root.setAttribute('data-ko', '1');
+    var root = document.createElement('div'); root.id = 'kpd'; root.setAttribute('data-ktd', '1'); if (N.t === 'ko') root.setAttribute('data-ko', '1'); if (N.ht) root.setAttribute('data-ht', String(m.productName).split(/\s+/)[0]);
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
     root.style.setProperty('--kc', kol.map(function (k, j) { if (N.t === 'kat') return !j ? 'minmax(70px,1fr)' : k === 'Uyumlu uç' ? 'minmax(84px,1.1fr)' : k.length <= 3 ? 'minmax(36px,.6fr)' : k.length <= 5 ? 'minmax(44px,.7fr)' : 'minmax(64px,.9fr)'; return j ? (k.length <= 2 ? 'minmax(50px,.8fr)' : k.length <= 5 ? 'minmax(64px,1fr)' : 'minmax(92px,1.2fr)') : 'minmax(72px,1fr)'; }).join(' ') + ' minmax(186px,2fr) minmax(124px,1.4fr) minmax(96px,1.1fr) 206px');
     var kh = KH; if (me[4] && EXT.length >= 5) kh = Math.max(30, Math.min(105, Math.round((EXT[3] - EXT[1] + 28) / (EXT[2] - EXT[0] + 28) * 100))); /* alan yüksekliği çizim oranına göre */
@@ -359,7 +359,7 @@
         var q = '<div class="qt"><button type="button" data-q="-1" data-i="' + i + '" aria-label="Adedi azalt">−</button><span>' + r.adet + '</span><button type="button" data-q="1" data-i="' + i + '" aria-label="Adedi artır">+</button></div>';
         var act = r.fiyat > 0 ? (r.sepette ? '<span class="ok">Sepette ✓</span>' : '<button type="button" class="b1" data-add="' + i + '">Sepete ekle</button>')
           : '<button type="button" class="b2' + (r.teklif ? ' on' : '') + '" data-tk="' + i + '">' + (r.teklif ? 'Listede ✓' : 'Teklif iste') + '</button>';
-        h += '<div class="rw" data-r="' + i + '">' + r.v.map(function (x, j) { return j ? '<span>' + esc(x) + '</span>' : '<b>' + esc(x) + '</b>'; }).join('') + '<span class="sk">' + esc(r.kod) + '</span>' +
+        h += '<div class="rw" data-r="' + i + '"' + (N.ht && r.grp ? ' data-g="' + esc(r.grp) + '"' : '') + '>' + r.v.map(function (x, j) { return j ? '<span>' + esc(x) + '</span>' : '<b>' + esc(x) + '</b>'; }).join('') + '<span class="sk">' + esc(r.kod) + '</span>' +
           (r.fiyat > 0 ? '<span class="tl">' + (r.gun ? 'En geç ' + r.gun + ' gün' : 'Sipariş üzerine') + '</span><span><b style="color:#14284B">' + eur(r.fiyat) + '</b>' + (r.tlf ? '<small class="tr">≈ ' + trs(r.tlf) + '</small>' : '') + '</span>' : '<span class="sk">—</span><span style="font-weight:600;color:#5B6675">Fiyat sorunuz</span>') +
           '<div class="ac">' + q + act + '</div></div>';
       });
@@ -469,7 +469,7 @@
     if (h[1] === 'Uyumlu uç' && v1) pr.push(v1);
     if (iL > 0 && c[iL] && /\d/.test(c[iL].textContent)) pr.push('L ' + c[iL].textContent.trim());
     else if (h[1] && h[1].length <= 3 && /\d/.test(v1)) pr.push(h[1] + ' ' + v1);
-    var sk0 = w.querySelector('.sk'); if (k.getAttribute('data-ko') && sk0 && sk0.textContent.trim()) pr = [sk0.textContent.trim()];
+    var sk0 = w.querySelector('.sk'); if (k.getAttribute('data-ko') && sk0 && sk0.textContent.trim()) pr = [sk0.textContent.trim()]; if (k.getAttribute('data-ht')) pr = [[k.getAttribute('data-ht') + ' ' + c[0].textContent.trim()].concat(w.getAttribute('data-g') ? [w.getAttribute('data-g')] : []).join(' · ')];
     var ad = 'SEÇİLİ ÜRÜN · ' + pr.join(' / ');
     var fc = iF >= 0 ? c[iF] : null, eur = '', tl = '';
     if (fc) { var b = fc.querySelector('b'), sm = fc.querySelector('small'); eur = b ? b.textContent.trim() : ''; tl = sm ? sm.textContent.trim() : ''; }
