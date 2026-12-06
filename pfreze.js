@@ -21,7 +21,7 @@
     document.querySelectorAll('.productItem').forEach(function(p){
       var a=p.querySelector('.productName a')||p.querySelector('a[href]');if(!a)return;
       var f=info(p.querySelector('a[href]').getAttribute('href'));if(!f)return;
-      var t='Parmak Freze · '+f.x[2]+' Ağız';
+      var t='Parmak Freze · '+(f.k==='aluminyum'?(f.ser==='CORE'?3:4):f.x[2])+' Ağız';
       a.setAttribute('data-kad',t);a.setAttribute('data-ks2',t);
       if(a.textContent!==t||a.children.length!==1){a.textContent=t;var k=document.createElement('span');k.className='kbd pf-hide';a.appendChild(k)}
       p.querySelectorAll('.kc-ana,.kc-spec,.kc-mat,.kc-var').forEach(function(e){e.classList.add('pf-hide')});
