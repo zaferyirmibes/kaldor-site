@@ -415,7 +415,7 @@ if(!window.__kmdClk){window.__kmdClk=1;D.addEventListener('click',function(e){if
 window.kmdOpen=mopen;window.kmdGo=go;
 })();
 ;
-/* KAYAR SECICI v2 – Ürün grubu (Kesici uçlar / Katerler / Mikro delik baraları) > İşlem > Sistem; ürünler ada ve kategoriye göre süzülür */
+/* KAYAR SECICI v2.1 – Ürün grubu (Kesici uçlar / Katerler / Mikro delik baraları) > İşlem > Sistem; ürünler ada ve kategoriye göre süzülür */
 (function(){
 var BASE='kayar-otomat';
 var CATS=[['hassas-taslanmis-uclar','uc'],['iso-takim-tutucular','kat'],['moduler-hizli-degistirme-takimlari','hd'],['alti-agizli-kanal-ve-kesme-sistemi','s6'],['cift-agizli-kanal-acma-ve-kesme-sistemi','s2'],['kucuk-parca-kanal-ve-kesme-sistemi','kp'],['sbt-kucuk-cap-delik-takimlari','sbt']];
@@ -430,8 +430,8 @@ var G=[
  ['kat','Katerler',[['k-kat','Dış çap katerleri',null],['k-hd','Hızlı değiştirme başlıkları',null],['k-tu','Kanal · kesme · diş tutucuları',SYS3]]],
  ['mik','Mikro delik baraları',[['m-tor','Tornalama',[['ksbt','KSB-T',function(p){return /KSB-T/.test(p.n)}],['ksbp','KSB-P talaş kırıcılı',function(p){return /KSB-P/.test(p.n)}],['ksbq','KSB-Q sivri uçlu',function(p){return /KSB-Q/.test(p.n)}]]],['m-kan','Kanal',null],['m-aln','Alın kanal',null],['m-dis','Diş',null],['m-tu','Bara tutucuları',null]]]];
 var LOAD=null;
-function load(){if(LOAD)return LOAD;var M={};
- LOAD=Promise.all(CATS.map(function(c){var out=[];function pg(i){return fetch('/'+c[0]+(i>1?'?sayfa='+i:'')).then(function(r){return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');var its=[].slice.call(d.querySelectorAll('.ItemOrj'));var nu=0;its.forEach(function(it){var a=it.querySelector('a[href]');if(!a)return;var h=a.getAttribute('href');if(out.some(function(o){return o.h===h}))return;nu++;out.push({h:h,html:it.outerHTML,n:((it.querySelector('.productName')||{}).textContent||'').trim()})});if(nu&&i<12)return pg(i+1)})}return pg(1).then(function(){out.forEach(function(o){var p=M[o.h]||(M[o.h]={h:o.h,html:o.html,n:o.n,c:{}});p.c[c[1]]=1})})})).then(function(){var ALL=Object.keys(M).map(function(k){var p=M[k];p.op=op(p);return p});return ALL});return LOAD}
+function load(){if(LOAD)return LOAD;try{var C=JSON.parse(sessionStorage.getItem('kko2c')||'null');if(C&&Date.now()-C.t<1800000){LOAD=Promise.resolve(C.a.map(function(p){p.op=op(p);return p}));return LOAD}}catch(e){}var M={};
+ LOAD=Promise.all(CATS.map(function(c){var out=[];function pg(i){return fetch('/'+c[0]+(i>1?'?sayfa='+i:'')).then(function(r){return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');var its=[].slice.call(d.querySelectorAll('.ItemOrj'));var nu=0;its.forEach(function(it){var a=it.querySelector('a[href]');if(!a)return;var h=a.getAttribute('href');if(out.some(function(o){return o.h===h}))return;nu++;out.push({h:h,html:it.outerHTML,n:((it.querySelector('.productName')||{}).textContent||'').trim()})});if(nu&&i<12)return pg(i+1)})}return pg(1).then(function(){out.forEach(function(o){var p=M[o.h]||(M[o.h]={h:o.h,html:o.html,n:o.n,c:{}});p.c[c[1]]=1})})})).then(function(){var ALL=Object.keys(M).map(function(k){var p=M[k];p.op=op(p);return p});try{sessionStorage.setItem('kko2c',JSON.stringify({t:Date.now(),a:ALL.map(function(p){return {h:p.h,html:p.html,n:p.n,c:p.c}})}))}catch(e){}return ALL});return LOAD}
 function parse(){var m=(location.hash||'').match(/^#k=([\w-]*)(?:\/([\w-]*))?(?:\/([\w-]*))?/);return m?{g:m[1]||'',o:m[2]||'',s:m[3]||''}:{g:'',o:'',s:''}}
 function find(a,k){for(var i=0;a&&i<a.length;i++)if(a[i][0]===k)return a[i];return null}
 function run(){
@@ -458,7 +458,8 @@ function run(){
   if(pl.__k==null)pl.__k=pl.innerHTML;document.body.classList.add('kkoF');pl.innerHTML='<div class="kko-l">Yükleniyor…</div>';
   load().then(function(A){var r=A.filter(function(p){var pre={uc:'u-',kat:'k-',mik:'m-'}[g[0]];if(p.op[0].indexOf(pre)!==0)return false;if(o&&p.op.indexOf(o[0])<0)return false;if(sy&&sy[2]&&!sy[2](p))return false;return true});
    pl.innerHTML=r.length?r.map(function(p){return p.html}).join(''):'<div class="kko-l">Bu seçimde ürün yok.</div>'})}
- window.addEventListener('hashchange',function(){if(!onBase)return;S=parse();draw()});
+ if(onBase){el.addEventListener('click',function(e){var a=e.target.closest('a.b');if(!a)return;var u=a.getAttribute('href')||'';var i=u.indexOf('#');if(i<0)return;e.preventDefault();e.stopPropagation();history.pushState(null,'',location.pathname+location.search+(u.slice(i)==='#k='?'':u.slice(i)));S=parse();draw()},true);
+  window.addEventListener('popstate',function(){S=parse();draw()})}
  draw();
 }
 var st=document.createElement('style');st.textContent='.ksel.kko .b{cursor:pointer;width:auto;min-width:120px;padding:0 14px;text-decoration:none}.ksel.kko .b.on{border-color:#0E1A2B;background:#0E1A2B;color:#fff}body.kselOn .category-vertical-filters,body.kselOn .categoryTitle .sort{display:none!important}body.kkoF .productPager,body.kkoF .infinite-loader,body.kkoF [class*=agination]{display:none!important}.kko-l{grid-column:1/-1;width:100%;padding:40px 0;text-align:center;font:500 14px Inter,sans-serif;color:#64748B}@media (max-width:767px){.ksel.kko .b{min-width:0;flex:1 1 calc(50% - 8px)}}';
