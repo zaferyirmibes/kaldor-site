@@ -213,7 +213,7 @@
     var KOLJ = null;
     if (N.t === 'ko') {
       var KT = null, kIx = -1;
-      [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) { if (KT) return; var r0 = t.querySelector('tr'); if (!r0 || r0.children.length < 3) return; var hs = [].map.call(r0.children, function (x) { return x.textContent.trim(); });
+      [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) { if (KT) return; var r0 = t.querySelector('tr'); if (!r0 || r0.children.length < 2 || (r0.children.length === 2 && !/^Stok kodu$/i.test(r0.children[1].textContent.trim()))) return; var hs = [].map.call(r0.children, function (x) { return x.textContent.trim(); });
         if (/^(Kod|Stok Kodu)$/i.test(hs[0])) { KT = t; kIx = 0; } else if (/^Stok kodu$/i.test(hs[hs.length - 1])) { KT = t; kIx = hs.length - 1; } });
       if (!KT && N.ak) [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) { if (KT) return; var r0 = t.querySelector('tr'); if (r0 && r0.children.length === 2 && /^Stok Kodu$/i.test(r0.children[0].textContent.trim())) { KT = t; kIx = 0; } });
       var KH0 = [], KR = [];
