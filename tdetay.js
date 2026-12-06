@@ -1,4 +1,4 @@
-/* KALDOR tutucu detay v5.6 (BMT canlı/statik takım desteği) v5.5 (d1 sıkma sütunu tekil; iki çizimli Weldon resmi) v5.3 (teknik resimler kendi SVG çizimimiz: tabloda olmayan ölçü grupları gizlenir; teknik resim: alan çizim oranında, tabloda olmayan harfler silinir; panel başlık şeridi altında, kutu başlığı yok; 03.12.2026: uç standardı — fiyat kutusu € + ≈ TL + KDV, 'den başlayan fiyatlar, tek satır lejant, ek yalnız tutucu sayfalarında; bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi; fiyat yalnız € — uç standardı) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
+/* KALDOR tutucu detay v5.9l (BMT 0°: C lejantı = bağlama yüzeyinden somun ucuna boy) v5.6 (BMT canlı/statik takım desteği) v5.5 (d1 sıkma sütunu tekil; iki çizimli Weldon resmi) v5.3 (teknik resimler kendi SVG çizimimiz: tabloda olmayan ölçü grupları gizlenir; teknik resim: alan çizim oranında, tabloda olmayan harfler silinir; panel başlık şeridi altında, kutu başlığı yok; 03.12.2026: uç standardı — fiyat kutusu € + ≈ TL + KDV, 'den başlayan fiyatlar, tek satır lejant, ek yalnız tutucu sayfalarında; bağlantı adı tek yerde; kater tablosu + dar sütunlar; sıkı panel 330; Şaft Çapı→D1; sığma kontrolü düzeltildi; fiyat yalnız € — uç standardı) — v2 (02.12.2026) — standart: BT40 ER Pens CORE (946) düzeni. Ürün listesi + teknik resim harf yerleri tdata.js'te (window.KTD_P).
    Ölçüler ürünün kendi "Ölçü" tablosundan, seçenekler Ticimax varyasyonlarından okunur. */
 (function () {
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -320,7 +320,7 @@
     if (N.kat) LJ.D1 = 'Gövde çapı';
     if (N.t === 'av') { LJ = { kg: 'Ağırlık' }; var ph = ''; [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani p'), function (p) { var t = p.textContent.replace(/\s+/g, ' ').trim(); if (/^Ölçü harfleri/i.test(t)) ph = t.replace(/^Ölçü harfleri[^:]*:\s*/i, '').split(/\.\s/)[0]; }); ph.split(/\s+·\s+/).forEach(function (x) { var mm = x.match(/^(Ø?[A-Z][A-Za-z]?\d?(?:min|max)?)\s+(.+)$/); if (mm) LJ[mm[1]] = mm[2].replace(/\s*\(.*\)\s*$/, '').trim(); }); }
     if (N.t === 'ko' && KOLJ) LJ = KOLJ;
-    if (N.t === 'bmt') { LJ = { C: 'Merkez yüksekliği', kg: 'Ağırlık' }; if (N.statik) { LJ.G = 'Tutucu boyu'; LJ.H = LJ.H1 = LJ.H2 = 'Bara merkez yüksekliği'; } }
+    if (N.t === 'bmt') { LJ = { C: /(^|\s)0°/.test(me[2]) ? 'Bağlama yüzeyinden somun ucuna boy' : 'Merkez yüksekliği', kg: 'Ağırlık' }; if (N.statik) { LJ.G = 'Tutucu boyu'; LJ.H = LJ.H1 = LJ.H2 = 'Bara merkez yüksekliği'; } }
     if (N.t === 'wel') { LJ.D = 'Gövde çapı'; LJ.d2 = 'Gövde çapı'; LJ.d3 = 'Flanş tarafı gövde çapı'; }
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [ad(k), LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat; });
