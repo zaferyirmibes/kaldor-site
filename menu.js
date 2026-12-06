@@ -415,30 +415,55 @@ if(!window.__kmdClk){window.__kmdClk=1;D.addEventListener('click',function(e){if
 window.kmdOpen=mopen;window.kmdGo=go;
 })();
 ;
-/* KAYAR SECICI v1 */
+/* KAYAR SECICI v2 – Ürün grubu (Kesici uçlar / Katerler / Mikro delik baraları) > İşlem > Sistem; ürünler ada ve kategoriye göre süzülür */
 (function(){
-var K=[['uc','Kesici uçlar',[['Hassas taşlanmış uçlar','hassas-taslanmis-uclar']]],
-['tor','Tornalama',[['ISO takım tutucular','iso-takim-tutucular'],['Hızlı değiştirme başlıkları','moduler-hizli-degistirme-takimlari']]],
-['kan','Kanal ve kesme',[['Altı ağızlı sistem','alti-agizli-kanal-ve-kesme-sistemi'],['Çift ağızlı sistem','cift-agizli-kanal-acma-ve-kesme-sistemi'],['Küçük parça sistemi','kucuk-parca-kanal-ve-kesme-sistemi']]],
-['del','Küçük çap delik',[['SBT sistemi','sbt-kucuk-cap-delik-takimlari']]]];
 var BASE='kayar-otomat';
+var CATS=[['hassas-taslanmis-uclar','uc'],['iso-takim-tutucular','kat'],['moduler-hizli-degistirme-takimlari','hd'],['alti-agizli-kanal-ve-kesme-sistemi','s6'],['cift-agizli-kanal-acma-ve-kesme-sistemi','s2'],['kucuk-parca-kanal-ve-kesme-sistemi','kp'],['sbt-kucuk-cap-delik-takimlari','sbt']];
+function tut(n){return /tutucu/i.test(n)}
+function op(p){var n=p.n.toLowerCase(),r=[];if(p.c.uc)return ['u-tor'];
+ if(/ksb-/.test(n)){if(tut(n))return ['m-tu'];if(/alın/.test(n))return ['m-aln'];if(/kanal/.test(n))return ['m-kan'];if(/diş/.test(n))return ['m-dis'];return ['m-tor']}
+ if(p.c.kat)return ['k-kat'];if(p.c.hd)return ['k-hd'];if(tut(n))return ['k-tu'];
+ if(/arka tornalama/.test(n))r.push('u-ark');if(/kanal/.test(n))r.push('u-kan');if(/kesme/.test(n))r.push('u-kes');if(/diş/.test(n))r.push('u-dis');return r.length?r:['?']}
+var SYS3=[['s6','Altı ağızlı sistem',function(p){return !!p.c.s6}],['s2','Çift ağızlı sistem',function(p){return !!p.c.s2}],['kp','Küçük parça sistemi',function(p){return !!p.c.kp}]];
+var G=[
+ ['uc','Kesici uçlar',[['u-tor','Tornalama',null],['u-ark','Arka tornalama',SYS3],['u-kan','Kanal',SYS3],['u-kes','Kesme',SYS3],['u-dis','Diş',SYS3]]],
+ ['kat','Katerler',[['k-kat','Dış çap katerleri',null],['k-hd','Hızlı değiştirme başlıkları',null],['k-tu','Kanal · kesme · diş tutucuları',SYS3]]],
+ ['mik','Mikro delik baraları',[['m-tor','Tornalama',[['ksbt','KSB-T',function(p){return /KSB-T/.test(p.n)}],['ksbp','KSB-P talaş kırıcılı',function(p){return /KSB-P/.test(p.n)}],['ksbq','KSB-Q sivri uçlu',function(p){return /KSB-Q/.test(p.n)}]]],['m-kan','Kanal',null],['m-aln','Alın kanal',null],['m-dis','Diş',null],['m-tu','Bara tutucuları',null]]]];
+var LOAD=null;
+function load(){if(LOAD)return LOAD;var M={};
+ LOAD=Promise.all(CATS.map(function(c){var out=[];function pg(i){return fetch('/'+c[0]+(i>1?'?sayfa='+i:'')).then(function(r){return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');var its=[].slice.call(d.querySelectorAll('.ItemOrj'));var nu=0;its.forEach(function(it){var a=it.querySelector('a[href]');if(!a)return;var h=a.getAttribute('href');if(out.some(function(o){return o.h===h}))return;nu++;out.push({h:h,html:it.outerHTML,n:((it.querySelector('.productName')||{}).textContent||'').trim()})});if(nu&&i<12)return pg(i+1)})}return pg(1).then(function(){out.forEach(function(o){var p=M[o.h]||(M[o.h]={h:o.h,html:o.html,n:o.n,c:{}});p.c[c[1]]=1})})})).then(function(){var ALL=Object.keys(M).map(function(k){var p=M[k];p.op=op(p);return p});return ALL});return LOAD}
+function parse(){var m=(location.hash||'').match(/^#k=([\w-]*)(?:\/([\w-]*))?(?:\/([\w-]*))?/);return m?{g:m[1]||'',o:m[2]||'',s:m[3]||''}:{g:'',o:'',s:''}}
+function find(a,k){for(var i=0;a&&i<a.length;i++)if(a[i][0]===k)return a[i];return null}
 function run(){
- var p=location.pathname.replace(/^\/|\/$/g,'').toLowerCase(),g=null,s=null;
- if(p!==BASE){K.forEach(function(x){x[2].forEach(function(y){if(y[1]===p){g=x;s=p}})});if(!g)return}
- var cn=document.querySelector('.categoryName');if(!cn||document.querySelector('.ksel'))return;
+ var p=location.pathname.replace(/^\/|\/$/g,'').toLowerCase();
+ var onBase=p===BASE,cat=null;CATS.forEach(function(c){if(c[0]===p)cat=c[1]});
+ if(!onBase&&!cat)return;
+ var cn=document.querySelector('.categoryName');if(!cn||document.querySelector('.ksel.kko2'))return;
  document.body.classList.add('kselOn');
- var el=document.createElement('div');el.className='ksel kko';cn.parentNode.insertBefore(el,cn.nextSibling);
+ var old=document.querySelector('.ksel.kko');if(old)old.remove();
+ var el=document.createElement('div');el.className='ksel kko kko2';cn.parentNode.insertBefore(el,cn.nextSibling);
+ var S=parse();
+ if(!onBase&&!S.g){S={uc:{g:'uc',o:'u-tor'},kat:{g:'kat',o:'k-kat'},hd:{g:'kat',o:'k-hd'},s6:{g:'uc',o:'',s:''},s2:{g:'uc',o:'',s:''},kp:{g:'uc',o:'',s:''},sbt:{g:'mik',o:''}}[cat];S.s=S.s||''}
+ function href(g,o,s){return '/'+BASE+'#k='+g+(o?'/'+o:'')+(s?'/'+s:'')}
  function draw(){
-  var h='<div class="st op"><span class="sl"><i>1</i>Ürün grubu <b>seç</b></span><a class="b'+(!g?' on':'')+'" href="/'+BASE+'">Tümü</a>'+K.map(function(x){return '<a class="b'+(g===x?' on':'')+'" data-g="'+x[0]+'"'+(x[2].length===1?' href="/'+x[2][0][1]+'"':'')+'>'+x[1]+'</a>'}).join('')+'</div>';
-  if(g&&g[2].length>1)h+='<div class="st"><span class="sl"><i>2</i>Sistem <b>seç</b></span>'+g[2].map(function(y){return '<a class="b'+(s===y[1]?' on':'')+'" href="/'+y[1]+'">'+y[0]+'</a>'}).join('')+'</div>';
+  var g=find(G,S.g),o=g&&find(g[2],S.o),sy=o&&o[2]&&find(o[2],S.s);
+  var h='<div class="st op"><span class="sl"><i>1</i>Ürün grubu <b>seç</b></span><a class="b'+(!g?' on':'')+'" href="'+href('')+'">Tümü</a>'+G.map(function(x){return '<a class="b'+(g===x?' on':'')+'" href="'+href(x[0])+'">'+x[1]+'</a>'}).join('')+'</div>';
+  if(g&&g[2].length>1)h+='<div class="st"><span class="sl"><i>2</i>İşlem <b>seç</b></span>'+g[2].map(function(x){return '<a class="b'+(o===x?' on':'')+'" href="'+href(g[0],x[0])+'">'+x[1]+'</a>'}).join('')+'</div>';
+  if(o&&o[2])h+='<div class="st"><span class="sl"><i>3</i>Sistem <b>seç</b></span>'+o[2].map(function(x){return '<a class="b'+(sy===x?' on':'')+'" href="'+href(g[0],o[0],x[0])+'">'+x[1]+'</a>'}).join('')+'</div>';
   el.innerHTML=h;
-  [].forEach.call(el.querySelectorAll('a[data-g]:not([href])'),function(a){a.addEventListener('click',function(){var k=a.getAttribute('data-g');K.forEach(function(x){if(x[0]===k)g=x});s=null;draw()})});
+  if(onBase)list(g,o,sy);
  }
+ function list(g,o,sy){var pl=document.querySelector('.ProductList');if(!pl)return;
+  if(!g){if(pl.__k){pl.innerHTML=pl.__k;pl.__k=null;document.body.classList.remove('kkoF')}return}
+  if(pl.__k==null)pl.__k=pl.innerHTML;document.body.classList.add('kkoF');pl.innerHTML='<div class="kko-l">Yükleniyor…</div>';
+  load().then(function(A){var r=A.filter(function(p){var pre={uc:'u-',kat:'k-',mik:'m-'}[g[0]];if(p.op[0].indexOf(pre)!==0)return false;if(o&&p.op.indexOf(o[0])<0)return false;if(sy&&sy[2]&&!sy[2](p))return false;return true});
+   pl.innerHTML=r.length?r.map(function(p){return p.html}).join(''):'<div class="kko-l">Bu seçimde ürün yok.</div>'})}
+ window.addEventListener('hashchange',function(){if(!onBase)return;S=parse();draw()});
  draw();
 }
-var st=document.createElement('style');st.textContent='.ksel.kko .b{cursor:pointer;width:auto;min-width:120px;padding:0 14px;text-decoration:none}.ksel.kko .b.on{border-color:#0E1A2B;background:#0E1A2B;color:#fff}body.kselOn .category-vertical-filters,body.kselOn .categoryTitle .sort{display:none!important}@media (max-width:767px){.ksel.kko .b{min-width:0;flex:1 1 calc(50% - 8px)}}';
+var st=document.createElement('style');st.textContent='.ksel.kko .b{cursor:pointer;width:auto;min-width:120px;padding:0 14px;text-decoration:none}.ksel.kko .b.on{border-color:#0E1A2B;background:#0E1A2B;color:#fff}body.kselOn .category-vertical-filters,body.kselOn .categoryTitle .sort{display:none!important}body.kkoF .productPager,body.kkoF .infinite-loader,body.kkoF [class*=agination]{display:none!important}.kko-l{grid-column:1/-1;width:100%;padding:40px 0;text-align:center;font:500 14px Inter,sans-serif;color:#64748B}@media (max-width:767px){.ksel.kko .b{min-width:0;flex:1 1 calc(50% - 8px)}}';
 (document.head||document.documentElement).appendChild(st);
-var n=0;function tick(){run();if(!document.querySelector('.ksel.kko')&&++n<30)setTimeout(tick,300)}
+var n=0;function tick(){run();if(!document.querySelector('.ksel.kko2')&&++n<30)setTimeout(tick,300)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
 })();
 ;
