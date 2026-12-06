@@ -355,7 +355,7 @@
       var sonG = null;
       S.rows.forEach(function (r, i) {
         if (!ok(r)) return;
-        if (N.ht && S.f === 'all' && r.grp && r.grp !== sonG) { sonG = r.grp; h += '<div class="grh">' + esc(r.grp) + '</div>'; }
+        if (N.ht && r.grp && r.grp !== sonG) { sonG = r.grp; h += '<div class="grh">' + esc(r.grp) + '</div>'; }
         var q = '<div class="qt"><button type="button" data-q="-1" data-i="' + i + '" aria-label="Adedi azalt">−</button><span>' + r.adet + '</span><button type="button" data-q="1" data-i="' + i + '" aria-label="Adedi artır">+</button></div>';
         var act = r.fiyat > 0 ? (r.sepette ? '<span class="ok">Sepette ✓</span>' : '<button type="button" class="b1" data-add="' + i + '">Sepete ekle</button>')
           : '<button type="button" class="b2' + (r.teklif ? ' on' : '') + '" data-tk="' + i + '">' + (r.teklif ? 'Listede ✓' : 'Teklif iste') + '</button>';
