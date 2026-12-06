@@ -249,7 +249,7 @@
         N.ekT = []; [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) { var r0 = t.querySelector('tr'); if (!r0 || r0.children.length < 3 || /Taksit/.test(t.textContent)) return; var h0 = r0.children[0].textContent.trim(); if (!/^(İşlem|Kesim tipi|Malzeme)$/i.test(h0)) return; N.ekT.push([/^İşlem/i.test(h0) ? 'İşlem ve kesme verileri' : /^Kesim/i.test(h0) ? 'Kesim tipi' : 'Malzeme ve kalite', [].map.call(t.querySelectorAll('tr'), function (tr) { return [].map.call(tr.children, function (x) { return x.textContent.trim(); }); })]); });
       }
       var KK = KH0.map(hk), keep = [], sabit = [];
-      KK.forEach(function (k, j) { if (j === kIx) return; var vs = KR.map(function (r) { return r[j]; }); var ayni = KR.length > 1 && vs.every(function (x) { return x === vs[0]; }); if (ayni && !/^(Dmin|Dmax|[A-Z][A-Za-z]?\d?|d\d|R maks\.)$/.test(k)) sabit.push([KH0[j].replace(/\s*\(mm\)\s*$/i, ''), vs[0]]); else keep.push(j); });
+      KK.forEach(function (k, j) { if (j === kIx) return; var vs = KR.map(function (r) { return r[j]; }); var ayni = KR.length > 1 && vs.every(function (x) { return x === vs[0]; }); if (ayni && !/^(Dmin|Dmax|[A-Z][A-Za-z]?\d?|d\d|R maks\.)$/.test(k) && !(N.ht && /^(IC|s|r)$/.test(k))) sabit.push([KH0[j].replace(/\s*\(mm\)\s*$/i, ''), vs[0]]); else keep.push(j); });
       var byK = {}; KR.forEach(function (r, i) { byK[nk(r[kIx])] = i; });
       var used = {}, nr = [];
       rows.forEach(function (r) { var i = byK[nk(r.kod)]; if (i == null) return; used[i] = 1; r.v = keep.map(function (j) { var x = KR[i][j]; return x === '' ? '–' : x; }); r.ix = i; nr.push(r); });
