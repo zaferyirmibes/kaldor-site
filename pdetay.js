@@ -162,7 +162,7 @@
 
     root.addEventListener('mouseover', function (e) {
       var w = e.target.closest && e.target.closest('.rw[data-r]'); var el = document.getElementById('kpd-sel'); if (!w || !el) return;
-      var r = S.rows[+w.dataset.r]; var V = { d1: 'D1 ' + r.ad, d: 'D Ø' + r.d, l1: 'L1 ' + r.l1, l: 'L ' + r.l }; [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { o.textContent = V[o.dataset.ov]; o.style.display = 'block'; }); el.innerHTML = '<b>' + esc(r.ad) + MM + '</b><br>L1 ' + L1A.toLowerCase() + ' <b>' + r.l1 + '</b> · Sap Ø <b>' + r.d + '</b> · L toplam <b>' + r.l + '</b> mm';
+      var r = S.rows[+w.dataset.r]; var V = { d1: 'D1 ' + (c.tip === 'km' ? 'Ø' + String(r.d1).replace('.', ',') : r.ad), d: 'D Ø' + r.d, l1: 'L1 ' + r.l1, l: 'L ' + r.l }; [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { o.textContent = V[o.dataset.ov]; o.style.display = 'block'; }); el.innerHTML = '<b>' + esc(r.ad) + MM + '</b><br>L1 ' + L1A.toLowerCase() + ' <b>' + r.l1 + '</b> · Sap Ø <b>' + r.d + '</b> · L toplam <b>' + r.l + '</b> mm';
     });
     root.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
