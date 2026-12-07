@@ -59,7 +59,7 @@
     990: pf('CORE', 'paslanmaz', 'kaldor-core-karbur-parmak-freze-paslan-8b-877.jpg', C4),
     992: pf('CORE', 'sert-celik', 'kaldor-core-karbur-parmak-freze-sert-c-89e-4a.jpg', C4),
     994: pf('CORE', 'aluminyum', 'kaldor-core-karbur-parmak-freze-alumin-8569d9.jpg', C2, 3),
-    1183: km('PRO', 'celik', false, null, 'Ø4–Ø14', 'Kaplamalı'),
+    1183: km('PRO', 'celik', false, 'kaldor-pro-karbur-matkap-celik-b-9e9b.jpg', 'Ø4–Ø14', 'Kaplamalı'),
     1184: km('PRO', 'celik', true, null, 'Ø6–Ø10', 'Kaplamalı'),
     1185: km('PRO', 'aluminyum', false, null, 'Ø4–Ø10', 'Kaplamasız'),
     1186: km('PRO', 'paslanmaz', false, null, 'Ø4–Ø10', 'Genel amaçlı geometri, kaplamalı'),
