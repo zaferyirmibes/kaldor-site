@@ -33,16 +33,18 @@
   /* Karbür matkap (Jinoo D21/D25/D26): ölçüler Jinoo kataloğu/teklif açıklamasından [L1 kanal boyu, Sap D, L] */
   var KO = { '040-3D': [24, 6, 66], '060-3D': [24, 6, 66], '080-3D': [34, 8, 79], '100-3D': [47, 10, 89], '120-3D': [55, 12, 102], '140-3D': [60, 14, 107],
     '040-5D': [36, 6, 74], '060-5D': [44, 6, 82], '080-5D': [53, 8, 91], '100-5D': [61, 10, 103], '120-5D': [71, 12, 118], '140-5D': [77, 14, 124] };
-  var KMU = '/kaldor-pro-karbur-matkap-';
-  function km(seri, mk, ic, resim, cap) {
-    var M = MAT[mk];
+  function KU(mk, seri, ic) { return '/kaldor-' + (seri === 'PRO+' ? 'pro-plus' : 'pro') + '-karbur-matkap-' + mk + (ic ? '-ic-sogutmali' : ''); }
+  function km(seri, mk, ic, resim, cap, ek) {
+    var M = MAT[mk], alts = [];
+    if (mk === 'paslanmaz') alts.push(seri === 'PRO+' ? ['Daha ekonomik:', 'Aynı ölçülerin PRO serisi →', KU(mk, 'PRO', ic)] : ['Paslanmaza özel geometri:', 'Aynı ölçülerin PRO+ serisi →', KU(mk, 'PRO+', ic)]);
+    if (mk !== 'aluminyum') alts.push(ic ? ['Dış soğutma için:', 'Aynı ürünün soğutmasız versiyonu →', KU(mk, seri, false)] : ['İçten soğutma için:', 'Aynı ürünün iç soğutmalı versiyonu →', KU(mk, seri, true)]);
     return {
       tip: 'km', etiket: 'KALDOR ' + seri + ' · KARBÜR', baslik: 'Karbür Matkap · ' + (ic ? 'İç Soğutmalı' : 'Soğutmasız') + ' · ' + M.bas,
       iso: M.iso, isoRenk: M.r, isoYazi: M.y, mat: M.ad, matAlt: M.alt,
-      aciklama: M.acik + ' ' + (ic ? 'iç soğutmalı' : 'dış soğutmalı') + ' karbür matkap. 140° uç açısı, DIN 6535 HA sap; ' + cap + ' mm çap, 3xD ve 5xD delme boyu.',
+      aciklama: M.acik + ' ' + (ic ? 'iç soğutmalı' : 'dış soğutmalı') + ' karbür matkap. ' + ek + '; 140° uç açısı, DIN 6535 HA sap; ' + cap + ' mm çap, 3xD ve 5xD delme boyu.',
       resim: resim, cizimNet: 'km-cizim.png',
-      diger: [['Paslanmaz', KMU + 'paslanmaz'], ['Alüminyum', KMU + 'aluminyum']].filter(function (d) { return d[1] !== KMU + mk; }),
-      alt: ic ? ['Dış soğutmalı:', 'Aynı ürünün soğutmasız versiyonu →', KMU + mk] : ['İçten soğutma için:', 'Aynı ürünün iç soğutmalı versiyonu →', KMU + mk + '-ic-sogutmali'],
+      diger: [['Çelik', 'celik'], ['Paslanmaz', 'paslanmaz'], ['Alüminyum', 'aluminyum']].filter(function (d) { return d[1] !== mk; }).map(function (d) { return [d[0], KU(d[1], 'PRO', false)]; }),
+      alts: alts,
       yazi: YZ, olcu: KO, l1ad: 'Kanal boyu', tes: 'Siparişte teyit edilir', tt: 'Bu matkaba uygun tutucular',
       fl: [['all', 'Tümü'], ['3D', '3xD'], ['5D', '5xD'], ['a', 'Ø4–Ø8'], ['b', 'Ø10–Ø14']]
     };
@@ -57,7 +59,13 @@
     990: pf('CORE', 'paslanmaz', 'kaldor-core-karbur-parmak-freze-paslan-8b-877.jpg', C4),
     992: pf('CORE', 'sert-celik', 'kaldor-core-karbur-parmak-freze-sert-c-89e-4a.jpg', C4),
     994: pf('CORE', 'aluminyum', 'kaldor-core-karbur-parmak-freze-alumin-8569d9.jpg', C2, 3),
-    1183: km('PRO', 'celik', false, null, 'Ø4–Ø14')
+    1183: km('PRO', 'celik', false, null, 'Ø4–Ø14', 'Kaplamalı'),
+    1184: km('PRO', 'celik', true, null, 'Ø6–Ø10', 'Kaplamalı'),
+    1185: km('PRO', 'aluminyum', false, null, 'Ø4–Ø10', 'Kaplamasız'),
+    1186: km('PRO', 'paslanmaz', false, null, 'Ø4–Ø10', 'Genel amaçlı geometri, kaplamalı'),
+    1187: km('PRO+', 'paslanmaz', false, null, 'Ø4–Ø10', 'Paslanmaza özel geometri, TiAlSiN kaplama'),
+    1188: km('PRO', 'paslanmaz', true, null, 'Ø6–Ø8', 'Genel amaçlı geometri, kaplamalı'),
+    1189: km('PRO+', 'paslanmaz', true, null, 'Ø6–Ø8', 'Paslanmaza özel geometri, TiAlSiN kaplama')
   };
   var WA = '905013335887';
 
@@ -110,7 +118,7 @@
       return { id: p.id, ad: KM ? 'Ø' + String(d1).replace('.', ',') + ' · ' + by.replace('D', 'xD') : (lbl[p.id] || p.stokKodu), by: by, d1: d1, l1: o[0], d: o[1], l: o[2], kod: p.stokKodu, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : tes, fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
     }).sort(function (a, b) { return a.by === b.by ? a.d1 - b.d1 : (a.by < b.by ? -1 : 1); });
     var S = { f: 'all', rows: rows, sepet: 0, toplam: 0 };
-    var FL = c.fl || [['all', 'Tümü'], ['p', 'Fiyatlı ölçüler'], ['a', 'Ø1–Ø5'], ['b', 'Ø6–Ø10'], ['c', 'Ø12–Ø20']];
+    var FL = c.fl ? c.fl.filter(function (f) { return f[0] === 'all' || rows.some(function (r) { return f[0] === r.by || (f[0] === 'a' && r.d1 <= 8) || (f[0] === 'b' && r.d1 >= 10); }); }) : [['all', 'Tümü'], ['p', 'Fiyatlı ölçüler'], ['a', 'Ø1–Ø5'], ['b', 'Ø6–Ø10'], ['c', 'Ø12–Ø20']];
     var MM = c.tip === 'km' ? '' : ' mm', L1A = c.l1ad || 'Kesim boyu';
     function ok(r) { if (c.tip === 'km') return S.f === 'all' || r.by === S.f || (S.f === 'a' && r.d1 <= 8) || (S.f === 'b' && r.d1 >= 10); return S.f === 'all' || (S.f === 'p' && r.fiyat > 0) || (S.f === 'a' && r.d1 <= 5) || (S.f === 'b' && r.d1 >= 6 && r.d1 <= 10) || (S.f === 'c' && r.d1 >= 12); }
 
@@ -125,7 +133,7 @@
         '<div class="big"><img id="kpd-big" src="' + RS + '" alt="' + esc(c.baslik) + '"><img class="zm" id="kpd-zm" src="' + RS + '" alt=""' + (c.resim ? '' : ' style="display:none"') + '><img class="cz" id="kpd-bigcz" src="' + CZ + '" alt="Teknik resim" style="display:none"></div></div>' +
         '<div class="r"><div><div class="et">' + esc(c.etiket) + '</div><h1 class="t">' + esc(c.baslik) + '</h1><div class="ml"><span class="iso" style="background:' + c.isoRenk + ';color:' + c.isoYazi + '">' + c.iso + '</span><b style="font-weight:600">' + esc(c.mat) + '</b><span style="color:#5B6675">' + esc(c.matAlt) + '</span></div></div>' +
         '<p class="d">' + esc(c.aciklama) + '</p>' +
-        '<div class="mid"><div class="bs"><div class="k">BAŞKA SEÇENEKLER</div><div class="ln"><span>Farklı malzeme için:</span>' + diger + '</div><div class="ln"><span>' + c.alt[0] + '</span><a href="' + c.alt[2] + '">' + c.alt[1] + '</a></div></div></div>' +
+        '<div class="mid"><div class="bs"><div class="k">BAŞKA SEÇENEKLER</div><div class="ln"><span>Farklı malzeme için:</span>' + diger + '</div>' + (c.alts || [c.alt]).map(function (x) { return '<div class="ln"><span>' + x[0] + '</span><a href="' + x[2] + '">' + x[1] + '</a></div>'; }).join('') + '</div></div>' +
         '<div class="bt"><div class="inf"><span>Fiyatlar <b>KDV hariç</b></span><i>·</i><a class="by" href="/UyeGiris">Bayi fiyatı için giriş yapın →</a></div><div class="bb"><a class="pr" href="#kpd-liste">Ölçü seç ↓</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, ' + m.productName + ' hakkında bilgi almak istiyorum. ' + location.href) + '">WhatsApp</a></div></div></div></div>';
     }
     function liste() {
