@@ -41,7 +41,7 @@ window.fetch=function(u,o){
 })();
 ;
 /* TASINDI */(function k(){/* ERKEN MENU v1 */if(document.readyState=='loading'&&!k.go){if(!k.mo){k.mo=new MutationObserver(function(ms){var w=document.getElementById('wide-nav');if(!w||k.go)return;for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(!w.contains(n)&&(w.compareDocumentPosition(n)&4)){k.go=1;k.mo.disconnect();k();return}}});k.mo.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',function(){if(!k.go){k.go=1;k.mo.disconnect();k()}})}return}
-/* KALDOR MENU v12b (freze uçları canlı) */
+/* KALDOR MENU v12c (karbür matkaplar canlı) */
 var D=document;['kmx','kmx-css','kmd','khk'].forEach(function(i){var e=D.getElementById(i);if(e)e.remove()});
 var Y=0;
 function S(q){return 'Arama?q='+encodeURIComponent(q)}
@@ -84,7 +84,7 @@ var M=[
  {t:'Mikro Frezeler',c:[C('Mikro',[['Ø0,2 – Ø3',Y]])]},
  {t:'Özel Frezeler',c:[C('Özel',[['Pah frezeleri',Y],['T kanal frezeleri',Y],['Diş frezeleri',Y]])]}]},
 {id:'dt',t:'Delik İşleme',r:[
- {t:'Karbür Matkaplar',c:[C('Karbür Matkaplar',[['Soğutmalı',Y],['Soğutmasız',Y]])]},
+ {t:'Karbür Matkaplar',h:'karbur-matkaplar',c:[C('Soğutmasız',[['Çelik','kaldor-pro-karbur-matkap-celik'],['Paslanmaz','kaldor-pro-karbur-matkap-paslanmaz'],['Paslanmaz PRO+','kaldor-pro-plus-karbur-matkap-paslanmaz'],['Alüminyum','kaldor-pro-karbur-matkap-aluminyum']],'karbur-matkaplar'),C('İç Soğutmalı',[['Çelik','kaldor-pro-karbur-matkap-celik-ic-sogutmali'],['Paslanmaz','kaldor-pro-karbur-matkap-paslanmaz-ic-sogutmali'],['Paslanmaz PRO+','kaldor-pro-plus-karbur-matkap-paslanmaz-ic-sogutmali']],'karbur-matkaplar')]},
  {t:'Uçlu Matkaplar',c:[C('Uçlu Matkaplar',[['2xD',Y],['3xD',Y],['4xD',Y]])]},
  {t:'Başlıklı Matkaplar',c:[C('Başlıklı Matkaplar',[['Gövdeler',Y],['Değiştirilebilir başlıklar',Y]])]},
  {t:'Kılavuzlar',c:[C('Kılavuzlar',[['Kör delik',Y],['Boydan delik',Y],['Form (talaşsız)',Y]])]},
@@ -282,7 +282,7 @@ function ttl(t,sub){return '<div class="p-ttl">'+t+(sub?'<small>'+sub+'</small>'
 function ft(h,t){return '<div class="kx-ft p-ft2"><span></span><a href="/'+h+'">'+t+' →</a></div>'}
 function m(i,html){var e=b.querySelector('.kx-main[data-i="'+i+'"]');if(e)e.innerHTML=html}
 // kesiciler: başlık + malzeme karoları (yakında)
-m(0,ttl('Karbür Matkaplar','Soğutmalı · Soğutmasız')+mat()+YK);
+m(0,'<div class="p-g2">'+card('Soğutmasız','karbur-matkaplar',sb('PRO',0,lnk([['Çelik','kaldor-pro-karbur-matkap-celik'],['Paslanmaz','kaldor-pro-karbur-matkap-paslanmaz'],['Alüminyum','kaldor-pro-karbur-matkap-aluminyum']]))+sb('PRO+',0,lnk([['Paslanmaz','kaldor-pro-plus-karbur-matkap-paslanmaz']])))+card('İç Soğutmalı','karbur-matkaplar',sb('PRO',0,lnk([['Çelik','kaldor-pro-karbur-matkap-celik-ic-sogutmali'],['Paslanmaz','kaldor-pro-karbur-matkap-paslanmaz-ic-sogutmali']]))+sb('PRO+',0,lnk([['Paslanmaz','kaldor-pro-plus-karbur-matkap-paslanmaz-ic-sogutmali']])))+'</div>'+'<div class="p-lab">Malzemeye göre seçim</div><div class="p-mt">'+C.map(function(c){var L={P:'kaldor-pro-karbur-matkap-celik',M:'kaldor-pro-karbur-matkap-paslanmaz',N:'kaldor-pro-karbur-matkap-aluminyum'}[c[0]];return L?'<a href="/'+L+'"><q style="background:'+c[1]+'">'+c[0]+'</q><b>'+c[2]+'</b></a>':'<span class="sn"><q style="background:'+c[1]+'">'+c[0]+'</q><b>'+c[2]+'</b><u>Yakında</u></span>'}).join('')+'</div>'+ft('karbur-matkaplar','Tüm karbür matkapları incele'));
 m(3,ttl('Kılavuzlar','Kör delik · Boydan delik · Form (talaşsız)')+mat()+YK);
 m(4,ttl('Raybalar','Karbür · Makine · Ayarlı')+mat()+YK);
 // takımlar: kutu → alt başlık → kod (yakında)
