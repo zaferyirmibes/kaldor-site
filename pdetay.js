@@ -153,7 +153,7 @@
         var act = r.fiyat > 0 ? (r.sepette ? '<span class="ok">Sepette ✓</span>' : '<button type="button" class="b1" data-add="' + i + '">Sepete ekle</button>')
           : '<button type="button" class="b2' + (r.teklif ? ' on' : '') + '" data-tk="' + i + '">' + (r.teklif ? 'Listede ✓' : 'Teklif iste') + '</button>';
         h += '<div class="rw" data-r="' + i + '"><b>' + esc(r.ad) + '</b><span>' + r.l1 + '</span><span>' + r.d + '</span><span>' + r.l + '</span><span class="sk">' + esc(r.kod) + '</span>' +
-          (r.fiyat > 0 ? '<span class="tl">' + (r.gun ? 'En geç ' + r.gun + ' gün' : (c.tes || 'Sipariş üzerine')) + '</span><span><b style="color:#14284B">' + eur(r.fiyat) + '</b>' + (r.tlf ? '<small class="tr">≈ ' + tl(r.tlf) + '</small>' : '') + '</span>' : '<span class="sk">—</span><span style="font-weight:600;color:#5B6675">Fiyat sorunuz</span>') +
+          (r.fiyat > 0 ? '<span class="tl">' + (r.gun ? 'En geç ' + r.gun + ' gün' : (c.tes || 'Siparişte teyit edilir')) + '</span><span><b style="color:#14284B">' + eur(r.fiyat) + '</b>' + (r.tlf ? '<small class="tr">≈ ' + tl(r.tlf) + '</small>' : '') + '</span>' : '<span style="color:#5B6675">Sorunuz</span><span style="font-weight:600;color:#5B6675">Fiyat sorunuz</span>') +
           '<div class="ac">' + q + act + '</div></div>';
       });
       var nt = S.rows.filter(function (r) { return r.teklif; }).length;
