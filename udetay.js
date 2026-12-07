@@ -58,7 +58,7 @@
     var m = window.productDetailModel, P = window.KUD_P; if (!m || !P || document.getElementById('kpd')) return;
     var me = null; P.forEach(function (p) { if (p[0] === m.productId) me = p; }); if (!me) return;
     var anchor = document.querySelector('.ProductDetail'); if (!anchor) return;
-    var N = coz(me[2]); var FRZ = N.tip === 'Freze Ucu'; var KNL = N.tip === 'Kanal Ucu', DIS = N.tip === 'Diş Ucu', DK = DIS && /Kater/i.test(me[2]);
+    var N = coz(me[2]); var SH = /\bPCD\b/.test(me[2]) ? 'PCD' : /Solid CBN/i.test(me[2]) ? 'Solid CBN' : /\bCBN\b/.test(me[2]) ? 'CBN' : ''; var FRZ = N.tip === 'Freze Ucu'; var KNL = N.tip === 'Kanal Ucu', DIS = N.tip === 'Diş Ucu', DK = DIS && /Kater/i.test(me[2]);
     /* tablolar */
     var gen = null, olc = null, alan = document.querySelector('#divUrunOzellikAlani');
     [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) {
@@ -159,6 +159,7 @@
         var AP = DU.filter(function (u) { return prf(u[0]) === myP; }).map(function (u) { return [kod(u[0]) + (/İç/.test(u[0]) ? ' iç' : ' dış'), '/' + u[1]]; }); if (AP.length) satir.push(['Aynı profil:', AP]);
         var DP = DU.filter(function (u) { return kod(u[0]) === myK && prf(u[0]) !== myP; }).map(function (u) { return [prf(u[0]), '/' + u[1]]; }); if (DP.length) satir.push(['Diğer profiller:', DP]); } }
     if (FRZ) { satir = []; var KF0 = (window.KUD_L || []).filter(function (u) { return u[2] !== m.productId && /Freze Ucu/i.test(u[0]); }).map(function (u) { return [u[0].replace(/\s*(Yüksek İlerleme|Kopya|Tarama)?\s*Freze Ucu.*$/i, '').trim(), '/' + u[1]]; }); if (KF0.length) satir.push(['Diğer freze uçları:', KF0]); }
+    if (SH) { satir = []; var shOf = function (nm) { return /\bPCD\b/.test(nm) ? 'PCD' : /Solid CBN/i.test(nm) ? 'Solid CBN' : /\bCBN\b/.test(nm) ? 'CBN' : ''; }; var SL = (window.KUD_P || []).filter(function (u) { return u[0] !== m.productId && shOf(u[2]); }).map(function (u) { var z = shOf(u[2]); return [u[2].split(' ')[0] + ' ' + z, '/' + u[1], z.replace('Solid ', '')]; }); var g1 = SH.replace('Solid ', ''), A1 = SL.filter(function (x) { return x[2] === g1; }), A2 = SL.filter(function (x) { return x[2] !== g1; }); if (A1.length) satir.push(['Diğer ' + g1 + ' uçlar:', A1.map(function (x) { return [x[0], x[1]]; })]); if (A2.length) satir.push([(g1 === 'CBN' ? 'PCD' : 'CBN') + ' uçlar:', A2.map(function (x) { return [x[0], x[1]]; })]); }
     if (KNL) { satir = []; var KL0 = (window.KUD_L || []).filter(function (u) { return u[2] !== m.productId && /Kanal Ucu/i.test(u[0]); }).map(function (u) { return [u[0].replace(/\s*Kanal Ucu\s*/i, ' ').replace(/\s+/g, ' ').trim(), '/' + u[1]]; }); if (KL0.length) satir.push(['Diğer kanal uçları:', KL0]); }
     /* resimler */
     var resimler = (m.productImages || []).map(function (i) { var s = ''; for (var k in i) if (typeof i[k] === 'string' && /\.(jpg|png|webp)$/i.test(i[k])) { s = i[k]; break; } return s.split('/').pop(); }).filter(Boolean);
@@ -185,7 +186,7 @@
     var KCb = kol.map(function (k) { return GW[k] || (/^fn /.test(k) ? 'minmax(78px,.8fr)' : '') || 'minmax(36px,.4fr)'; }).join(' '), KCN = KCb + ' minmax(106px,.9fr) minmax(104px,.9fr) 208px', KCC = KCb + ' minmax(98px,.8fr) minmax(82px,.8fr) 176px';
     root.style.setProperty('--kc', KCN);
     var kh = KH;
-    var etiket = 'KALDOR' + (kalKod ? ' · ' + kalKod : ''), baslik = DIS ? String(m.productName).replace(/\s+(Çelik|Paslanmaz|Süper Alaşım|Döküm)\b.*$/, '').replace(/\s*–\s*TX$/, '').trim() + (N.mat ? ' · ' + N.mat : '') : N.f + ' ' + N.tip + ' · ' + (N.mat || '');
+    var etiket = 'KALDOR' + (kalKod ? ' · ' + kalKod : ''), baslik = DIS ? String(m.productName).replace(/\s+(Çelik|Paslanmaz|Süper Alaşım|Döküm)\b.*$/, '').replace(/\s*–\s*TX$/, '').trim() + (N.mat ? ' · ' + N.mat : '') : N.f + (SH ? ' ' + SH : '') + ' ' + N.tip + ' · ' + (N.mat || '');
     var ic = ISOC[N.iso] || ['#14284B', '#fff'];
     function ikiSatir(x) { var t = String(x || '').replace(/\s*\*\s*$/, '').trim(), mm = t.match(/^([^(]+?)\s*\(([^)]+)\)$/); return mm ? esc(mm[1]) + '<small class="s2">' + esc(mm[2]) + '</small>' : esc(t || '–'); }
 

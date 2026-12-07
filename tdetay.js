@@ -162,6 +162,8 @@
     var ac = 'İşleme merkezleri için ' + N.tKucuk + '. ' + (CUM[N.t] || '').replace(/^\s+/, '');
     var ops = genR['Uygun operasyonlar'] || ''; if (ops) { ops = ops.charAt(0).toLocaleLowerCase('tr-TR') + ops.slice(1); if ((ac + '; ' + ops + ' için.').length <= 150) ac += '; ' + ops + ' için.'; else ac += '.'; } else ac += '.';
     if (ac.length > 165) ac = 'İşleme merkezleri için ' + N.tKucuk + '. ' + (CUM[N.t] || '') + '.';
+    if (/Tarama Kafası/i.test(N.ad || '')) { var ucT = (N.ad.match(/\b(SEET|SEKT|APMT|APKT|SDMT|ONMU|XNMU|RDMT|ROMT)(\s+\w+)?/) || [])[0] || ''; ac = (/90°/.test(N.ad) ? '90° ' : /45°/.test(N.ad) ? '45° ' : '') + (/Saplı/i.test(N.ad) ? 'saplı ' : '') + 'tarama kafası.' + (ucT ? ' ' + ucT + ' uçlarla kullanılır.' : ''); ac = ac.charAt(0).toLocaleUpperCase('tr-TR') + ac.slice(1); }
+    ac = ac.replace(/\.\s*\.$/, '.');
     if (N.t === 'kat') { var uq2 = []; rows.forEach(function (r) { var u = ilkH === 'Uç' ? String(r.v[0] || '').trim() : ''; if (u && u !== '–' && uq2.indexOf(u) < 0) uq2.push(u); });
       ac = ((N.aci ? N.aci + ' ' : '') + (N.yon ? N.yon.toLocaleLowerCase('tr-TR') + ' ' : '') + N.tKucuk + (N.kod ? ' (' + N.kod + ')' : '') + '.' + (N.hp ? ' Yüksek basınçlı (HP) iç soğutmalı.' : '') + (uq2.length ? ' ' + uq2.slice(0, 2).join(' / ') + ' uçlarla kullanılır.' : '')); ac = ac.charAt(0).toLocaleUpperCase('tr-TR') + ac.slice(1);
       if (ac.length > 165) ac = ac.replace(/ \([A-Z]+\)/, ''); }
