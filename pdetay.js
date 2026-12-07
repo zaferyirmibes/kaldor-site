@@ -34,14 +34,14 @@
   var KO = { '040-3D': [24, 6, 66], '060-3D': [24, 6, 66], '080-3D': [34, 8, 79], '100-3D': [47, 10, 89], '120-3D': [55, 12, 102], '140-3D': [60, 14, 107],
     '040-5D': [36, 6, 74], '060-5D': [44, 6, 82], '080-5D': [53, 8, 91], '100-5D': [61, 10, 103], '120-5D': [71, 12, 118], '140-5D': [77, 14, 124] };
   function KU(mk, seri, ic) { return '/kaldor-' + (seri === 'PRO+' ? 'pro-plus' : 'pro') + '-karbur-matkap-' + mk + (ic ? '-ic-sogutmali' : ''); }
-  function km(seri, mk, ic, resim, cap, ek) {
+  function km(seri, mk, ic, resim, cap, ek, ti) {
     var M = MAT[mk], alts = [];
     if (mk === 'paslanmaz') alts.push(seri === 'PRO+' ? ['Daha ekonomik:', 'Aynı ölçülerin PRO serisi →', KU(mk, 'PRO', ic)] : ['Paslanmaza özel geometri:', 'Aynı ölçülerin PRO+ serisi →', KU(mk, 'PRO+', ic)]);
     if (mk !== 'aluminyum') alts.push(ic ? ['Dış soğutma için:', 'Aynı ürünün soğutmasız versiyonu →', KU(mk, seri, false)] : ['İçten soğutma için:', 'Aynı ürünün iç soğutmalı versiyonu →', KU(mk, seri, true)]);
     return {
       tip: 'km', etiket: 'KALDOR ' + seri + ' · KARBÜR', baslik: 'Karbür Matkap · ' + (ic ? 'İç Soğutmalı' : 'Soğutmasız') + ' · ' + M.bas,
-      iso: M.iso, isoRenk: M.r, isoYazi: M.y, mat: M.ad, matAlt: M.alt,
-      aciklama: M.acik + ' ' + (ic ? 'iç soğutmalı' : 'dış soğutmalı') + ' karbür matkap. ' + ek + '; 140° uç açısı, DIN 6535 HA sap; ' + cap + ' mm çap, 3xD ve 5xD delme boyu.',
+      iso: M.iso, isoRenk: M.r, isoYazi: M.y, mat: M.ad, matAlt: M.alt + (ti ? ' · ayrıca titanyum (ISO S)' : ''),
+      aciklama: (ti ? 'Paslanmaz çelik ve titanyum alaşımları işleme için' : M.acik) + ' ' + (ic ? 'iç soğutmalı' : 'dış soğutmalı') + ' karbür matkap. ' + ek + '; 140° uç açısı, DIN 6535 HA sap; ' + cap + ' mm çap, 3xD ve 5xD delme boyu.',
       resim: resim, cizimNet: 'km-cizim.png',
       diger: [['Çelik', 'celik'], ['Paslanmaz', 'paslanmaz'], ['Alüminyum', 'aluminyum']].filter(function (d) { return d[1] !== mk; }).map(function (d) { return [d[0], KU(d[1], 'PRO', false)]; }),
       alts: alts,
@@ -59,13 +59,13 @@
     990: pf('CORE', 'paslanmaz', 'kaldor-core-karbur-parmak-freze-paslan-8b-877.jpg', C4),
     992: pf('CORE', 'sert-celik', 'kaldor-core-karbur-parmak-freze-sert-c-89e-4a.jpg', C4),
     994: pf('CORE', 'aluminyum', 'kaldor-core-karbur-parmak-freze-alumin-8569d9.jpg', C2, 3),
-    1183: km('PRO', 'celik', false, 'kaldor-pro-karbur-matkap-celik-b-9e9b.jpg', 'Ø4–Ø14', 'Kaplamalı'),
-    1184: km('PRO', 'celik', true, null, 'Ø6–Ø10', 'Kaplamalı'),
-    1185: km('PRO', 'aluminyum', false, null, 'Ø4–Ø10', 'Kaplamasız'),
-    1186: km('PRO', 'paslanmaz', false, null, 'Ø4–Ø10', 'Genel amaçlı geometri, kaplamalı'),
-    1187: km('PRO+', 'paslanmaz', false, null, 'Ø4–Ø10', 'Paslanmaza özel geometri, TiAlSiN kaplama'),
-    1188: km('PRO', 'paslanmaz', true, null, 'Ø6–Ø8', 'Genel amaçlı geometri, kaplamalı'),
-    1189: km('PRO+', 'paslanmaz', true, null, 'Ø6–Ø8', 'Paslanmaza özel geometri, TiAlSiN kaplama')
+    1183: km('PRO', 'celik', false, 'kaldor-pro-karbur-matkap-celik-b288c8.jpg', 'Ø4–Ø14', 'Kaplamalı'),
+    1184: km('PRO', 'celik', true, 'kaldor-pro-karbur-matkap-celik-ic-sogu-d620a4.jpg', 'Ø6–Ø10', 'Kaplamalı'),
+    1185: km('PRO', 'aluminyum', false, 'kaldor-pro-karbur-matkap-aluminyum-a9-962.jpg', 'Ø4–Ø10', 'Kaplamasız'),
+    1186: km('PRO', 'paslanmaz', false, 'kaldor-pro-karbur-matkap-paslanmaz-1-01df.jpg', 'Ø4–Ø10', 'Genel amaçlı geometri, kaplamalı'),
+    1187: km('PRO+', 'paslanmaz', false, 'kaldor-pro-karbur-matkap-paslanmaz-2-a034.jpg', 'Ø4–Ø10', 'Paslanmaza özel geometri, TiAlSiN kaplama', 1),
+    1188: km('PRO', 'paslanmaz', true, 'kaldor-pro-karbur-matkap-paslanmaz-ic--94-48f.jpg', 'Ø6–Ø8', 'Genel amaçlı geometri, kaplamalı'),
+    1189: km('PRO+', 'paslanmaz', true, 'kaldor-pro-karbur-matkap-paslanmaz-ic--e-bdef.jpg', 'Ø6–Ø8', 'Paslanmaza özel geometri, TiAlSiN kaplama', 1)
   };
   var WA = '905013335887';
 
