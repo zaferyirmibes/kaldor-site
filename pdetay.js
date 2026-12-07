@@ -46,7 +46,7 @@
       diger: [['Çelik', 'celik'], ['Paslanmaz', 'paslanmaz'], ['Alüminyum', 'aluminyum']].filter(function (d) { return d[1] !== mk; }).map(function (d) { return [d[0], KU(d[1], 'PRO', false)]; }),
       alts: alts,
       yazi: YZ, olcu: KO, l1ad: 'Kanal boyu', tes: 'Siparişte teyit edilir', tt: 'Bu matkaba uygun tutucular',
-      fl: [['all', 'Tümü'], ['3D', '3xD'], ['5D', '5xD'], ['a', 'Ø4–Ø8'], ['b', 'Ø10–Ø14']]
+      fl: [['all', 'Tümü'], ['3D', '3xD'], ['5D', '5xD'], ['a', 'Ø4–Ø8'], ['b', 'Ø10 ve üstü']]
     };
   }
   var C4 = 'kaldor-pro-kati-karbur-parmak-freze-ce-b-ac6b.jpg', C2 = 'kaldor-pro-kati-karbur-parmak-freze-al-4c932b.jpg';
