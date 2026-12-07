@@ -63,8 +63,8 @@ var M=[
  {t:'Statik Taret Blokları',h:'bmt-statik-takimlar',c:[C('BMT Statik Bloklar',[['Dış çap blokları','bmt-dis-cap-tutucular'],['İç çap blokları','bmt-ic-cap-bara-tutucular'],['Alın işleme blokları','bmt-alin-tutucular'],['Çok yönlü bloklar','bmt-cok-yonlu-tutucular']],'bmt-statik-takimlar'),C('VDI Statik Bloklar',[['Dış çap blokları',Y],['İç çap blokları',Y],['Çiftli bloklar',Y]])]},
  {t:'Kater Yedek Parçaları',c:[C('Yedek Parçalar',[['Kater vidaları',Y],['Baskı pabuçları',Y],['Altlıklar / şimler',Y],['Torx anahtarlar',Y]])]}]},
 {id:'ft',t:'Freze Takımları',h:'freze-takimlari',r:[
- {t:'Alın Freze Takımları',h:'tarama-kafalari',c:[C('Alın Freze',[['Kovanlı','tarama-kafalari']])]},
- {t:'90° Omuz Freze Takımları',h:'sapli-tarama-kafalari',c:[C('90° Omuz',[['Saplı','sapli-tarama-kafalari'],['Kovanlı',Y]])]},
+ {t:'Alın Freze Takımları',h:'tarama-kafalari',c:[C('Alın Freze',[['Tarama Kafaları','tarama-kafalari']])]},
+ {t:'90° Omuz Freze Takımları',h:'sapli-tarama-kafalari',c:[C('90° Omuz',[['Saplı Tarama Kafaları','sapli-tarama-kafalari'],['Tarama Kafaları',Y]])]},
  {t:'Yüksek İlerlemeli Frezeler',c:[C('Yüksek İlerleme',[['Saplı',Y],['Vidalı başlık',Y]])]},
  {t:'Kanal Freze Takımları',c:[C('Kanal',[['Disk frezeler',Y],['Testere frezeler',Y]])]},
  {t:'Profil Freze Takımları',c:[C('Profil',[['Yuvarlak uçlu (kopya)',Y]])]},
@@ -261,7 +261,7 @@ if(b){
 // FREZE TAKIMLARI (değiştirilebilir uçlu gövdeler — yakında)
 var f=w.querySelector('.kx-body[data-c="ft"]');
 if(f){
- var FY=[[0,'Alın Freze Takımları',[['Kovanlı','tarama-kafalari']],['SEMT','SEKT','ONMU'],'tarama-kafalari'],[1,'90° Omuz Freze Takımları',[['Saplı','sapli-tarama-kafalari'],['Kovanlı']],['APMT','APKT'],'sapli-tarama-kafalari'],[2,'Yüksek İlerlemeli Frezeler',[['Saplı'],['Vidalı Başlık']],['LNMU','WNMU']],[3,'Kanal Freze Takımları',[['Disk Frezeler'],['Testere Frezeler']],0],[4,'Profil Freze Takımları',[['Yuvarlak Uçlu (Kopya)']],['RPMT','RDMT']],[5,'Modüler Freze Takımları',[['Vidalı Başlıklar'],['Gövdeler'],['Uzatma ve Adaptörler']],0]];
+ var FY=[[0,'Alın Freze Takımları',[['Tarama Kafaları','tarama-kafalari']],['SEMT','SEKT','ONMU'],'tarama-kafalari'],[1,'90° Omuz Freze Takımları',[['Saplı Tarama Kafaları','sapli-tarama-kafalari'],['Tarama Kafaları']],['APMT','APKT'],'sapli-tarama-kafalari'],[2,'Yüksek İlerlemeli Frezeler',[['Saplı'],['Vidalı Başlık']],['LNMU','WNMU']],[3,'Kanal Freze Takımları',[['Disk Frezeler'],['Testere Frezeler']],0],[4,'Profil Freze Takımları',[['Yuvarlak Uçlu (Kopya)']],['RPMT','RDMT']],[5,'Modüler Freze Takımları',[['Vidalı Başlıklar'],['Gövdeler'],['Uzatma ve Adaptörler']],0]];
  FY.forEach(function(p){var on=p[2].some(function(s){return s[1]});m(f,p[0],'<div class="p-g1">'+card(p[1],p[4]||0,p[2].map(function(s){return sb(s[0],s[1]||0,'',s[1]?0:1)}).join('')+(p[3]?sb('Uyumlu Uçlar',0,plain(p[3]),1):''),on?0:1)+'</div>'+(on?'':YK)+'<div class="kx-ft p-ft2"><span></span><a href="/kesici-uclar">Tüm kesici uçları incele →</a></div>')});
 }
 var css='#kmx .kx-body[data-c="pf"] .kx-main,#kmx .kx-body[data-c="ft"] .kx-main{padding:22px 26px 16px!important}#kmx .kx-body[data-c="pf"],#kmx .kx-body[data-c="ft"]{min-height:430px}'+
