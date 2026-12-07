@@ -77,7 +77,7 @@ var M=[
  {t:'Özel Tutucular',c:[C('Mandren',[['Mandren tutucular',Y]])]},
  {t:'Tutucu Aksesuarları',h:'tutucu-aksesuarlari',c:[C('Pensler',[['ER pensler','pens'],['Sızdırmaz pensler','pens?t=ersa'],['Hidrolik pensler','pens?t=hid'],['Kılavuz pensleri (ER-G)','pens?t=erg']],'pens'),C('Somun, Anahtar ve Sıkma',[['Pens somunları','pens-somunu'],['Pens anahtarları','pens-anahtari'],['Takım sıkma aparatları',Y]],'tutucu-aksesuarlari?g=somun'),C('Çekme Cıvataları',[['BT30 cıvataları','cekme-civatasi?t=bt30'],['BT40 cıvataları','cekme-civatasi?t=bt40'],['BT50 cıvataları','cekme-civatasi?t=bt50']],'cekme-civatasi'),C('Soğutma ve Uzatma',[['HSK soğutma boruları','hsk-sogutma-borusu'],['Shrink-fit uzatma','shrink-fit-uzatma']])]}]},
 {id:'pf',t:'Parmak Frezeler',h:'parmak-frezeler',r:[
- {t:'Düz Uçlu Frezeler',h:'parmak-frezeler',c:[C('Düz Uçlu',[['Çelik için','parmak-frezeler?filtre=td-5|11'],['Paslanmaz için','parmak-frezeler?filtre=td-5|12'],['Sert çelik için','parmak-frezeler?filtre=td-5|13'],['Alüminyum için','parmak-frezeler?filtre=td-5|14']],'parmak-frezeler')]},
+ {t:'Düz Uçlu Frezeler',h:'parmak-frezeler',c:[C('Düz Uçlu',[['Çelik için','parmak-frezeler?filtre=td-5|11'],['Paslanmaz için','parmak-frezeler?filtre=td-5|12'],['Sert çelik için','parmak-frezeler?filtre=td-5|13'],['Alüminyum için','parmak-frezeler?filtre=td-5|14'],['Titanyum için','parmak-frezeler?filtre=td-5|15']],'parmak-frezeler')]},
  {t:'Küre Uçlu Frezeler',c:[C('Küre Uçlu',[['Kısa seri',Y],['Uzun seri',Y]])]},
  {t:'Köşe Radyüslü Frezeler',c:[C('Köşe Radyüslü',[['Genel amaçlı',Y],['Sert malzeme',Y]])]},
  {t:'Kaba Talaş Frezeleri',c:[C('Kaba Talaş',[['Talaş kırıcılı',Y]])]},
@@ -237,7 +237,7 @@ var s2=D.createElement('style');s2.id='kmx-tt2';s2.textContent=css;D.head.append
 function sb(t,h,cd,sn){return '<div class="p-sb"><div class="p-sh">'+(h&&!sn?'<a href="/'+h+'">'+t+'</a>':t)+'</div>'+(cd||'')+'</div>'}
 function card(t,h,inner,sn,tag){return '<div class="kx-card p-c4'+(sn?' sn':'')+'"><h5><span>'+(h&&!sn?'<a href="/'+h+'">'+t+'</a>':t)+'</span>'+(tag?'<small class="p-tg">'+tag+'</small>':'')+(sn?'<u>Yakında</u>':'')+'</h5>'+inner+'</div>'}
 function plain(l){return '<div class="p-cd">'+l.map(function(x){return '<span>'+x+'</span>'}).join('<i>·</i>')+'</div>'}
-var C=[['P','#1F6FD1','Çelik',11],['M','#E0A800','Paslanmaz',12],['K','#D9342B','Döküm',0],['N','#2E9E4F','Alüminyum',14],['S','#E07B1A','Süper Alaşım',0],['H','#67707B','Sert Çelik',13]];
+var C=[['P','#1F6FD1','Çelik',11],['M','#E0A800','Paslanmaz',12],['K','#D9342B','Döküm',0],['N','#2E9E4F','Alüminyum',14],['S','#E07B1A','Titanyum',15],['H','#67707B','Sert Çelik',13]];
 function mat(live){return '<div class="p-lab">Malzemeye göre seçim</div><div class="p-mt">'+C.map(function(c){return live&&c[3]?'<a href="/parmak-frezeler?filtre=td-5|'+c[3]+'"><q style="background:'+c[1]+'">'+c[0]+'</q><b>'+c[2]+'</b></a>':'<span class="sn"><q style="background:'+c[1]+'">'+c[0]+'</q><b>'+c[2]+'</b><u>Yakında</u></span>'}).join('')+'</div>'}
 var YK='<div class="p-yk2">Bu grup yakında sitede. Talep ve ön bilgi için <a href="https://wa.me/905013335887" target="_blank" rel="noopener">WhatsApp\'tan yazın →</a></div>';
 function ft(h,t){return '<div class="kx-ft p-ft2"><span></span><a href="/'+h+'">'+t+' →</a></div>'}

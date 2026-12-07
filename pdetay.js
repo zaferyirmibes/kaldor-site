@@ -1,4 +1,4 @@
-/* KALDOR ürün detay v2 (parmak freze + karbür matkap, 07.12.2026) — yalnız CFG'deki ürünlerde çalışır; Ticimax'in kendi bloğu gizli kalır (yedek) */
+/* KALDOR ürün detay v2 (parmak freze + karbür matkap + titanyum, 07.12.2026) — yalnız CFG'deki ürünlerde çalışır; Ticimax'in kendi bloğu gizli kalır (yedek) */
 (function () {
   var BASE = ((document.currentScript && document.currentScript.src) || '').replace(/[^\/]*$/, '');
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -14,19 +14,23 @@
     celik: { ad: 'Çelik', bas: 'Çelik', alt: '(ISO P)', iso: 'P', r: '#1E6CB5', y: '#fff', acik: 'Çelik işleme için' },
     paslanmaz: { ad: 'Paslanmaz çelik', bas: 'Paslanmaz', alt: '(ISO M)', iso: 'M', r: '#F2D500', y: '#0E1A2B', acik: 'Paslanmaz çelik işleme için' },
     'sert-celik': { ad: 'Sertleştirilmiş çelik', bas: 'Sert Çelik', alt: '(ISO H)', iso: 'H', r: '#67707B', y: '#fff', acik: 'Sertleştirilmiş çelik işleme için' },
-    aluminyum: { ad: 'Alüminyum', bas: 'Alüminyum', alt: 've demir dışı metaller', iso: 'N', r: '#237A3B', y: '#fff', acik: 'Alüminyum ve demir dışı metaller için' }
+    aluminyum: { ad: 'Alüminyum', bas: 'Alüminyum', alt: 've demir dışı metaller', iso: 'N', r: '#237A3B', y: '#fff', acik: 'Alüminyum ve demir dışı metaller için' },
+    titanyum: { ad: 'Titanyum alaşımları', bas: 'Titanyum', alt: '(ISO S)', iso: 'S', r: '#E07B1A', y: '#fff', acik: 'Titanyum alaşımları işleme için' }
   };
   var DIGER = { celik: 'Çelik', paslanmaz: 'Paslanmaz', 'sert-celik': 'Sertleştirilmiş çelik', aluminyum: 'Alüminyum' };
   function pf(seri, mk, resim, cizim, ag) {
-    var M = MAT[mk], al = mk === 'aluminyum', pro = seri === 'PRO', U = pro ? PFU : CFU;
+    var M = MAT[mk], al = mk === 'aluminyum', pro = seri === 'PRO', U = pro ? PFU : CFU, ti = mk === 'titanyum';
     var n = al ? 18 : 17, agiz = ag || (al ? 2 : 4);
+    var dg = Object.keys(DIGER).filter(function (k) { return k !== mk; }).map(function (k) { return [DIGER[k], U + k]; });
+    if (!ti) dg.push(['Titanyum', CFU + 'titanyum']);
     return {
       etiket: 'KALDOR ' + seri + ' · KARBÜR', baslik: 'Parmak Freze · ' + agiz + ' Ağız · ' + M.bas,
       iso: M.iso, isoRenk: M.r, isoYazi: M.y, mat: M.ad, matAlt: M.alt,
-      aciklama: M.acik + ' ' + agiz + ' ağızlı karbür parmak freze. ' + (pro ? 'Avrupa karbüründen üretilir' : 'Genel işler için ekonomik seri') + '; Ø1–Ø20 mm arasında ' + n + ' ölçü.',
+      aciklama: M.acik + ' ' + agiz + ' ağızlı karbür parmak freze. ' + (pro ? 'Avrupa karbüründen üretilir' : 'Genel işler için ekonomik seri') + (ti ? '; Ø6–Ø12 mm arasında 4 ölçü.' : '; Ø1–Ø20 mm arasında ' + n + ' ölçü.'),
       resim: resim, cizim: cizim, cizimNet: agiz === 2 ? 'pf-cizim-2agiz.png' : 'pf-cizim-4agiz.png',
-      diger: Object.keys(DIGER).filter(function (k) { return k !== mk; }).map(function (k) { return [DIGER[k], U + k]; }),
-      alt: pro ? ['Daha ekonomik:', 'Aynı ürünün CORE serisi →', CFU + mk] : ['Daha yüksek performans:', 'Aynı ürünün PRO serisi →', PFU + mk],
+      diger: dg,
+      alt: ti ? ['Daha yüksek performans:', 'PRO serisi paslanmaz frezesi →', PFU + 'paslanmaz'] : pro ? ['Daha ekonomik:', 'Aynı ürünün CORE serisi →', CFU + mk] : ['Daha yüksek performans:', 'Aynı ürünün PRO serisi →', PFU + mk],
+      tes: ti ? 'Siparişte teyit edilir' : undefined,
       yazi: YZ, olcu: pro ? (al ? O2 : O4) : (al ? O2C : O4C)
     };
   }
@@ -59,6 +63,7 @@
     990: pf('CORE', 'paslanmaz', 'kaldor-core-karbur-parmak-freze-paslan-8b-877.jpg', C4),
     992: pf('CORE', 'sert-celik', 'kaldor-core-karbur-parmak-freze-sert-c-89e-4a.jpg', C4),
     994: pf('CORE', 'aluminyum', 'kaldor-core-karbur-parmak-freze-alumin-8569d9.jpg', C2, 3),
+    1190: pf('CORE', 'titanyum', 'kaldor-core-karbur-parmak-freze-titany-080-42.jpg', C4),
     1183: km('PRO', 'celik', false, 'kaldor-pro-karbur-matkap-celik-b288c8.jpg', 'Ø4–Ø14', 'Kaplamalı'),
     1184: km('PRO', 'celik', true, 'kaldor-pro-karbur-matkap-celik-ic-sogu-d620a4.jpg', 'Ø6–Ø10', 'Kaplamalı'),
     1185: km('PRO', 'aluminyum', false, 'kaldor-pro-karbur-matkap-aluminyum-a9-962.jpg', 'Ø4–Ø10', 'Kaplamasız'),
@@ -118,9 +123,10 @@
       return { id: p.id, ad: KM ? 'Ø' + String(d1).replace('.', ',') + ' · ' + by.replace('D', 'xD') : (lbl[p.id] || p.stokKodu), by: by, d1: d1, l1: o[0], d: o[1], l: o[2], kod: p.stokKodu, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : tes, fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
     }).sort(function (a, b) { return a.by === b.by ? a.d1 - b.d1 : (a.by < b.by ? -1 : 1); });
     var S = { f: 'all', rows: rows, sepet: 0, toplam: 0 };
-    var FL = c.fl ? c.fl.filter(function (f) { return f[0] === 'all' || rows.some(function (r) { return f[0] === r.by || (f[0] === 'a' && r.d1 <= 8) || (f[0] === 'b' && r.d1 >= 10); }); }) : [['all', 'Tümü'], ['p', 'Fiyatlı ölçüler'], ['a', 'Ø1–Ø5'], ['b', 'Ø6–Ø10'], ['c', 'Ø12–Ø20']];
+    function okf(f, r) { if (f === 'all') return true; if (c.tip === 'km') return r.by === f || (f === 'a' && r.d1 <= 8) || (f === 'b' && r.d1 >= 10); return (f === 'p' && r.fiyat > 0) || (f === 'a' && r.d1 <= 5) || (f === 'b' && r.d1 >= 6 && r.d1 <= 10) || (f === 'c' && r.d1 >= 12); }
+    var FL = (c.fl || [['all', 'Tümü'], ['p', 'Fiyatlı ölçüler'], ['a', 'Ø1–Ø5'], ['b', 'Ø6–Ø10'], ['c', 'Ø12–Ø20']]).filter(function (f) { return f[0] === 'all' || (f[0] === 'p' ? rows.some(function (r) { return !(r.fiyat > 0); }) && rows.some(function (r) { return r.fiyat > 0; }) : rows.some(function (r) { return okf(f[0], r); })); });
     var MM = c.tip === 'km' ? '' : ' mm', L1A = c.l1ad || 'Kesim boyu';
-    function ok(r) { if (c.tip === 'km') return S.f === 'all' || r.by === S.f || (S.f === 'a' && r.d1 <= 8) || (S.f === 'b' && r.d1 >= 10); return S.f === 'all' || (S.f === 'p' && r.fiyat > 0) || (S.f === 'a' && r.d1 <= 5) || (S.f === 'b' && r.d1 >= 6 && r.d1 <= 10) || (S.f === 'c' && r.d1 >= 12); }
+    function ok(r) { return okf(S.f, r); }
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var root = document.createElement('div'); root.id = 'kpd';

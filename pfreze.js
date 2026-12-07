@@ -1,9 +1,10 @@
 /* KALDOR pfreze.js – parmak freze + karbür matkap liste kartı + kategori malzeme filtresi (07.12.2026) */
 (function(){
-  var MAT={celik:['P','Çelik',4],paslanmaz:['M','Paslanmaz',4],'sert-celik':['H','Sertleştirilmiş çelik',4],aluminyum:['N','Alüminyum',2]};
-  var RK={P:'#1E9BD7',M:'#F2D500',H:'#9AA3AD',N:'#2DB34A'};
-  var OLC={celik:17,paslanmaz:17,'sert-celik':17,aluminyum:18};
-  var FV={P:11,M:12,H:13,N:14};
+  var MAT={celik:['P','Çelik',4],paslanmaz:['M','Paslanmaz',4],'sert-celik':['H','Sertleştirilmiş çelik',4],aluminyum:['N','Alüminyum',2],titanyum:['S','Titanyum',4]};
+  var RK={P:'#1E9BD7',M:'#F2D500',H:'#9AA3AD',N:'#2DB34A',S:'#E07B1A'};
+  var OLC={celik:17,paslanmaz:17,'sert-celik':17,aluminyum:18,titanyum:4};
+  var RNG={titanyum:'Ø6 – Ø12 mm'};
+  var FV={P:11,M:12,H:13,N:14,S:15};
   var css='.pf-hide{display:none!important}'+
     '.pf-l2{display:flex;align-items:center;font:600 14.5px/19.6px Inter,sans-serif;color:#0E1A2B;margin-top:2px;white-space:nowrap;overflow:hidden}'+
     '.pf-l2 b{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:3px;font:700 10.5px/1 Inter,sans-serif;margin-right:6px;color:#111}'+
@@ -30,7 +31,7 @@
       if(f.km){nm.style.setProperty('min-height','0','important');['min-height','height'].forEach(function(k){a.style.setProperty(k,k=='height'?'auto':'0','important')});}
       if(!p.querySelector('.pf-l2')){
         var l2=document.createElement('div');l2.className='pf-l2';l2.innerHTML='<b style="background:'+RK[f.x[0]]+'">'+f.x[0]+'</b>'+f.x[1]+'<i>· '+f.ser+'</i>';
-        var l3=document.createElement('div');l3.className='pf-l3';l3.innerHTML=f.km?f.o[0]+' ölçü: <span>'+f.o[1]+' mm · 3xD, 5xD</span>':OLC[f.k]+' ölçü: <span>Ø1 – Ø20 mm</span>';
+        var l3=document.createElement('div');l3.className='pf-l3';l3.innerHTML=f.km?f.o[0]+' ölçü: <span>'+f.o[1]+' mm · 3xD, 5xD</span>':OLC[f.k]+' ölçü: <span>'+(RNG[f.k]||'Ø1 – Ø20 mm')+'</span>';
         nm.parentNode.insertBefore(l3,nm.nextSibling);nm.parentNode.insertBefore(l2,nm.nextSibling);
       }
     });
@@ -40,7 +41,7 @@
     var list=document.querySelector('.ProductList,.productList,#ProductPageProductList');if(!list)return;
     var q=decodeURIComponent((location.search.match(/[?&]filtre=([^&]*)/)||[])[1]||''),cur=+((q.match(/td-5\|(\d+)/)||[])[1]||0);
     var h='<span class="sl">Malzeme seç</span><a href="/parmak-frezeler"'+(cur?'':' class="on"')+'>Tümü</a>';
-    ['P','M','H','N'].forEach(function(L){var k=Object.keys(MAT).filter(function(x){return MAT[x][0]===L})[0];h+='<a href="/parmak-frezeler?filtre=td-5|'+FV[L]+'"'+(cur===FV[L]?' class="on"':'')+'><b style="background:'+RK[L]+'">'+L+'</b>'+MAT[k][1]+'</a>'});
+    ['P','M','H','N','S'].forEach(function(L){var k=Object.keys(MAT).filter(function(x){return MAT[x][0]===L})[0];h+='<a href="/parmak-frezeler?filtre=td-5|'+FV[L]+'"'+(cur===FV[L]?' class="on"':'')+'><b style="background:'+RK[L]+'">'+L+'</b>'+MAT[k][1]+'</a>'});
     var d=document.createElement('div');d.id='pf-filt';d.innerHTML=h;list.parentNode.insertBefore(d,list);
   }
   function run(){addCss();kart();filt()}
