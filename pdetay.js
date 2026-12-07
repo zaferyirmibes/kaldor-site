@@ -1,4 +1,4 @@
-/* KALDOR ürün detay v1 (Örnek 5, 01.12.2026) — yalnız CFG'deki ürünlerde çalışır; Ticimax'in kendi bloğu gizli kalır (yedek) */
+/* KALDOR ürün detay v2 (parmak freze + karbür matkap, 07.12.2026) — yalnız CFG'deki ürünlerde çalışır; Ticimax'in kendi bloğu gizli kalır (yedek) */
 (function () {
   var BASE = ((document.currentScript && document.currentScript.src) || '').replace(/[^\/]*$/, '');
   var IMG = 'https://static.ticimax.cloud/75802/uploads/urunresimleri/buyuk/';
@@ -30,6 +30,23 @@
       yazi: YZ, olcu: pro ? (al ? O2 : O4) : (al ? O2C : O4C)
     };
   }
+  /* Karbür matkap (Jinoo D21/D25/D26): ölçüler Jinoo kataloğu/teklif açıklamasından [L1 kanal boyu, Sap D, L] */
+  var KO = { '040-3D': [24, 6, 66], '060-3D': [24, 6, 66], '080-3D': [34, 8, 79], '100-3D': [47, 10, 89], '120-3D': [55, 12, 102], '140-3D': [60, 14, 107],
+    '040-5D': [36, 6, 74], '060-5D': [44, 6, 82], '080-5D': [53, 8, 91], '100-5D': [61, 10, 103], '120-5D': [71, 12, 118], '140-5D': [77, 14, 124] };
+  var KMU = '/kaldor-pro-karbur-matkap-';
+  function km(seri, mk, ic, resim, cap) {
+    var M = MAT[mk];
+    return {
+      tip: 'km', etiket: 'KALDOR ' + seri + ' · KARBÜR', baslik: 'Karbür Matkap · ' + (ic ? 'İç Soğutmalı' : 'Soğutmasız') + ' · ' + M.bas,
+      iso: M.iso, isoRenk: M.r, isoYazi: M.y, mat: M.ad, matAlt: M.alt,
+      aciklama: M.acik + ' ' + (ic ? 'iç soğutmalı' : 'dış soğutmalı') + ' karbür matkap. 140° uç açısı, DIN 6535 HA sap; ' + cap + ' mm çap, 3xD ve 5xD delme boyu.',
+      resim: resim, cizimNet: 'km-cizim.png',
+      diger: [['Paslanmaz', KMU + 'paslanmaz'], ['Alüminyum', KMU + 'aluminyum']].filter(function (d) { return d[1] !== KMU + mk; }),
+      alt: ic ? ['Dış soğutmalı:', 'Aynı ürünün soğutmasız versiyonu →', KMU + mk] : ['İçten soğutma için:', 'Aynı ürünün iç soğutmalı versiyonu →', KMU + mk + '-ic-sogutmali'],
+      yazi: YZ, olcu: KO, l1ad: 'Kanal boyu', tes: 'Siparişte teyit edilir', tt: 'Bu matkaba uygun tutucular',
+      fl: [['all', 'Tümü'], ['3D', '3xD'], ['5D', '5xD'], ['a', 'Ø4–Ø8'], ['b', 'Ø10–Ø14']]
+    };
+  }
   var C4 = 'kaldor-pro-kati-karbur-parmak-freze-ce-b-ac6b.jpg', C2 = 'kaldor-pro-kati-karbur-parmak-freze-al-4c932b.jpg';
   var CFG = {
     991: pf('PRO', 'celik', 'kaldor-pro-karbur-parmak-freze-celik--4d6e-.jpg', C4),
@@ -39,7 +56,8 @@
     989: pf('CORE', 'celik', 'kaldor-core-karbur-parmak-freze-celik--a9ee8.jpg', C4),
     990: pf('CORE', 'paslanmaz', 'kaldor-core-karbur-parmak-freze-paslan-8b-877.jpg', C4),
     992: pf('CORE', 'sert-celik', 'kaldor-core-karbur-parmak-freze-sert-c-89e-4a.jpg', C4),
-    994: pf('CORE', 'aluminyum', 'kaldor-core-karbur-parmak-freze-alumin-8569d9.jpg', C2, 3)
+    994: pf('CORE', 'aluminyum', 'kaldor-core-karbur-parmak-freze-alumin-8569d9.jpg', C2, 3),
+    1183: km('PRO', 'celik', false, null, 'Ø4–Ø14')
   };
   var WA = '905013335887';
 
@@ -84,23 +102,27 @@
     var tes = ''; var te = [].slice.call(document.querySelectorAll('.ProductDetail div')).filter(function (e) { return e.children.length < 3 && /Tahmini teslimat/.test(e.textContent); }).pop();
     if (te) { var mm = te.textContent.match(/(\d+)\s*gün/); if (mm) tes = mm[1]; }
     var rows = (m.products || []).map(function (p) {
-      var key = String(p.stokKodu).replace(/-C$/, '').split('-').slice(-2).join('-'); var o = c.olcu[key] || ['–', '–', '–'];
+      var KM = c.tip === 'km', kp = String(p.stokKodu).replace(/-(C|PP)$/, '').replace(/-IS$/, '').split('-');
+      var key = kp.slice(-2).join('-'); var o = c.olcu[key] || ['–', '–', '–'];
       var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
-      var d1 = parseFloat(String(lbl[p.id] || '').replace('Ø', '').replace(',', '.')) || 0;
-      return { id: p.id, ad: lbl[p.id] || p.stokKodu, d1: d1, l1: o[0], d: o[1], l: o[2], kod: p.stokKodu, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : tes, fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
-    }).sort(function (a, b) { return a.d1 - b.d1; });
+      var d1 = KM ? (parseInt(kp[kp.length - 2], 10) / 10 || 0) : (parseFloat(String(lbl[p.id] || '').replace('Ø', '').replace(',', '.')) || 0);
+      var by = KM ? kp[kp.length - 1] : '';
+      return { id: p.id, ad: KM ? 'Ø' + String(d1).replace('.', ',') + ' · ' + by.replace('D', 'xD') : (lbl[p.id] || p.stokKodu), by: by, d1: d1, l1: o[0], d: o[1], l: o[2], kod: p.stokKodu, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : tes, fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
+    }).sort(function (a, b) { return a.by === b.by ? a.d1 - b.d1 : (a.by < b.by ? -1 : 1); });
     var S = { f: 'all', rows: rows, sepet: 0, toplam: 0 };
-    var FL = [['all', 'Tümü'], ['p', 'Fiyatlı ölçüler'], ['a', 'Ø1–Ø5'], ['b', 'Ø6–Ø10'], ['c', 'Ø12–Ø20']];
-    function ok(r) { return S.f === 'all' || (S.f === 'p' && r.fiyat > 0) || (S.f === 'a' && r.d1 <= 5) || (S.f === 'b' && r.d1 >= 6 && r.d1 <= 10) || (S.f === 'c' && r.d1 >= 12); }
+    var FL = c.fl || [['all', 'Tümü'], ['p', 'Fiyatlı ölçüler'], ['a', 'Ø1–Ø5'], ['b', 'Ø6–Ø10'], ['c', 'Ø12–Ø20']];
+    var MM = c.tip === 'km' ? '' : ' mm', L1A = c.l1ad || 'Kesim boyu';
+    function ok(r) { if (c.tip === 'km') return S.f === 'all' || r.by === S.f || (S.f === 'a' && r.d1 <= 8) || (S.f === 'b' && r.d1 >= 10); return S.f === 'all' || (S.f === 'p' && r.fiyat > 0) || (S.f === 'a' && r.d1 <= 5) || (S.f === 'b' && r.d1 >= 6 && r.d1 <= 10) || (S.f === 'c' && r.d1 >= 12); }
 
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var root = document.createElement('div'); root.id = 'kpd';
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
 
     function hero() {
+      var RS = c.resim ? IMG + c.resim : CZ;
       var diger = c.diger.map(function (d) { return '<a href="' + d[1] + '">' + esc(d[0]) + ' →</a>'; }).join('');
-      return '<div class="h"><div class="g"><div class="th"><button type="button" class="on" data-im="' + c.resim + '" aria-label="Ürün resmi"><img src="' + IMG + c.resim + '" alt=""></button><button type="button" data-im="cz" aria-label="Teknik resim"><img src="' + CZ + '" alt="" style="padding:4px"></button></div>' +
-        '<div class="big"><img id="kpd-big" src="' + IMG + c.resim + '" alt="' + esc(c.baslik) + '"><img class="zm" id="kpd-zm" src="' + IMG + c.resim + '" alt=""><img class="cz" id="kpd-bigcz" src="' + CZ + '" alt="Teknik resim" style="display:none"></div></div>' +
+      return '<div class="h"><div class="g"><div class="th"><button type="button" class="on" data-im="' + (c.resim || 'cz0') + '" aria-label="Ürün resmi"><img src="' + RS + '" alt=""></button><button type="button" data-im="cz" aria-label="Teknik resim"><img src="' + CZ + '" alt="" style="padding:4px"></button></div>' +
+        '<div class="big"><img id="kpd-big" src="' + RS + '" alt="' + esc(c.baslik) + '"><img class="zm" id="kpd-zm" src="' + RS + '" alt=""' + (c.resim ? '' : ' style="display:none"') + '><img class="cz" id="kpd-bigcz" src="' + CZ + '" alt="Teknik resim" style="display:none"></div></div>' +
         '<div class="r"><div><div class="et">' + esc(c.etiket) + '</div><h1 class="t">' + esc(c.baslik) + '</h1><div class="ml"><span class="iso" style="background:' + c.isoRenk + ';color:' + c.isoYazi + '">' + c.iso + '</span><b style="font-weight:600">' + esc(c.mat) + '</b><span style="color:#5B6675">' + esc(c.matAlt) + '</span></div></div>' +
         '<p class="d">' + esc(c.aciklama) + '</p>' +
         '<div class="mid"><div class="bs"><div class="k">BAŞKA SEÇENEKLER</div><div class="ln"><span>Farklı malzeme için:</span>' + diger + '</div><div class="ln"><span>' + c.alt[0] + '</span><a href="' + c.alt[2] + '">' + c.alt[1] + '</a></div></div></div>' +
@@ -117,16 +139,16 @@
         var act = r.fiyat > 0 ? (r.sepette ? '<span class="ok">Sepette ✓</span>' : '<button type="button" class="b1" data-add="' + i + '">Sepete ekle</button>')
           : '<button type="button" class="b2' + (r.teklif ? ' on' : '') + '" data-tk="' + i + '">' + (r.teklif ? 'Listede ✓' : 'Teklif iste') + '</button>';
         h += '<div class="rw" data-r="' + i + '"><b>' + esc(r.ad) + '</b><span>' + r.l1 + '</span><span>' + r.d + '</span><span>' + r.l + '</span><span class="sk">' + esc(r.kod) + '</span>' +
-          (r.fiyat > 0 ? '<span class="tl">' + (r.gun ? 'En geç ' + r.gun + ' gün' : 'Sipariş üzerine') + '</span><span><b style="color:#14284B">' + eur(r.fiyat) + '</b>' + (r.tlf ? '<small class="tr">≈ ' + tl(r.tlf) + '</small>' : '') + '</span>' : '<span class="sk">—</span><span style="font-weight:600;color:#5B6675">Fiyat sorunuz</span>') +
+          (r.fiyat > 0 ? '<span class="tl">' + (r.gun ? 'En geç ' + r.gun + ' gün' : (c.tes || 'Sipariş üzerine')) + '</span><span><b style="color:#14284B">' + eur(r.fiyat) + '</b>' + (r.tlf ? '<small class="tr">≈ ' + tl(r.tlf) + '</small>' : '') + '</span>' : '<span class="sk">—</span><span style="font-weight:600;color:#5B6675">Fiyat sorunuz</span>') +
           '<div class="ac">' + q + act + '</div></div>';
       });
       var nt = S.rows.filter(function (r) { return r.teklif; }).length;
       h += '</div></div><div class="nt" style="padding:10px 16px">Fiyatlar adet başına · TL karşılığı günün kuruyla, kesin tutar sepette · Fiyatsız ölçülerde adet girip "Teklif iste" ile listeye ekleyin, hepsini tek mesajla gönderin</div><div class="ft"><span>Bayi misiniz? <a href="/UyeGiris">Giriş yapın, bayi fiyatlarını görün</a></span>' + (nt ? '<button type="button" data-wa="1">' + nt + ' ölçü için WhatsApp\'tan teklif iste</button>' : '') + '</div></div>' +
-        '<aside class="sp"><div class="k">TEKNİK RESİM</div><div class="czw"><img src="' + CZ + '" alt="Teknik resim">' + ['d1', 'd', 'l1', 'l'].map(function (k) { var y = (c.yazi || {})[k]; return y ? '<span class="ov ' + (y[2] || '') + '" data-ov="' + k + '" style="left:' + y[0] + '%;top:' + y[1] + '%"></span>' : ''; }).join('') + '</div><div class="lg"><b>D1</b><span>Kesici çap</span><b>L1</b><span>Kesim boyu</span><b>D</b><span>Sap çapı</span><b>L</b><span>Toplam boy</span></div><div class="sel" id="kpd-sel">Satırın üzerine gelin, ölçüler burada görünür.</div></aside></div>';
+        '<aside class="sp"><div class="k">TEKNİK RESİM</div><div class="czw"><img src="' + CZ + '" alt="Teknik resim">' + ['d1', 'd', 'l1', 'l'].map(function (k) { var y = (c.yazi || {})[k]; return y ? '<span class="ov ' + (y[2] || '') + '" data-ov="' + k + '" style="left:' + y[0] + '%;top:' + y[1] + '%"></span>' : ''; }).join('') + '</div><div class="lg"><b>D1</b><span>Kesici çap</span><b>L1</b><span>' + L1A + '</span><b>D</b><span>Sap çapı</span><b>L</b><span>Toplam boy</span></div><div class="sel" id="kpd-sel">Satırın üzerine gelin, ölçüler burada görünür.</div></aside></div>';
       return h;
     }
     function tutucu() {
-      return '<div class="tt"><h2>Bu frezeye uygun tutucular</h2><div class="s">Seçtiğiniz ölçünün sap çapına uygun tutucuyu aynı siparişe ekleyebilirsiniz.</div><div class="cg">' +
+      return '<div class="tt"><h2>' + (c.tt || 'Bu frezeye uygun tutucular') + '</h2><div class="s">Seçtiğiniz ölçünün sap çapına uygun tutucuyu aynı siparişe ekleyebilirsiniz.</div><div class="cg">' +
         '<a href="/tutucu"><b>ER pens tutucu</b><span>Genel kullanım · ER pens ile</span><i>Tutuculara git →</i></a>' +
         '<a href="/tutucu"><b>Hidrolik tutucu</b><span>Düşük salgı · ince işlemler</span><i>Tutuculara git →</i></a>' +
         '<a href="/tutucu"><b>Shrink tutucu</b><span>Yüksek devir · rijit bağlama</span><i>Tutuculara git →</i></a></div></div>';
@@ -140,11 +162,11 @@
 
     root.addEventListener('mouseover', function (e) {
       var w = e.target.closest && e.target.closest('.rw[data-r]'); var el = document.getElementById('kpd-sel'); if (!w || !el) return;
-      var r = S.rows[+w.dataset.r]; var V = { d1: 'D1 ' + r.ad, d: 'D Ø' + r.d, l1: 'L1 ' + r.l1, l: 'L ' + r.l }; [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { o.textContent = V[o.dataset.ov]; o.style.display = 'block'; }); el.innerHTML = '<b>' + esc(r.ad) + ' mm</b><br>L1 kesim boyu <b>' + r.l1 + '</b> · Sap Ø <b>' + r.d + '</b> · L toplam <b>' + r.l + '</b> mm';
+      var r = S.rows[+w.dataset.r]; var V = { d1: 'D1 ' + r.ad, d: 'D Ø' + r.d, l1: 'L1 ' + r.l1, l: 'L ' + r.l }; [].forEach.call(root.querySelectorAll('.sp .ov'), function (o) { o.textContent = V[o.dataset.ov]; o.style.display = 'block'; }); el.innerHTML = '<b>' + esc(r.ad) + MM + '</b><br>L1 ' + L1A.toLowerCase() + ' <b>' + r.l1 + '</b> · Sap Ø <b>' + r.d + '</b> · L toplam <b>' + r.l + '</b> mm';
     });
     root.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.im) { var cz = b.dataset.im === 'cz'; document.getElementById('kpd-big').style.display = cz ? 'none' : ''; document.getElementById('kpd-zm').style.display = cz ? 'none' : ''; document.getElementById('kpd-bigcz').style.display = cz ? '' : 'none';  [].forEach.call(root.querySelectorAll('.th button'), function (x) { x.classList.toggle('on', x === b); }); return; }
+      if (b.dataset.im) { var cz = b.dataset.im === 'cz'; document.getElementById('kpd-big').style.display = cz ? 'none' : ''; document.getElementById('kpd-zm').style.display = (cz || !c.resim) ? 'none' : ''; document.getElementById('kpd-bigcz').style.display = cz ? '' : 'none';  [].forEach.call(root.querySelectorAll('.th button'), function (x) { x.classList.toggle('on', x === b); }); return; }
       if (b.dataset.f) { S.f = b.dataset.f; render(); return; }
       if (b.dataset.q) { var r = S.rows[+b.dataset.i]; r.adet = Math.max(1, r.adet + (+b.dataset.q)); render(); return; }
       if (b.dataset.tk) { var t = S.rows[+b.dataset.tk]; t.teklif = !t.teklif; render(); return; }
@@ -157,7 +179,7 @@
         render(); return;
       }
       if (b.dataset.wa) {
-        var sec = S.rows.filter(function (r) { return r.teklif; }).map(function (r) { return '- ' + r.ad + ' mm (' + r.kod + ') × ' + r.adet + ' adet'; }).join('\n');
+        var sec = S.rows.filter(function (r) { return r.teklif; }).map(function (r) { return '- ' + r.ad + MM + ' (' + r.kod + ') × ' + r.adet + ' adet'; }).join('\n');
         window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent('Merhaba, ' + m.productName + ' için fiyat teklifi istiyorum:\n' + sec + '\n' + location.href), '_blank');
       }
     });
