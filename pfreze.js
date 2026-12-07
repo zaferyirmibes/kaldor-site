@@ -27,6 +27,7 @@
       if(a.textContent!==t||a.children.length!==1){a.textContent=t;var k=document.createElement('span');k.className='kbd pf-hide';a.appendChild(k)}
       p.querySelectorAll('.kc-ana,.kc-spec,.kc-mat,.kc-var').forEach(function(e){e.classList.add('pf-hide')});
       var nm=p.querySelector('.productName');if(!nm)return;
+      if(f.km){nm.style.setProperty('min-height','0','important');['min-height','height'].forEach(function(k){a.style.setProperty(k,k=='height'?'auto':'0','important')});}
       if(!p.querySelector('.pf-l2')){
         var l2=document.createElement('div');l2.className='pf-l2';l2.innerHTML='<b style="background:'+RK[f.x[0]]+'">'+f.x[0]+'</b>'+f.x[1]+'<i>· '+f.ser+'</i>';
         var l3=document.createElement('div');l3.className='pf-l3';l3.innerHTML=f.km?f.o[0]+' ölçü: <span>'+f.o[1]+' mm · 3xD, 5xD</span>':OLC[f.k]+' ölçü: <span>Ø1 – Ø20 mm</span>';
