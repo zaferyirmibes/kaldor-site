@@ -1,4 +1,4 @@
-/* KALDOR pfreze.js – parmak freze liste kartı + kategori malzeme filtresi */
+/* KALDOR pfreze.js – parmak freze + karbür matkap liste kartı + kategori malzeme filtresi (07.12.2026) */
 (function(){
   var MAT={celik:['P','Çelik',4],paslanmaz:['M','Paslanmaz',4],'sert-celik':['H','Sertleştirilmiş çelik',4],aluminyum:['N','Alüminyum',2]};
   var RK={P:'#1E9BD7',M:'#F2D500',H:'#9AA3AD',N:'#2DB34A'};
@@ -16,19 +16,20 @@
     '#pf-filt a.on{border-color:#14284b;box-shadow:inset 0 0 0 1px #14284b}'+
     '#pf-filt a b{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;font:700 10px/1 Inter,sans-serif;color:#111}';
   function addCss(){if(document.getElementById('pf-css'))return;var s=document.createElement('style');s.id='pf-css';s.textContent=css;(document.head||document.documentElement).appendChild(s)}
-  function info(h){var m=(h||'').match(/kaldor-(core|pro)-kati-karbur-parmak-freze-([a-z-]+?)(?:[?#/]|$)/);if(!m||!MAT[m[2]])return null;return {ser:m[1].toUpperCase(),k:m[2],x:MAT[m[2]]}}
+  var KMO={'celik':[12,'Ø4 – Ø14'],'celik-ic':[6,'Ø6 – Ø10'],'aluminyum':[8,'Ø4 – Ø10'],'paslanmaz':[8,'Ø4 – Ø10'],'paslanmaz-ic':[4,'Ø6 – Ø8']};
+  function info(h){var k=(h||'').match(/kaldor-(pro|pro-plus)-karbur-matkap-(celik|paslanmaz|aluminyum)(-ic-sogutmali)?(?:[?#/]|$)/);if(k)return {km:1,ser:k[1]==='pro-plus'?'PRO+':'PRO',k:k[2],ic:!!k[3],x:MAT[k[2]],o:KMO[k[2]+(k[3]?'-ic':'')]};var m=(h||'').match(/kaldor-(core|pro)-kati-karbur-parmak-freze-([a-z-]+?)(?:[?#/]|$)/);if(!m||!MAT[m[2]])return null;return {ser:m[1].toUpperCase(),k:m[2],x:MAT[m[2]]}}
   function kart(){
     document.querySelectorAll('.productItem').forEach(function(p){
       var a=p.querySelector('.productName a')||p.querySelector('a[href]');if(!a)return;
       var f=info(p.querySelector('a[href]').getAttribute('href'));if(!f)return;
-      var t='Parmak Freze · '+(f.k==='aluminyum'?(f.ser==='CORE'?3:4):f.x[2])+' Ağız';
+      var t=f.km?'Karbür Matkap · '+(f.ic?'İç Soğutmalı':'Soğutmasız'):'Parmak Freze · '+(f.k==='aluminyum'?(f.ser==='CORE'?3:4):f.x[2])+' Ağız';
       a.setAttribute('data-kad',t);a.setAttribute('data-ks2',t);
       if(a.textContent!==t||a.children.length!==1){a.textContent=t;var k=document.createElement('span');k.className='kbd pf-hide';a.appendChild(k)}
       p.querySelectorAll('.kc-ana,.kc-spec,.kc-mat,.kc-var').forEach(function(e){e.classList.add('pf-hide')});
       var nm=p.querySelector('.productName');if(!nm)return;
       if(!p.querySelector('.pf-l2')){
         var l2=document.createElement('div');l2.className='pf-l2';l2.innerHTML='<b style="background:'+RK[f.x[0]]+'">'+f.x[0]+'</b>'+f.x[1]+'<i>· '+f.ser+'</i>';
-        var l3=document.createElement('div');l3.className='pf-l3';l3.innerHTML=OLC[f.k]+' ölçü: <span>Ø1 – Ø20 mm</span>';
+        var l3=document.createElement('div');l3.className='pf-l3';l3.innerHTML=f.km?f.o[0]+' ölçü: <span>'+f.o[1]+' mm · 3xD, 5xD</span>':OLC[f.k]+' ölçü: <span>Ø1 – Ø20 mm</span>';
         nm.parentNode.insertBefore(l3,nm.nextSibling);nm.parentNode.insertBefore(l2,nm.nextSibling);
       }
     });
