@@ -41,7 +41,7 @@ window.fetch=function(u,o){
 })();
 ;
 /* TASINDI */(function k(){/* ERKEN MENU v1 */if(document.readyState=='loading'&&!k.go){if(!k.mo){k.mo=new MutationObserver(function(ms){var w=document.getElementById('wide-nav');if(!w||k.go)return;for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(!w.contains(n)&&(w.compareDocumentPosition(n)&4)){k.go=1;k.mo.disconnect();k();return}}});k.mo.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',function(){if(!k.go){k.go=1;k.mo.disconnect();k()}})}return}
-/* KALDOR MENU v12 */
+/* KALDOR MENU v12b (freze uçları canlı) */
 var D=document;['kmx','kmx-css','kmd','khk'].forEach(function(i){var e=D.getElementById(i);if(e)e.remove()});
 var Y=0;
 function S(q){return 'Arama?q='+encodeURIComponent(q)}
@@ -52,7 +52,7 @@ function C(t,l,h){return {t:t,l:l,h:h}}
 var M=[
 {id:'ku',t:'Kesici Uçlar',h:'kesici-uclar',r:[
  {t:'Torna Uçları',h:'kesici-uclar',c:[C('Negatif',[['CNMG','cnmg-torna-uclari'],['DNMG','dnmg-torna-uclari'],['SNMG','snmg'],['TNMG','tnmg'],['VNMG','vnmg-torna-uclari'],['WNMG','wnmg-torna-uclari']],'negatif-torna-uclari'),C('Pozitif',[['CCMT','ccmt-torna-uclari'],['DCMT','dcmt-torna-uclari'],['SCMT','scmt'],['TCMT','tcmt'],['VBMT','vbmt'],['VCMT',Y]],'pozitif-torna-uclari'),C('Alüminyum',[['CCGX',Y],['DCGX',Y],['VCGX',Y]]),C('Döküm',[['CNMA','cnma-dokme-demir-torna-ucu'],['SNMA','snma-dokme-demir-torna-ucu'],['TNMA','tnma-dokme-demir-torna-ucu']])]},
- {t:'Freze Uçları',c:[C('Omuz (90°)',[['APMT',Y],['APKT',Y]]),C('Tarama',[['SEMT',Y],['SEKT',Y],['ONMU',Y]]),C('Yüksek İlerleme',[['LNMU',Y],['WNMU',Y]]),C('Kopya',[['RPMT',Y],['RDMT',Y]])]},
+ {t:'Freze Uçları',h:'freze-uclari',c:[C('Omuz (90°)',[['APMT','apmt-freze-ucu-celik-paslanmaz-dokum'],['APKT','apkt-freze-ucu-celik-paslanmaz-dokum']],'freze-uclari'),C('Tarama',[['SEET','seet-tarama-freze-ucu'],['SDMT','sdmt-freze-ucu-celik-paslanmaz-dokum']],'freze-uclari'),C('Yüksek İlerleme',[['XNMU','xnmu-yuksek-ilerleme-freze-ucu']],'freze-uclari'),C('Kopya',[['ROMT','romt-kopya-freze-ucu']],'freze-uclari')]},
  {t:'Kanal ve Kesme Uçları',h:'kanal-uclari',c:[C('Kanal',[['MGMN','kanal-uclari'],['MRMN','mrmn-tam-radyus-kanal-ucu-celik-paslanmaz']],'kanal-uclari'),C('Kesme',[['GTN',Y],['MGGN',Y]]),C('Alın Kanal',[['MGMN-F',Y]]),C('İç Kanal',[['CTP',Y]])]},
  {t:'Diş Açma Uçları',h:'dis-uclari',c:[C('Dış Diş (ER)',[['16ER','16er-metrik-dis-dis-ucu-celik-paslanmaz'],['60° Kısmi Profil','dis-dis-ucu-60-kismi-profil-celik-paslanmaz']],'dis-uclari'),C('İç Diş (IR)',[['11IR','11ir-metrik-ic-dis-ucu-celik-paslanmaz'],['16IR','16ir-metrik-ic-dis-ucu-celik-paslanmaz'],['60° Kısmi Profil','ic-dis-ucu-60-kismi-profil-celik-paslanmaz']],'dis-uclari')]},
  {t:'Delik İşleme Uçları',c:[C('U-Drill',[['WCMX',Y],['SPMG',Y]]),C('Matkap Başlıkları',[['Matkap başlıkları',Y]]),C('Baralama',[['CCMT / TPMT',Y]])]},
@@ -163,7 +163,13 @@ b.querySelector('.kx-main[data-i="3"]').innerHTML='<div class="p-g2">'+card('Dı
  hz([['16ER Metrik','16er-metrik-dis-dis-ucu-celik-paslanmaz'],['16IR Metrik','16ir-metrik-ic-dis-ucu-celik-paslanmaz'],['11IR Metrik','11ir-metrik-ic-dis-ucu-celik-paslanmaz'],['16ER 60° Kısmi Profil','dis-dis-ucu-60-kismi-profil-celik-paslanmaz']])+
  ft('dis-uclari','Tüm diş uçlarını incele');
 function yk(i,c1,l1,c2,l2,show){var d=i>3?'d2':'';b.querySelector('.kx-main[data-i="'+i+'"]').innerHTML='<div class="p-g2">'+card(c1,0,l1.map(function(x){return [x,0]}),1,d)+card(c2,0,l2.map(function(x){return [x,0]}),1,d)+'</div>'+mat('',[],0,show)+'<div class="p-lab">En Çok Tercih Edilenler</div><div class="p-yk2">Bu grup yakında sitede. Talep ve ön bilgi için <a href="https://wa.me/905013335887" target="_blank" rel="noopener">WhatsApp\'tan yazın →</a></div>'+ft('kesici-uclar','Tüm kesici uçları incele')}
-yk(1,'Omuz ve Tarama Uçları',['APMT','APKT','SEMT','SEKT','ONMU'],'Yüksek İlerleme ve Kopya',['LNMU','WNMU','RPMT','RDMT'],0);
+// Freze Uçları
+b.querySelector('.kx-main[data-i="1"]').innerHTML='<div class="p-g2">'+
+ card('Omuz ve Tarama Uçları','freze-uclari',[['APMT','apmt-freze-ucu-celik-paslanmaz-dokum'],['APKT','apkt-freze-ucu-celik-paslanmaz-dokum'],['SEET','seet-tarama-freze-ucu'],['SDMT','sdmt-freze-ucu-celik-paslanmaz-dokum']])+
+ card('Yüksek İlerleme ve Kopya','freze-uclari',[['XNMU','xnmu-yuksek-ilerleme-freze-ucu'],['ROMT','romt-kopya-freze-ucu']])+'</div>'+
+ mat('freze-uclari',['P','M','K'],0)+
+ hz([['APMT 1135','apmt-freze-ucu-celik-paslanmaz-dokum'],['APKT 1003','apkt-freze-ucu-celik-paslanmaz-dokum'],['SEET 12T3','seet-tarama-freze-ucu'],['SDMT 09T3','sdmt-freze-ucu-celik-paslanmaz-dokum']])+
+ ft('freze-uclari','Tüm freze uçlarını incele');
 yk(4,'U-Drill Uçları',['WCMX','SPMG'],'Matkap Başlıkları ve Baralama',['Matkap başlıkları','CCMT / TPMT'],['P','M','K','N','S']);
 yk(5,'Süper Sert Uçlar',['CBN','PCD'],'Seramik ve Karbür',['Seramik','Kaplamasız Karbür'],['K','N','S','H']);
 var css='#kmx .kx-body[data-c="ku"] .kx-main{padding:22px 26px 16px!important}'+
