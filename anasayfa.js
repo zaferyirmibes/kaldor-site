@@ -48,3 +48,10 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* v2: ikon şeridi — ürünü canlı olan gruplar (Yakında kaldırılır, sayfaya bağlanır) */
+(function(){
+  var L={'Freze Uçları':'/freze-uclari'};
+  function fx(){var n=0;Object.keys(L).forEach(function(t){var a=document.querySelector('a[title="'+t+'"]');if(!a)return;a.href=L[t];a.classList.remove('soon');var b=a.querySelector('em.kb');if(b)b.remove();n++});return n}
+  if(!fx())document.addEventListener('DOMContentLoaded',fx);
+  window.addEventListener('load',fx);
+})();
