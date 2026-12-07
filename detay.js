@@ -116,6 +116,11 @@ function cek(me){var k=kon(me);return function(n){return !!k&&/çekme civatas|ç
 function aks(me){var k=kon(me);if(!k)return [];if(k.t==='HSK')return [['Soğutma borusu','soğutma borusu',/^HSK Soğutma Borusu/i]];return [['Çekme cıvatası','çekme',cek(me)]]}
 var PENS=/^ER (Sızdırmaz )?Pens [A]+ Sınıfı/i,SOMUN=/^ER Pens (Somunu|Anahtarı)/i;
 var R=[
+ /* freze govdeleri <-> freze uclari (2026-12-08) */
+ {k:/Tarama Kafası.*SEET/i,g:[['Uyumlu uçlar','seet',/^SEET\b.*Ucu/i]]},
+ {k:/Tarama Kafası.*APMT/i,g:[['Uyumlu uçlar','apmt',/^APMT\b.*Ucu/i]]},
+ {k:/^SEET\b.*Ucu/i,g:[['Tarama kafası','tarama kafası',/Tarama Kafası.*SEET/i]]},
+ {k:/^APMT\b.*Ucu/i,g:[['Saplı tarama kafası','tarama kafası',/Tarama Kafası.*APMT/i]]},
  /* kayar otomat seri uclar (KM12, */
  {k:/^(?!KSB-)K[A-Z]+\d*-\S+.*Ucu\b/,g:function(me){var s=me.split('-')[0];return [['Uç tutucu',s,function(n){return n.indexOf(s+'-')===0&&/Tutucu/.test(n)}]]}},
  {k:/^(?!KSB-)K[A-Z]+\d*-\S+.*Tutucu/,g:function(me){var s=me.split('-')[0];return [['Uyumlu uçlar',s,function(n){return n.indexOf(s+'-')===0&&/Ucu\b/.test(n)}]]}},
