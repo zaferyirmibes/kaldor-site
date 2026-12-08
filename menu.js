@@ -120,7 +120,7 @@ tt:['mazak-bmt68-90-radyal-canli-takim-d1d2d4','KALDOR Torna Takımları','Profe
 tut:['bt40-er-pens-tutucu-pro-d0-991','KALDOR Takım Tutucular','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 mt:['capto-c6-dclnr-95-sag-dis-cap-torna-ka-466ad1','KALDOR Mill-Turn Takımları','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 ak:['er-pens-a-sinifi-468f-9','KALDOR Aksesuarlar','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
-ft:['mxa01-45-tarama-kafasi-seet-12t3-c1bee4','KALDOR Freze Takımları','Tarama kafaları ve saplı freze gövdeleri.','İncele →','freze-takimlari'],
+ft:['mxa01-45-tarama-kafasi-seet-12t3-f1-1b8','KALDOR Freze Takımları','Tarama kafaları ve saplı freze gövdeleri.','İncele →','freze-takimlari'],
 ko:['sdjcr-93-sag-dis-cap-torna-kater-kayar-88c-9b','KALDOR Kayar Otomat','Profesyonel talaşlı imalat çözümleri.','KALDOR\'u Keşfet →','kaldor'],
 mk:['bt30-er-pens-tutucu-pro-4335-a','KALDOR','CNC kesici takım ve tutucuda KALDOR kalitesi.','KALDOR\'u Keşfet →','kaldor']};
 function banner(t){var b=BN[t.id];if(!b)return '<div class="kx-bn sn"><b>'+t.t+' yakında</b><p>Ürün talebiniz ve ön bilgi için bize yazın.</p><a class="kx-btn" href="https://wa.me/905013335887" target="_blank" rel="noopener">WhatsApp ile sor</a></div>';return '<div class="kx-bn"><a class="kx-bi" href="/'+b[4]+'"><img loading="lazy" src="'+IMG+b[0]+'.jpg" alt=""></a><b>'+b[1]+'</b><p>'+b[2]+'</p><a class="kx-btn" href="/'+b[4]+'">'+b[3]+'</a></div>'}
