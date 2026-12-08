@@ -186,7 +186,7 @@
     var GW = { 'Altlık': 'minmax(64px,.8fr)', 'Boru ölçüsü': 'minmax(104px,1fr)', 'Adım aralığı': 'minmax(84px,.9fr)', P: DIS ? 'minmax(84px,.9fr)' : '', h: DIS ? 'minmax(84px,.9fr)' : '', 'İşlem': 'minmax(84px,.9fr)', 'Ölçü': 'minmax(96px,1fr)', ap: 'minmax(68px,.7fr)', fn: 'minmax(68px,.7fr)' };
     var KCb = kol.map(function (k) { return GW[k] || (/^fn /.test(k) ? 'minmax(78px,.8fr)' : '') || 'minmax(36px,.4fr)'; }).join(' '), KCN = KCb + ' minmax(106px,.9fr) minmax(104px,.9fr) 208px', KCC = KCb + ' minmax(98px,.8fr) minmax(82px,.8fr) 176px';
     root.style.setProperty('--kc', KCN);
-    var kh = KH;
+    var kh = KH; if ((FRZ || SH) && me[4] && EXT.length >= 5) kh = Math.max(30, Math.min(105, Math.round((EXT[3] - EXT[1] + 28) / (EXT[2] - EXT[0] + 28) * 100))); /* yeni gruplar: alan yüksekliği çizim oranına göre */
     var etiket = 'KALDOR' + (kalKod ? ' · ' + kalKod : ''), baslik = DIS ? String(m.productName).replace(/\s+(Çelik|Paslanmaz|Süper Alaşım|Döküm)\b.*$/, '').replace(/\s*–\s*TX$/, '').trim() + (N.mat ? ' · ' + N.mat : '') : N.f + (SH ? ' ' + SH : '') + ' ' + N.tip + ' · ' + (N.mat || '');
     var ic = ISOC[N.iso] || ['#14284B', '#fff'];
     function ikiSatir(x) { var t = String(x || '').replace(/\s*\*\s*$/, '').trim(), mm = t.match(/^([^(]+?)\s*\(([^)]+)\)$/); return mm ? esc(mm[1]) + '<small class="s2">' + esc(mm[2]) + '</small>' : esc(t || '–'); }
