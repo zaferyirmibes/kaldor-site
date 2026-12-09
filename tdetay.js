@@ -113,7 +113,7 @@
       if (!d && (N.t === 'bmt' || N.t === 'av') && Dk.length === 1) d = Dr[Dk[0]];
       if (!d && hasD && vv.length === 1) { var jd = Dh.indexOf('d'), dv = sayi(vv[0]), cd = Dk.filter(function (k) { return dv > 0 && sayi(Dr[k][jd]) === dv; }); if (cd.length === 1) d = Dr[cd[0]]; } /* v5.4: tek varyasyon (d) + ölçü satırı "Ø3 · 120 mm" ise d sütunundan eşle */
       var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
-      return { id: p.id, kod: p.stokKodu, vv: vv, vt: vs.map(function (x) { return x.ekSecenekTipiTanim; }), d: d, pre: pre, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : '', fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
+      return { id: p.id, kod: p.stokKodu, vv: vv, vt: vs.map(function (x) { return x.ekSecenekTipiTanim; }), d: d, pre: pre, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : '', fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, kd: (p.urunAdediKademeDeger > 1 ? p.urunAdediKademeDeger : 1), adet: (p.urunAdediMinimumDeger > 1 ? p.urunAdediMinimumDeger : 1), sepette: false, teklif: false };
     });
     if (!rows.length) return;
     var ilkH = hasD ? 'd' : tipKisa(ilkTip || '');
@@ -429,7 +429,7 @@
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.im != null && b.closest('.th')) { var i = +b.dataset.im; document.getElementById('kpd-big').src = IMG + resimler[i]; [].forEach.call(root.querySelectorAll('.th button'), function (x) { x.classList.toggle('on', x === b); }); return; }
       if (b.dataset.f) { S.f = b.dataset.f; render(); return; }
-      if (b.dataset.q) { var r = S.rows[+b.dataset.i]; r.adet = Math.max(1, r.adet + (+b.dataset.q)); render(); return; }
+      if (b.dataset.q) { var r = S.rows[+b.dataset.i]; r.adet = Math.max(r.kd || 1, r.adet + (+b.dataset.q) * (r.kd || 1)); render(); return; }
       if (b.dataset.tk) { var t = S.rows[+b.dataset.tk]; t.teklif = !t.teklif; render(); return; }
       if (b.dataset.add) {
         var a = S.rows[+b.dataset.add]; b.disabled = true; b.textContent = 'Ekleniyor…';
