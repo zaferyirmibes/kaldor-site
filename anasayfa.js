@@ -34,7 +34,7 @@
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
     var sec=document.createElement('section');sec.id='zf_onecikan';
     sec.innerHTML='<div class="zh"><div class="zt">Öne Çıkan Ürünler</div><a class="za" href="/'+TABS[0][1]+'">Tümünü Gör →</a></div><div class="zf-tabs">'+TABS.map(function(t,i){return '<button type="button" data-i="'+i+'">'+t[0]+'</button>'}).join('')+'</div><div class="zf-grid"></div>';
-    b7.parentNode.insertBefore(sec,b7);b7.style.display='none';if(b8)b8.style.display='none';
+    b7.parentNode.insertBefore(sec,b7);b7.style.display='none';if(b8)b8.style.display='none';var b9=document.getElementById('urunblok_9');if(b9)b9.style.display='none';/* BMT bloğu: Canlı Takımlar sekmesiyle tekrar etmesin (2026-12-09) */
     var grid=sec.querySelector('.zf-grid'),tabs=sec.querySelector('.zf-tabs'),za=sec.querySelector('.za'),cur=-1;
     function show(i){cur=i;za.setAttribute('href','/'+TABS[i][1]);[].forEach.call(tabs.querySelectorAll('button'),function(b,j){b.classList.toggle('on',j==i)});
       grid.innerHTML='<div class="zl">Yükleniyor…</div>';
