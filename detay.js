@@ -116,6 +116,9 @@ function cek(me){var k=kon(me);return function(n){return !!k&&/çekme civatas|ç
 function aks(me){var k=kon(me);if(!k)return [];if(k.t==='HSK')return [['Soğutma borusu','soğutma borusu',/^HSK Soğutma Borusu/i]];return [['Çekme cıvatası','çekme',cek(me)]]}
 var PENS=/^ER (Sızdırmaz )?Pens [A]+ Sınıfı/i,SOMUN=/^ER Pens (Somunu|Anahtarı)/i;
 var R=[
+ /* Daoqin TX tutucular <-> TX dis uclari (2026-12-10) */
+ {k:/^SER 16 Düz Başlı Dış Diş Kater – TX/,g:[['16ER dış diş uçları','TX',/^16ER\b.*Ucu\s*–\s*TX$/]]},
+ {k:/^SMT Tek Ağızlı Diş Frezesi Gövdesi – TX/,g:[['11IR uçlar','TX',/^11IR\b.*Ucu\s*–\s*TX$/],['16IR uçlar','TX',/^16IR\b.*Ucu\s*–\s*TX$/],['22IR uçlar','TX',/^22IR\b.*Ucu\s*–\s*TX$/]]},
  /* freze govdeleri <-> freze uclari (2026-12-08) */
  {k:/Tarama Kafası.*SEET/i,g:[['Uyumlu uçlar','seet',/^SEET\b.*Ucu/i]]},
  {k:/Tarama Kafası.*APMT/i,g:[['Uyumlu uçlar','apmt',/^APMT\b.*Ucu/i]]},
