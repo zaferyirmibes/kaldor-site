@@ -117,6 +117,7 @@ function aks(me){var k=kon(me);if(!k)return [];if(k.t==='HSK')return [['Soğutma
 var PENS=/^ER (Sızdırmaz )?Pens [A]+ Sınıfı/i,SOMUN=/^ER Pens (Somunu|Anahtarı)/i;
 var R=[
  /* Daoqin TX tutucular <-> TX dis uclari (2026-12-10) */
+ {k:/^SNR 06 \/ 08 Küçük Çap İç Diş Kater – TX/,g:[['06IR iç diş uçları','TX',/^06IR\b.*Ucu\s*–\s*TX$/],['08IR iç diş uçları','TX',/^08IR\b.*Ucu\s*–\s*TX$/]]},
  {k:/^MTHR \/ WTHR MTT Dış Diş Kater – TX/,g:[['MTT43 dış diş uçları','TX',/^MTT43\b.*Ucu\s*–\s*TX$/]]},
  {k:/^SVER 16 V Tipi Dış Diş Kater – TX/,g:[['16VER dış diş uçları','TX',/^16VER\b.*Ucu\s*–\s*TX$/]]},
  {k:/^SVER 22 V Tipi Dış Diş Kater – TX/,g:[['22VER dış diş uçları','TX',/^22VER\b.*Ucu\s*–\s*TX$/]]},
