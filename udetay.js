@@ -152,8 +152,11 @@
     var satir = []; if (isoVar) satir.push(['Malzeme seç:', ISOL, 'iso']); if (bf.length) satir.push(['Farklı uç formu:', bf]); if (ag) satir.push(['Ağır kaba işleme:', [[ag.f + ' ' + ag.mat, ag.u]]]);
     if (DIS) { satir = []; var KL1 = window.KUD_L || [], kisaAd = function (u) { return u[0].replace(/\s*(Çelik|Paslanmaz|Süper|–).*$/, '').trim(); };
       var bz = (N.f.match(/(\d\d)/) || [])[1] || '', ei = DK ? (/^SE/.test(N.f) ? 'E' : 'I') : (N.f.match(/^\d\d([EI])/) || [])[1] || '';
-      if (DK) { var UU = KL1.filter(function (u) { return /Diş Ucu/i.test(u[0]) && u[0].indexOf(bz + ei + 'R') === 0; }).map(function (u) { return [kisaAd(u), '/' + u[1]]; }); if (UU.length) satir.push(['Uyumlu diş uçları:', UU]); }
-      else { var KK = KL1.filter(function (u) { return /Diş Kater/i.test(u[0]) && bz && u[0].indexOf((ei === 'E' ? 'SER ' : 'SNR ') + bz) === 0; }).map(function (u) { return [kisaAd(u), '/' + u[1]]; }); if (KK.length) satir.push(['Uygun kater:', KK]);
+      var DKU = [[/^KTTR\b/, ['TT32', 'TTX32']], [/^KTKF 12\b/, ['TKFT12']], [/^PCHR\b/, ['PEN24']], [/^SIGER\b/, ['GE-B']], [/^SNR 06/, ['06IR', '08IR']], [/^SER 11\b/, ['11ER']], [/^SVER 16\b/, ['16VER']], [/^SVER 22\b/, ['22VER']], [/^MTHR\b/, ['MTT43']]];
+      var dkm = DK ? DKU.filter(function (x) { return x[0].test(me[2]); })[0] : null, dkr = DK ? null : DKU.filter(function (x) { return x[1].some(function (p) { return me[2].indexOf(p + ' ') === 0; }); })[0];
+      if (DK && dkm) { var UU2 = KL1.filter(function (u) { return /Diş Ucu/i.test(u[0]) && dkm[1].some(function (p) { return u[0].indexOf(p + ' ') === 0; }); }).map(function (u) { return [kisaAd(u), '/' + u[1]]; }); if (UU2.length) satir.push(['Uyumlu diş uçları:', UU2]); }
+      else if (DK) { var UU = KL1.filter(function (u) { return /Diş Ucu/i.test(u[0]) && u[0].indexOf(bz + ei + 'R') === 0; }).map(function (u) { return [kisaAd(u), '/' + u[1]]; }); if (UU.length) satir.push(['Uyumlu diş uçları:', UU]); }
+      else { var KK = KL1.filter(function (u) { return dkr ? (/Diş (Kater|Barası)/i.test(u[0]) && dkr[0].test(u[0])) : (/Diş Kater/i.test(u[0]) && bz && u[0].indexOf((ei === 'E' ? 'SER ' : 'SNR ') + bz) === 0); }).map(function (u) { return [kisaAd(u), '/' + u[1]]; }); if (KK.length) satir.push(['Uygun kater:', KK]);
         var prf = function (nm) { return String(nm).replace(/^\d\d[EI][RL]\s*/, '').replace(/\s*(Dış|İç)\s+Diş Ucu.*$/i, '').replace(/^A(\d\d)\b/, '$1°').trim(); }, kod = function (nm) { return (String(nm).match(/^(\d\d[EI][RL])\b/) || [])[1] || ''; };
         var tx0 = /TX$/.test(me[2]), myP = prf(me[2]), myK = kod(me[2]), DU = KL1.filter(function (u) { return u[2] !== m.productId && /Diş Ucu/i.test(u[0]) && /TX$/.test(u[0]) === tx0 && kod(u[0]); });
         var AP = DU.filter(function (u) { return prf(u[0]) === myP; }).map(function (u) { return [kod(u[0]) + (/İç/.test(u[0]) ? ' iç' : ' dış'), '/' + u[1]]; }); if (AP.length) satir.push(['Aynı profil:', AP]);
@@ -170,7 +173,7 @@
     if (N.f.charAt(0) === 'R') LJ.IC = 'Uç çapı';
     LJ.b = 'Kanal genişliği'; LJ.l = 'Uç boyu'; if (DIS) { LJ.P = 'Diş adımı'; LJ.d = 'Delik çapı'; LJ.T = 'Uç kalınlığı'; LJ.L = 'Kesme kenarı boyu'; }
     if (FRZ) { delete LJ.b; LJ.W = 'Uç genişliği'; LJ.bs = 'Silici kenar boyu'; LJ['α'] = 'Boşluk açısı'; }
-    if (DK) { LJ = { h: 'Sap yüksekliği', b: 'Sap genişliği', H: 'Kesme yüksekliği', F: 'Fonksiyonel genişlik', L: 'Toplam boy', d: 'Bare çapı', Dmin: 'En küçük delik çapı' }; }
+    if (DK) { LJ = { h: 'Sap yüksekliği', b: 'Sap genişliği', H: 'Kesme yüksekliği', F: 'Fonksiyonel genişlik', L: 'Toplam boy', L1: 'Baş boyu', d: 'Bare çapı', Dmin: 'En küçük delik çapı' }; }
     var KISA = { IC: N.f.charAt(0) === 'R' ? 'Uç çapı' : 'Yazılı daire', s: 'Kalınlık', r: 'Köşe radyüsü', L: 'Kesme kenarı', 'Ød': 'Delik', b: 'Kanal genişliği', l: 'Uç boyu', P: 'Diş adımı', d: 'Delik' };
     if (DIS) { KISA.T = 'Kalınlık'; }
     if (DK) KISA = LJ;
