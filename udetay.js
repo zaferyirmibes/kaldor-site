@@ -91,7 +91,7 @@
       var kd = p.urunAdediKademeDeger > 0 ? p.urunAdediKademeDeger : 1, mn = p.urunAdediMinimumDeger > 0 ? p.urunAdediMinimumDeger : kd;
       return { id: p.id, kod: p.stokKodu, isl: isl, olcu: olcu, d: d, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : '', fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, kd: kd, mn: mn, kdv: p.kdvOrani > 0 ? p.kdvOrani : 20, kutu: 1, sepette: false, teklif: false };
     });
-    if (!rows.length && DIS && m.mainVariantId && Object.keys(Dr).length) rows = [{ id: m.mainVariantId, kod: '', isl: '', olcu: '', d: Dr[Object.keys(Dr)[0]], gun: '', fiyat: 0, tlf: 0, kd: 1, mn: 1, kdv: 20, kutu: 1, sepette: false, teklif: false }];
+    if (!rows.length && DIS && m.mainVariantId && Object.keys(Dr).length) { var d0 = Dr[Object.keys(Dr)[0]], k0 = /–\s*TX$/.test(me[2]) ? 10 : 1, i0 = Dh.indexOf('Ölçü'); rows = [{ id: m.mainVariantId, kod: m.stockCode || '', isl: '', olcu: i0 >= 0 && d0 ? d0[i0] : '', d: d0, gun: '', fiyat: 0, tlf: 0, kd: k0, mn: k0, kdv: 20, kutu: 1, sepette: false, teklif: false }]; }
     if (!rows.length) return;
     var KUT = rows[0].kd > 1 ? rows[0].kd : 1;
     /* kolonlar */
