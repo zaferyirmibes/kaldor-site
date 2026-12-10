@@ -99,7 +99,7 @@
     var SK = { '02': '2,38', 'T3': '3,97', '03': '3,18', '04': '4,76', '06': '6,35', '07': '7,94', '09': '9,52' };
     var kol = ['İşlem', 'Ölçü', 'IC', 's', 'r'].concat(EK.h || []).concat(['ap', 'fn']);
     kol.shift();
-    if (DIS) kol = Dh.indexOf('P') >= 0 ? ['P'].concat(Dh.filter(function (k) { return ['Ölçü', 'İşlem', 'P'].indexOf(k) < 0; })).concat(['h', 'n']) : ['Ölçü'].concat(Dh.filter(function (k) { return k !== 'Ölçü' && k !== 'İşlem'; }));
+    if (DIS) kol = Dh.indexOf('P') >= 0 ? ['P'].concat(Dh.filter(function (k) { return ['Ölçü', 'İşlem', 'P'].indexOf(k) < 0; })).concat(['h', 'n'].filter(function (k) { return Dh.indexOf(k) < 0; })) : ['Ölçü'].concat(Dh.filter(function (k) { return k !== 'Ölçü' && k !== 'İşlem'; }));
     if (KNL) kol = ['Ölçü'].concat(Dh.filter(function (k) { return k !== 'İşlem' && k !== 'Ölçü'; }));
     if (FRZ) kol = ['Ölçü'].concat(Dh.filter(function (k) { return k !== 'İşlem' && k !== 'Ölçü'; }));
     rows.forEach(function (r) {
