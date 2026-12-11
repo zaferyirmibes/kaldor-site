@@ -58,7 +58,7 @@
     var m = window.productDetailModel, P = window.KUD_P; if (!m || !P || document.getElementById('kpd')) return;
     var me = null; P.forEach(function (p) { if (p[0] === m.productId) me = p; }); if (!me) return;
     var anchor = document.querySelector('.ProductDetail'); if (!anchor) return;
-    var N = coz(me[2]); var SH = /\bPCD\b/.test(me[2]) ? 'PCD' : /Solid CBN/i.test(me[2]) ? 'Solid CBN' : /\bCBN\b/.test(me[2]) ? 'CBN' : ''; var FRZ = N.tip === 'Freze Ucu'; var KNL = N.tip === 'Kanal Ucu', DIS = N.tip === 'Diş Ucu', DK = DIS && /Kater/i.test(me[2]);
+    var N = coz(me[2]); var SH = /\bPCD\b/.test(me[2]) ? 'PCD' : /Solid CBN/i.test(me[2]) ? 'Solid CBN' : /\bCBN\b/.test(me[2]) ? 'CBN' : ''; var FRZ = N.tip === 'Freze Ucu'; var KNL = N.tip === 'Kanal Ucu', DIS = N.tip === 'Diş Ucu', DK = DIS && /Kater|Barası/i.test(me[2]);
     /* tablolar */
     var gen = null, olc = null, alan = document.querySelector('#divUrunOzellikAlani');
     [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) {
@@ -173,7 +173,7 @@
     if (N.f.charAt(0) === 'R') LJ.IC = 'Uç çapı';
     LJ.b = 'Kanal genişliği'; LJ.l = 'Uç boyu'; if (DIS) { LJ.P = 'Diş adımı'; LJ.d = 'Delik çapı'; LJ.T = 'Uç kalınlığı'; LJ.L = 'Kesme kenarı boyu'; }
     if (FRZ) { delete LJ.b; LJ.W = 'Uç genişliği'; LJ.bs = 'Silici kenar boyu'; LJ['α'] = 'Boşluk açısı'; }
-    if (DK) { LJ = { h: 'Sap yüksekliği', b: 'Sap genişliği', H: 'Kesme yüksekliği', F: 'Fonksiyonel genişlik', L: 'Toplam boy', L1: 'Baş boyu', d: 'Bare çapı', Dmin: 'En küçük delik çapı' }; }
+    if (DK) { LJ = { h: 'Sap yüksekliği', b: 'Sap genişliği', H: 'Kesme yüksekliği', F: 'Fonksiyonel genişlik', L: 'Toplam boy', L1: 'Baş boyu', d: 'Bara çapı', D: 'Bara çapı', Dmin: 'En küçük delik çapı' }; }
     var KISA = { IC: N.f.charAt(0) === 'R' ? 'Uç çapı' : 'Yazılı daire', s: 'Kalınlık', r: 'Köşe radyüsü', L: 'Kesme kenarı', 'Ød': 'Delik', b: 'Kanal genişliği', l: 'Uç boyu', P: 'Diş adımı', d: 'Delik' };
     if (DIS) { KISA.T = 'Kalınlık'; }
     if (DK) KISA = LJ;
@@ -215,7 +215,7 @@
     function liste() {
       var h = '<div class="lw" id="kpd-liste"><div class="ls"><div class="sh"><div class="lh"><h2>Ölçü seç (mm)</h2><div class="fl">' +
         (FL.length > 2 ? FL.map(function (f) { return '<button type="button" data-f="' + esc(f[0]) + '" class="' + (S.f === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>'; }).join('') : '') + '</div></div>' +
-        '<div class="rw hd">' + kol.map(function (k, j) { var HD = DK ? {} : { P: 'Adım P', h: 'Diş derinliği', n: 'Paso' }; return '<span' + (DIS && j ? ' class="c"' : '') + '>' + esc(HD[k] || k) + '</span>'; }).join('') + '<span>Teslim</span><span>' + (KUT > 1 ? 'Kutu fiyatı' : 'Fiyat') + '</span><span>Kutu · sepet</span></div></div><div class="tw"><div class="tb">';
+        '<div class="rw hd">' + kol.map(function (k, j) { var HD = DK ? (S.rows.some(function (r) { return /[A-Z]{3}\d/.test(r.olcu); }) ? { 'Ölçü': 'Kod' } : {}) : { P: 'Adım P', h: 'Diş derinliği', n: 'Paso' }; return '<span' + (DIS && j ? ' class="c"' : '') + '>' + esc(HD[k] || k) + '</span>'; }).join('') + '<span>Teslim</span><span>' + (KUT > 1 ? 'Kutu fiyatı' : 'Fiyat') + '</span><span>Kutu · sepet</span></div></div><div class="tw"><div class="tb">';
       var sonG = null;
       S.rows.forEach(function (r, i) {
         if (!ok(r)) return;
