@@ -188,7 +188,7 @@
     var root = document.createElement('div'); root.id = 'kpd';
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
     var UCL = rows.reduce(function (m, r) { return Math.max(m, String((r.V || {})['Uç'] || '').length); }, 0);
-    var GW = { 'Uç': UCL > 14 ? 'minmax(170px,2.4fr)' : 'minmax(84px,.9fr)', 'Uç vidası': 'minmax(110px,1.2fr)', 'Altlık': 'minmax(64px,.8fr)', 'Boru ölçüsü': 'minmax(104px,1fr)', 'Adım aralığı': 'minmax(84px,.9fr)', P: DIS ? 'minmax(84px,.9fr)' : '', h: DIS ? 'minmax(84px,.9fr)' : '', 'İşlem': 'minmax(84px,.9fr)', 'Ölçü': HOL ? 'minmax(118px,1fr)' : 'minmax(96px,1fr)', ap: 'minmax(68px,.7fr)', fn: 'minmax(68px,.7fr)' };
+    var GW = { 'Uç': UCL > 14 ? 'minmax(170px,2.4fr)' : 'minmax(84px,.9fr)', 'Uç vidası': 'minmax(110px,1.2fr)', 'Tip': 'minmax(104px,1fr)', 'Altlık': 'minmax(64px,.8fr)', 'Boru ölçüsü': 'minmax(104px,1fr)', 'Adım aralığı': 'minmax(84px,.9fr)', P: DIS ? 'minmax(84px,.9fr)' : '', h: DIS ? 'minmax(84px,.9fr)' : '', 'İşlem': 'minmax(84px,.9fr)', 'Ölçü': HOL ? 'minmax(118px,1fr)' : 'minmax(96px,1fr)', ap: 'minmax(68px,.7fr)', fn: 'minmax(68px,.7fr)' };
     var KCb = kol.map(function (k) { return GW[k] || (/^fn /.test(k) ? 'minmax(78px,.8fr)' : '') || 'minmax(36px,.4fr)'; }).join(' '), KCN = KCb + ' minmax(106px,.9fr) minmax(104px,.9fr) 208px', KCC = KCb + ' minmax(98px,.8fr) minmax(82px,.8fr) 176px';
     root.style.setProperty('--kc', KCN);
     var kh = KH; if ((FRZ || SH || (DIS && /–\s*TX$/.test(me[2]))) && me[4] && EXT.length >= 5) kh = Math.max(30, Math.min(105, Math.round((EXT[3] - EXT[1] + 28) / (EXT[2] - EXT[0] + 28) * 100))); /* yeni gruplar: alan yüksekliği çizim oranına göre */
@@ -217,7 +217,7 @@
     function liste() {
       var h = '<div class="lw" id="kpd-liste"><div class="ls"><div class="sh"><div class="lh"><h2>Ölçü seç (mm)</h2><div class="fl">' +
         (FL.length > 2 ? FL.map(function (f) { return '<button type="button" data-f="' + esc(f[0]) + '" class="' + (S.f === f[0] ? 'on' : '') + '">' + esc(f[1]) + '</button>'; }).join('') : '') + '</div></div>' +
-        '<div class="rw hd">' + kol.map(function (k, j) { var HD = DK ? (S.rows.some(function (r) { return /[A-Z]{3}\d/.test(r.olcu); }) ? { 'Ölçü': 'Kod' } : {}) : { P: 'Adım P', h: 'Diş derinliği', n: 'Paso' }; return '<span' + (DIS && j ? ' class="c"' : '') + '>' + esc(HD[k] || k) + '</span>'; }).join('') + '<span>Teslim</span><span>' + (KUT > 1 ? 'Kutu fiyatı' : 'Fiyat') + '</span><span>Kutu · sepet</span></div></div><div class="tw"><div class="tb">';
+        '<div class="rw hd">' + kol.map(function (k, j) { var HD = DK ? (S.rows.some(function (r) { return /[A-Z]{2,}\d/.test(r.olcu); }) ? { 'Ölçü': 'Kod' } : {}) : { P: 'Adım P', h: 'Diş derinliği', n: 'Paso' }; return '<span' + (DIS && j ? ' class="c"' : '') + '>' + esc(HD[k] || k) + '</span>'; }).join('') + '<span>Teslim</span><span>' + (KUT > 1 ? 'Kutu fiyatı' : 'Fiyat') + '</span><span>Kutu · sepet</span></div></div><div class="tw"><div class="tb">';
       var sonG = null;
       S.rows.forEach(function (r, i) {
         if (!ok(r)) return;
