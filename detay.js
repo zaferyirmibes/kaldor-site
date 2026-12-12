@@ -177,7 +177,7 @@ function sp(t){var L=(t||'').split(/\n/).map(function(s){return s.trim()}).filte
 var C={};
 function load(q){
  if(C[q])return C[q];
- var key='kuy5:'+q;try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<6*3600e3)return C[q]=Promise.resolve(c.d)}catch(e){}
+ var key='kuy5:'+q;try{if(!load.cl){load.cl=1;Object.keys(localStorage).forEach(function(k){if(/^kuy[0-4]:/.test(k))localStorage.removeItem(k)})}}catch(e){}try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<6*3600e3)return C[q]=Promise.resolve(c.d)}catch(e){}
  var out=[];
  function page0(s){return fetch('/Arama'+Q+'1'+A+'kelime'+E+encodeURIComponent(q)+A+'sayfa'+E+s).then(function(x){return x.text()}).then(function(t){
   var d=new DOMParser().parseFromString(t,'text/html');var l=[].map.call(d.querySelectorAll('.productItem'),function(p){var a=p.querySelector('.productName a'),im=p.querySelector('.productImage img'),oy=p.querySelector('.productOnYazi');return{n:a.textContent.trim(),h:a.getAttribute('href'),i:im?(im.getAttribute('data-original')||im.getAttribute('src')):'',s:oy?sp(oy.textContent):'',z:oy?sz(oy.textContent):[]}});
@@ -185,7 +185,7 @@ function load(q){
  function wt(ms){return new Promise(function(r){setTimeout(r,ms)})}
  function page(s,n){n=n||0;return page0(s).catch(function(){return []}).then(function(l){if(l.length||n>=2)return l;return wt(1500*(n+1)).then(function(){return page(s,n+1)})})}
  function all(){var l=[];function grp(a){if(a>20)return Promise.resolve(l);var b=[];for(var k=a;k<a+5&&k<=20;k++)b.push(k);return Promise.all(b.map(function(k){return page(k)})).then(function(ps){for(var j=0;j<ps.length;j++){l=l.concat(ps[j]);if(ps[j].length<24)return l}return grp(a+5)})}return page(1).then(function(p1){l=p1;if(p1.length<24)return l;return grp(2)})}
- return C[q]=all().then(function(d){if(d.length){try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:d}))}catch(e){}}else{delete C[q]}return d});
+ return C[q]=all().then(function(d){if(d.length){var v=JSON.stringify({t:Date.now(),d:d});try{localStorage.setItem(key,v)}catch(e){try{Object.keys(localStorage).forEach(function(k){if(/^kuy\d+:/.test(k)&&k.indexOf('kuy5:')!==0)localStorage.removeItem(k)});localStorage.setItem(key,v)}catch(e2){}}}else{delete C[q]}return d});
 }
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function card(p){var a=el('a','kuy-c');a.href=p.h;var i=el('span','kuy-i');i.style.backgroundImage='url("'+p.i+'")';i.style.backgroundSize='118%';i.style.backgroundPosition='50% 78%';var x=el('span','kuy-x');x.appendChild(el('div','kuy-n',sh(p.n)));x.appendChild(el('div','kuy-s',p.s));x.appendChild(el('div','kuy-l','İncele →'));a.appendChild(i);a.appendChild(x);return a}
