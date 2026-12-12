@@ -58,7 +58,7 @@
     var m = window.productDetailModel, P = window.KUD_P; if (!m || !P || document.getElementById('kpd')) return;
     var me = null; P.forEach(function (p) { if (p[0] === m.productId) me = p; }); if (!me) return;
     var anchor = document.querySelector('.ProductDetail'); if (!anchor) return;
-    var N = coz(me[2]); var SH = /\bPCD\b/.test(me[2]) ? 'PCD' : /Solid CBN/i.test(me[2]) ? 'Solid CBN' : /\bCBN\b/.test(me[2]) ? 'CBN' : ''; var FRZ = N.tip === 'Freze Ucu'; var KNL = N.tip === 'Kanal Ucu', DIS = N.tip === 'Diş Ucu', HOL = (DIS || KNL) && /Kater|Barası|Gövdesi|Başlığı/i.test(me[2]), HKN = HOL && KNL, DK = HOL; if (HOL) { KNL = false; DIS = true; }
+    var N = coz(me[2]); var SH = /\bPCD\b/.test(me[2]) ? 'PCD' : /Solid CBN/i.test(me[2]) ? 'Solid CBN' : /\bCBN\b/.test(me[2]) ? 'CBN' : ''; var FRZ = N.tip === 'Freze Ucu'; var KNL = N.tip === 'Kanal Ucu', DIS = N.tip === 'Diş Ucu', HOL = (DIS || KNL || /Kesme/i.test(me[2])) && /Kater|Barası|Gövdesi|Başlığı/i.test(me[2]), HKN = HOL && !DIS, DK = HOL; if (HOL) { KNL = false; DIS = true; }
     /* tablolar */
     var gen = null, olc = null, alan = document.querySelector('#divUrunOzellikAlani');
     [].forEach.call(document.querySelectorAll('#divUrunOzellikAlani table'), function (t) {
