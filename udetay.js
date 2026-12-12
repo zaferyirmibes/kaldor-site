@@ -187,7 +187,7 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var root = document.createElement('div'); root.id = 'kpd';
     var bar = document.createElement('div'); bar.id = 'kpd-bar'; document.body.appendChild(bar);
-    var GW = { 'Uç': 'minmax(170px,2.4fr)', 'Uç vidası': 'minmax(110px,1.2fr)', 'Altlık': 'minmax(64px,.8fr)', 'Boru ölçüsü': 'minmax(104px,1fr)', 'Adım aralığı': 'minmax(84px,.9fr)', P: DIS ? 'minmax(84px,.9fr)' : '', h: DIS ? 'minmax(84px,.9fr)' : '', 'İşlem': 'minmax(84px,.9fr)', 'Ölçü': 'minmax(96px,1fr)', ap: 'minmax(68px,.7fr)', fn: 'minmax(68px,.7fr)' };
+    var GW = { 'Uç': 'minmax(170px,2.4fr)', 'Uç vidası': 'minmax(110px,1.2fr)', 'Altlık': 'minmax(64px,.8fr)', 'Boru ölçüsü': 'minmax(104px,1fr)', 'Adım aralığı': 'minmax(84px,.9fr)', P: DIS ? 'minmax(84px,.9fr)' : '', h: DIS ? 'minmax(84px,.9fr)' : '', 'İşlem': 'minmax(84px,.9fr)', 'Ölçü': HOL ? 'minmax(118px,1fr)' : 'minmax(96px,1fr)', ap: 'minmax(68px,.7fr)', fn: 'minmax(68px,.7fr)' };
     var KCb = kol.map(function (k) { return GW[k] || (/^fn /.test(k) ? 'minmax(78px,.8fr)' : '') || 'minmax(36px,.4fr)'; }).join(' '), KCN = KCb + ' minmax(106px,.9fr) minmax(104px,.9fr) 208px', KCC = KCb + ' minmax(98px,.8fr) minmax(82px,.8fr) 176px';
     root.style.setProperty('--kc', KCN);
     var kh = KH; if ((FRZ || SH || (DIS && /–\s*TX$/.test(me[2]))) && me[4] && EXT.length >= 5) kh = Math.max(30, Math.min(105, Math.round((EXT[3] - EXT[1] + 28) / (EXT[2] - EXT[0] + 28) * 100))); /* yeni gruplar: alan yüksekliği çizim oranına göre */
