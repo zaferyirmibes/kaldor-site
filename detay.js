@@ -107,8 +107,10 @@ setTimeout(run,800);setTimeout(run,2500);
 var Q=String.fromCharCode(63),A=String.fromCharCode(38),E=String.fromCharCode(61),LT=String.fromCharCode(60);
 function ins(n){var m=/^([CDSTVWR])([NBCPX])[MG][A-Z]\b/.exec(n);return m?{s:m[1],c:m[2]}:null}
 function kat(n){var m=/\b[DPSMCTH]([CDSTVWR])[A-Z]([NBCPX])[RLN]\b/.exec(n);return m?{s:m[1],c:m[2]}:null}
-function fitK(me){var i=ins(me);return function(n){var k=kat(n);return !!(i&&k&&k.s===i.s&&k.c===i.c)}}
-function fitI(me){var k=kat(me);return function(n){var i=ins(n);return !!(i&&k&&k.s===i.s&&k.c===i.c)&&/ucu/i.test(n)}}
+function yon(n){var r=/(^|[\s(])Sağ(?=[\s)]|$)/.test(n),l=/(^|[\s(])Sol(?=[\s)]|$)/.test(n);return r&&!l?'R':l&&!r?'L':''}
+function el2(a,b){var x=yon(a),y=yon(b);return !x||!y||x===y}
+function fitK(me){var i=ins(me);return function(n){var k=kat(n);return !!(i&&k&&k.s===i.s&&k.c===i.c)&&el2(me,n)}}
+function fitI(me){var k=kat(me);return function(n){var i=ins(n);return !!(i&&k&&k.s===i.s&&k.c===i.c)&&/ucu/i.test(n)&&el2(me,n)}}
 function sz(t){var o=[],m,re=/(^|[^\d])(\d{2})\s?(T3|\d{2})(?!\d)/g;t=t||'';while((m=re.exec(t))){if(o.indexOf(m[2])<0)o.push(m[2])}return o}
 function mySz(){var o=[];[].forEach.call(document.querySelectorAll('select option,.variantList a,.kd-var a,[class*=varyant] a,[class*=Varyant] li'),function(e){var m=/^\s*(\d{2})\s?(T3|\d{2})\s?\d{2}\b/.exec(e.textContent);if(m&&o.indexOf(m[1])<0)o.push(m[1])});return o}
 function kon(me){var m=/\b(BBT|BT|SK|HSK)\s*-?\s*A?\s*-?(\d{2,3})/i.exec(me);return m?{t:m[1].toUpperCase().replace('BBT','BT'),s:m[2]}:null}
@@ -175,13 +177,15 @@ function sp(t){var L=(t||'').split(/\n/).map(function(s){return s.trim()}).filte
 var C={};
 function load(q){
  if(C[q])return C[q];
- var key='kuy4:'+q;try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<6*3600e3)return C[q]=Promise.resolve(c.d)}catch(e){}
+ var key='kuy5:'+q;try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<6*3600e3)return C[q]=Promise.resolve(c.d)}catch(e){}
  var out=[];
- function page(s){return fetch('/Arama'+Q+'1'+A+'kelime'+E+encodeURIComponent(q)+A+'sayfa'+E+s).then(function(x){return x.text()}).then(function(t){
+ function page0(s){return fetch('/Arama'+Q+'1'+A+'kelime'+E+encodeURIComponent(q)+A+'sayfa'+E+s).then(function(x){return x.text()}).then(function(t){
   var d=new DOMParser().parseFromString(t,'text/html');var l=[].map.call(d.querySelectorAll('.productItem'),function(p){var a=p.querySelector('.productName a'),im=p.querySelector('.productImage img'),oy=p.querySelector('.productOnYazi');return{n:a.textContent.trim(),h:a.getAttribute('href'),i:im?(im.getAttribute('data-original')||im.getAttribute('src')):'',s:oy?sp(oy.textContent):'',z:oy?sz(oy.textContent):[]}});
   return l})}
- function all(){return page(1).then(function(l){if(l.length<24)return l;return Promise.all([2,3,4,5,6,7,8,9,10,11,12,13,14].map(page)).then(function(ps){for(var j=0;j<ps.length;j++){l=l.concat(ps[j]);if(ps[j].length<24)break}return l})})}
- return C[q]=all().then(function(d){try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:d}))}catch(e){}return d});
+ function wt(ms){return new Promise(function(r){setTimeout(r,ms)})}
+ function page(s,n){n=n||0;return page0(s).catch(function(){return []}).then(function(l){if(l.length||n>=2)return l;return wt(1500*(n+1)).then(function(){return page(s,n+1)})})}
+ function all(){var l=[];function grp(a){if(a>20)return Promise.resolve(l);var b=[];for(var k=a;k<a+5&&k<=20;k++)b.push(k);return Promise.all(b.map(function(k){return page(k)})).then(function(ps){for(var j=0;j<ps.length;j++){l=l.concat(ps[j]);if(ps[j].length<24)return l}return grp(a+5)})}return page(1).then(function(p1){l=p1;if(p1.length<24)return l;return grp(2)})}
+ return C[q]=all().then(function(d){if(d.length){try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:d}))}catch(e){}}else{delete C[q]}return d});
 }
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function card(p){var a=el('a','kuy-c');a.href=p.h;var i=el('span','kuy-i');i.style.backgroundImage='url("'+p.i+'")';i.style.backgroundSize='118%';i.style.backgroundPosition='50% 78%';var x=el('span','kuy-x');x.appendChild(el('div','kuy-n',sh(p.n)));x.appendChild(el('div','kuy-s',p.s));x.appendChild(el('div','kuy-l','İncele →'));a.appendChild(i);a.appendChild(x);return a}
