@@ -108,7 +108,7 @@ var Q=String.fromCharCode(63),A=String.fromCharCode(38),E=String.fromCharCode(61
 function ins(n){var m=/^([CDSTVWR])([NBCPX])[MG][A-Z]\b/.exec(n);return m?{s:m[1],c:m[2]}:null}
 function kat(n){var m=/\b[DPSMCTH]([CDSTVWR])[A-Z]([NBCPX])[RLN]\b/.exec(n);return m?{s:m[1],c:m[2]}:null}
 function yon(n){var r=/(^|[\s(])Sağ(?=[\s)]|$)/.test(n),l=/(^|[\s(])Sol(?=[\s)]|$)/.test(n);return r&&!l?'R':l&&!r?'L':''}
-function el2(a,b){var x=yon(a),y=yon(b);return !x||!y||x===y}
+function el2(a,b){if(/Karşı Mil/i.test(a+' '+b))return true;var x=yon(a),y=yon(b);return !x||!y||x===y}
 function fitK(me){var i=ins(me);return function(n){var k=kat(n);return !!(i&&k&&k.s===i.s&&k.c===i.c)&&el2(me,n)}}
 function fitI(me){var k=kat(me);return function(n){var i=ins(n);return !!(i&&k&&k.s===i.s&&k.c===i.c)&&/ucu/i.test(n)&&el2(me,n)}}
 function sz(t){var o=[],m,re=/(^|[^\d])(\d{2})\s?(T3|\d{2})(?!\d)/g;t=t||'';while((m=re.exec(t))){if(o.indexOf(m[2])<0)o.push(m[2])}return o}
