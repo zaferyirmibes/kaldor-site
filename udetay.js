@@ -117,6 +117,8 @@
     if (DIS) { kol = kol.filter(function (k) { return rows.some(function (r) { return r.V[k] != null && r.V[k] !== '–'; }) && !((k === 'Boru ölçüsü' || k === 'Adım aralığı') && rows.every(function (r) { return String(r.V['Ölçü'] || '').indexOf(r.V[k]) >= 0; })); }); rows.forEach(function (r) { r.v = kol.map(function (k) { return r.V[k]; }); }); }
     /* yuvarlak uç (RCMT/RCMX): köşe radyüsü kolonu yok */
     if (N.f.charAt(0) === 'R') { kol = kol.filter(function (k) { return k !== 'r'; }); rows.forEach(function (r) { r.v = kol.map(function (k) { return r.V[k]; }); }); }
+    /* udata 'x': listede gösterilmeyecek kolonlar (ör. Uç vidası, Anahtar — sekmede kalır) */
+    if (EK.x && EK.x.length) { kol = kol.filter(function (k) { return EK.x.indexOf(k) < 0; }); rows.forEach(function (r) { r.v = kol.map(function (k) { return r.V[k]; }); }); }
     var IO = []; if (olc) { var io2 = Dh.indexOf('İşlem'); [].forEach.call(olc.querySelectorAll('tr'), function (tr, i) { if (!i || io2 < 0) return; var t2 = tr.children[io2] ? tr.children[io2].textContent.trim() : ''; if (t2 && IO.indexOf(t2) < 0) IO.push(t2); }); }
     function islSira(t) { t = String(t).toLocaleLowerCase('tr-TR'); return /ağır|kaba/.test(t) ? 0 : /genel|orta|yarı/.test(t) ? 1 : /finiş|ince/.test(t) ? 2 : 3; }
     ISL.sort(function (a, b) { return (islSira(a) - islSira(b)) || (IO.indexOf(a) - IO.indexOf(b)); });
