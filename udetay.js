@@ -180,6 +180,8 @@
     var KISA = { IC: N.f.charAt(0) === 'R' ? 'Uç çapı' : 'Yazılı daire', s: 'Kalınlık', r: 'Köşe radyüsü', L: 'Kesme kenarı', 'Ød': 'Delik', b: 'Kanal genişliği', l: 'Uç boyu', P: 'Diş adımı', d: 'Delik' };
     if (DIS) { KISA.T = 'Kalınlık'; }
     if (DK) KISA = LJ;
+    /* udata 'lj': karta özel lejant adları (ör. freze gövdesi: D sap çapı) */
+    if (EK.lj) Object.keys(EK.lj).forEach(function (q) { LJ[q] = EK.lj[q]; KISA[q] = EK.lj[q]; });
     var lejant = kol.filter(function (k) { return LJ[k]; }).map(function (k) { return [k, LJ[k]]; });
     var fiy = rows.filter(function (r) { return r.fiyat > 0; }).map(function (r) { return r.fiyat * KUT; });
     var S = { f: 'all', rows: rows, sel: -1 };
