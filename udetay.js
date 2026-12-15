@@ -276,12 +276,16 @@
       var bs = root.querySelector('.bs'), ls = root.querySelector('.lw .ls'), sp = root.querySelector('.lw .sp'), d = root.querySelector('p.d'); if (!bs || !ls) return;
       var K = root.getBoundingClientRect(), gizli = sp && sp.classList.contains('nocz');
       /* geniş: panel 432 · dizüstü (1280–1600): panel 360 + sıkı tablo · dar: panel tablonun altına */
-      var mod = 'alt', P = PANEL;
-      if (!gizli && window.innerWidth > 1200 && K.width - PANEL - 20 >= 960) mod = 'gen';
-      else if (!gizli && window.innerWidth > 1100 && K.width - 360 - 20 >= 880) { mod = 'cmp'; P = 360; }
-      root.classList.toggle('cmp', mod === 'cmp'); root.style.setProperty('--kc', mod === 'cmp' ? KCC : KCN);
-      var yan = mod !== 'alt', W = Math.round(K.width - P - 20);
-      if (yan) { ls.style.flex = '0 0 ' + W + 'px'; if (sp) { sp.style.flex = '0 0 ' + P + 'px'; sp.style.maxWidth = P + 'px'; } } else { ls.style.flex = '1 1 100%'; if (sp) { sp.style.flex = '0 1 ' + PANEL + 'px'; sp.style.maxWidth = PANEL + 'px'; } }
+      /* v1.5: tablo sığmazsa sıradaki düzene geç (gen → cmp → alt) */
+      var ady = []; if (!gizli && window.innerWidth > 1200 && K.width - PANEL - 20 >= 960) ady.push('gen'); if (!gizli && window.innerWidth > 1100 && K.width - 360 - 20 >= 880) ady.push('cmp'); ady.push('alt');
+      var tw0 = root.querySelector('.lw .tw'), mod, P, yan, W;
+      for (var ai = 0; ai < ady.length; ai++) {
+        mod = ady[ai]; P = mod === 'cmp' ? 360 : PANEL;
+        root.classList.toggle('cmp', mod === 'cmp'); root.style.setProperty('--kc', mod === 'cmp' ? KCC : KCN);
+        yan = mod !== 'alt'; W = Math.round(K.width - P - 20);
+        if (yan) { ls.style.flex = '0 0 ' + W + 'px'; if (sp) { sp.style.flex = '0 0 ' + P + 'px'; sp.style.maxWidth = P + 'px'; } } else { ls.style.flex = '1 1 100%'; if (sp) { sp.style.flex = '0 1 ' + PANEL + 'px'; sp.style.maxWidth = PANEL + 'px'; } }
+        if (!tw0 || mod === 'alt' || tw0.scrollWidth <= tw0.clientWidth + 1) break;
+      }
       if (sp) { var hd = root.querySelector('.lw .rw.hd'), se = sp.querySelector('.sel'); sp.style.marginTop = '0px'; sp.style.top = '';
         if (yan && hd) { var lt = ls.getBoundingClientRect().top, M = 0; /* v1.4: panel üstü = ölçü seç kartının üstü */ if (lt < 0 && hiza.M != null) M = hiza.M; else hiza.M = M; /* başlık yapışıkken ölçme */ sp.style.marginTop = M + 'px'; sp.style.top = Math.max(12, Math.min(M, window.innerHeight - sp.offsetHeight - 8)) + 'px'; } else sp.style.marginTop = ''; }
       var R = yan ? K.left + W : ls.getBoundingClientRect().right;
