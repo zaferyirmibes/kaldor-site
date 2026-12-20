@@ -120,7 +120,7 @@
       var pr = (p.indirimliFiyati > 0 && p.indirimliFiyati < p.satisFiyati) ? p.indirimliFiyati : p.satisFiyati;
       var d1 = KM ? (parseInt(kp[kp.length - 2], 10) / 10 || 0) : (parseFloat(String(lbl[p.id] || '').replace('Ø', '').replace(',', '.')) || 0);
       var by = KM ? kp[kp.length - 1] : '';
-      return { id: p.id, ad: KM ? 'Ø' + String(d1).replace('.', ',') + ' · ' + by.replace('D', 'xD') : (lbl[p.id] || p.stokKodu), by: by, d1: d1, l1: o[0], d: o[1], l: o[2], kod: p.stokKodu, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : tes, fiyat: pr > 0 ? pr : 0, tlf: pr > 0 && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
+      return { id: p.id, ad: KM ? 'Ø' + String(d1).replace('.', ',') + ' · ' + by.replace('D', 'xD') : (lbl[p.id] || p.stokKodu), by: by, d1: d1, l1: o[0], d: o[1], l: o[2], kod: p.stokKodu, gun: (p.tahminiTeslimSuresiGoster !== false && p.tahminiTeslimSuresi > 0) ? p.tahminiTeslimSuresi : tes, fiyat: pr > 0 && window.KTEKLIF === false ? pr : 0, tlf: pr > 0 && window.KTEKLIF === false && p.satisFiyati > 0 ? (p.urunSepetFiyati || 0) * pr / p.satisFiyati : 0, adet: 1, sepette: false, teklif: false };
     }).sort(function (a, b) { return a.by === b.by ? a.d1 - b.d1 : (a.by < b.by ? -1 : 1); });
     var S = { f: 'all', rows: rows, sepet: 0, toplam: 0 };
     function okf(f, r) { if (f === 'all') return true; if (c.tip === 'km') return r.by === f || (f === 'a' && r.d1 <= 8) || (f === 'b' && r.d1 >= 10); return (f === 'p' && r.fiyat > 0) || (f === 'a' && r.d1 <= 5) || (f === 'b' && r.d1 >= 6 && r.d1 <= 10) || (f === 'c' && r.d1 >= 12); }
