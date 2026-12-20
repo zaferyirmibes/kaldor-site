@@ -21,7 +21,7 @@
     var img='';[].some.call(p.querySelectorAll('img'),function(i){var s=i.getAttribute('data-original')||i.getAttribute('data-src')||i.getAttribute('src')||'';if(/resimleri\//i.test(s)){img=IMGB+s.split('/').pop().split('?')[0];return true}});
     var d=num((p.querySelector('.discountPriceSpan')||{}).textContent),r=num((p.querySelector('.regularPriceSpan')||{}).textContent);
     var oy=((p.querySelector('.productOnYazi')||{}).textContent||''),box=/10[’']lu kutu ile satılır/.test(oy),k=box?10:1,pr;
-    if(!(d>0))pr='<div class="zp fs">Fiyat sorunuz</div>';
+    if(!(d>0)||window.KTEKLIF!==false)pr='<div class="zp fs">Fiyat sorunuz</div>';
     else pr='<div class="zp">'+(r>d?'<s>'+fmt(r*k)+'</s> ':'')+fmt(d*k)+(pf?'<small>’dan</small>':'')+' <small>+ KDV'+(box?' · 10’lu kutu':'')+'</small></div>';
     var on=ONER.some(function(s){return href.indexOf(s)>=0});
     return '<a class="zc" href="'+href+'"><div class="zi">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'')+(on?'<span class="zo"><b>★</b>ÖNERİLEN</span>':'')+'</div><div class="zn">'+nm+'</div>'+pr+'<span class="zb">Ölçü seç →</span></a>';
